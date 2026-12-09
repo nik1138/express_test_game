@@ -1,17 +1,242 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "app",
+    "label": "App",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/5x/api/application/"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "routing",
+    "label": "Routing",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/guide/routing.html"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "middleware",
+    "label": "Middleware",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html"
+  },
+  {
+    "slug": "request",
+    "label": "Request",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/5x/api/request/"
+  },
+  {
+    "slug": "response",
+    "label": "Response",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/5x/api/response/"
+  },
+  {
+    "slug": "router",
+    "label": "Router",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/5x/api/router/"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html"
+  },
+  {
+    "slug": "static-files",
+    "label": "Static Files",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html"
+  },
+  {
+    "slug": "params",
+    "label": "Params",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/guide/routing.html"
+  },
+  {
+    "slug": "query",
+    "label": "Query",
+    "group": "Core",
+    "docUrl": "https://expressjs.com/en/5x/api/request/"
+  },
+  {
+    "slug": "body-parsers",
+    "label": "Body Parsers",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html"
+  },
+  {
+    "slug": "json",
+    "label": "JSON",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/5x/api.html"
+  },
+  {
+    "slug": "urlencoded",
+    "label": "URL-encoded",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/5x/api.html"
+  },
+  {
+    "slug": "file-upload",
+    "label": "File Upload",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html"
+  },
+  {
+    "slug": "validation",
+    "label": "Validation",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html"
+  },
+  {
+    "slug": "cookies",
+    "label": "Cookies",
+    "group": "Body and validation",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html"
+  },
+  {
+    "slug": "views",
+    "label": "Views",
+    "group": "Views",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html"
+  },
+  {
+    "slug": "template-engines",
+    "label": "Template Engines",
+    "group": "Views",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html"
+  },
+  {
+    "slug": "locals",
+    "label": "Locals",
+    "group": "Views",
+    "docUrl": "https://expressjs.com/en/4x/api.html"
+  },
+  {
+    "slug": "static-assets",
+    "label": "Static Assets",
+    "group": "Views",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html"
+  },
+  {
+    "slug": "authentication",
+    "label": "Authentication",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+  },
+  {
+    "slug": "passport",
+    "label": "Passport",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html"
+  },
+  {
+    "slug": "sessions",
+    "label": "Sessions",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html"
+  },
+  {
+    "slug": "cors",
+    "label": "CORS",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html"
+  },
+  {
+    "slug": "helmet",
+    "label": "Helmet",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+  },
+  {
+    "slug": "rate-limiting",
+    "label": "Rate Limiting",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+  },
+  {
+    "slug": "security",
+    "label": "Security",
+    "group": "Security",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+  },
+  {
+    "slug": "sub-apps",
+    "label": "Sub Apps",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/4x/api.html"
+  },
+  {
+    "slug": "mounting",
+    "label": "Mounting",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html"
+  },
+  {
+    "slug": "async-handlers",
+    "label": "Async Handlers",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html"
+  },
+  {
+    "slug": "streaming",
+    "label": "Streaming",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/4x/api.html"
+  },
+  {
+    "slug": "proxy",
+    "label": "Proxy",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html"
+  },
+  {
+    "slug": "clustering",
+    "label": "Clustering",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+  },
+  {
+    "slug": "graceful-shutdown",
+    "label": "Graceful Shutdown",
+    "group": "Advanced",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html"
+  },
+  {
+    "slug": "express-generator",
+    "label": "Express Generator",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/starter/generator.html"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/4x/api.html"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+  },
+  {
+    "slug": "logging",
+    "label": "Logging",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+  },
+  {
+    "slug": "typescript-express",
+    "label": "TypeScript Express",
+    "group": "Ecosystem",
+    "docUrl": "https://expressjs.com/en/5x/api.html"
   }
 ]
