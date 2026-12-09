@@ -3,240 +3,480 @@
     "slug": "app",
     "label": "App",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/5x/api/application/"
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "labels": {
+      "en": "App",
+      "fr": "App",
+      "ru": "Приложение",
+      "zh": "应用"
+    }
   },
   {
     "slug": "routing",
     "label": "Routing",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/guide/routing.html"
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "labels": {
+      "en": "Routing",
+      "fr": "Routage",
+      "ru": "Маршрутизация",
+      "zh": "路由"
+    }
   },
   {
     "slug": "middleware",
     "label": "Middleware",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/guide/using-middleware.html"
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "labels": {
+      "en": "Middleware",
+      "fr": "Middleware",
+      "ru": "Middleware",
+      "zh": "中间件"
+    }
   },
   {
     "slug": "request",
     "label": "Request",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/5x/api/request/"
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "labels": {
+      "en": "Request",
+      "fr": "Requête",
+      "ru": "Запрос",
+      "zh": "请求"
+    }
   },
   {
     "slug": "response",
     "label": "Response",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/5x/api/response/"
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "labels": {
+      "en": "Response",
+      "fr": "Réponse",
+      "ru": "Ответ",
+      "zh": "响应"
+    }
   },
   {
     "slug": "router",
     "label": "Router",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/5x/api/router/"
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "labels": {
+      "en": "Router",
+      "fr": "Routeur",
+      "ru": "Роутер",
+      "zh": "路由器"
+    }
   },
   {
     "slug": "error-handling",
     "label": "Error Handling",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/guide/error-handling.html"
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
   },
   {
     "slug": "static-files",
     "label": "Static Files",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/starter/static-files.html"
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "labels": {
+      "en": "Static Files",
+      "fr": "Fichiers statiques",
+      "ru": "Статические файлы",
+      "zh": "静态文件"
+    }
   },
   {
     "slug": "params",
     "label": "Params",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/guide/routing.html"
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "labels": {
+      "en": "Params",
+      "fr": "Params",
+      "ru": "Параметры",
+      "zh": "参数"
+    }
   },
   {
     "slug": "query",
     "label": "Query",
     "group": "Core",
-    "docUrl": "https://expressjs.com/en/5x/api/request/"
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "labels": {
+      "en": "Query",
+      "fr": "Requête",
+      "ru": "Запрос",
+      "zh": "查询"
+    }
   },
   {
     "slug": "body-parsers",
     "label": "Body Parsers",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "labels": {
+      "en": "Body Parsers",
+      "fr": "Analyseurs de corps",
+      "ru": "Парсеры тела запроса",
+      "zh": "请求体解析器"
+    }
   },
   {
     "slug": "json",
     "label": "JSON",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/5x/api.html"
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "labels": {
+      "en": "JSON",
+      "fr": "JSON",
+      "ru": "JSON",
+      "zh": "JSON"
+    }
   },
   {
     "slug": "urlencoded",
     "label": "URL-encoded",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/5x/api.html"
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "labels": {
+      "en": "URL-encoded",
+      "fr": "URL-encodé",
+      "ru": "URL-кодирование",
+      "zh": "URL 编码"
+    }
   },
   {
     "slug": "file-upload",
     "label": "File Upload",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "labels": {
+      "en": "File Upload",
+      "fr": "Envoi de fichier",
+      "ru": "Загрузка файла",
+      "zh": "文件上传"
+    }
   },
   {
     "slug": "validation",
     "label": "Validation",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/resources/middleware.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "labels": {
+      "en": "Validation",
+      "fr": "Validation",
+      "ru": "Валидация",
+      "zh": "验证"
+    }
   },
   {
     "slug": "cookies",
     "label": "Cookies",
     "group": "Body and validation",
-    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "labels": {
+      "en": "Cookies",
+      "fr": "Cookies",
+      "ru": "Файлы cookie",
+      "zh": "Cookie"
+    }
   },
   {
     "slug": "views",
     "label": "Views",
     "group": "Views",
-    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html"
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "labels": {
+      "en": "Views",
+      "fr": "Vues",
+      "ru": "Представления",
+      "zh": "视图"
+    }
   },
   {
     "slug": "template-engines",
     "label": "Template Engines",
     "group": "Views",
-    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html"
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "labels": {
+      "en": "Template Engines",
+      "fr": "Moteurs de templates",
+      "ru": "Движки шаблонов",
+      "zh": "模板引擎"
+    }
   },
   {
     "slug": "locals",
     "label": "Locals",
     "group": "Views",
-    "docUrl": "https://expressjs.com/en/4x/api.html"
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "labels": {
+      "en": "Locals",
+      "fr": "Locals",
+      "ru": "Локальные данные",
+      "zh": "局部变量"
+    }
   },
   {
     "slug": "static-assets",
     "label": "Static Assets",
     "group": "Views",
-    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "labels": {
+      "en": "Static Assets",
+      "fr": "Ressources statiques",
+      "ru": "Статические ассеты",
+      "zh": "静态资源"
+    }
   },
   {
     "slug": "authentication",
     "label": "Authentication",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "labels": {
+      "en": "Authentication",
+      "fr": "Authentification",
+      "ru": "Аутентификация",
+      "zh": "身份验证"
+    }
   },
   {
     "slug": "passport",
     "label": "Passport",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/resources/middleware.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "labels": {
+      "en": "Passport",
+      "fr": "Passport",
+      "ru": "Passport",
+      "zh": "Passport"
+    }
   },
   {
     "slug": "sessions",
     "label": "Sessions",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/resources/middleware/session.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "labels": {
+      "en": "Sessions",
+      "fr": "Sessions",
+      "ru": "Сессии",
+      "zh": "会话"
+    }
   },
   {
     "slug": "cors",
     "label": "CORS",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "labels": {
+      "en": "CORS",
+      "fr": "CORS",
+      "ru": "CORS",
+      "zh": "CORS"
+    }
   },
   {
     "slug": "helmet",
     "label": "Helmet",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "labels": {
+      "en": "Helmet",
+      "fr": "Helmet",
+      "ru": "Helmet",
+      "zh": "Helmet"
+    }
   },
   {
     "slug": "rate-limiting",
     "label": "Rate Limiting",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "labels": {
+      "en": "Rate Limiting",
+      "fr": "Limitation de débit",
+      "ru": "Ограничение частоты запросов",
+      "zh": "速率限制"
+    }
   },
   {
     "slug": "security",
     "label": "Security",
     "group": "Security",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "labels": {
+      "en": "Security",
+      "fr": "Sécurité",
+      "ru": "Безопасность",
+      "zh": "安全"
+    }
   },
   {
     "slug": "sub-apps",
     "label": "Sub Apps",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/4x/api.html"
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "labels": {
+      "en": "Sub Apps",
+      "fr": "Sous-applications",
+      "ru": "Вложенные приложения",
+      "zh": "子应用"
+    }
   },
   {
     "slug": "mounting",
     "label": "Mounting",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/guide/using-middleware.html"
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "labels": {
+      "en": "Mounting",
+      "fr": "Montage",
+      "ru": "Монтирование",
+      "zh": "挂载"
+    }
   },
   {
     "slug": "async-handlers",
     "label": "Async Handlers",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/guide/error-handling.html"
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "labels": {
+      "en": "Async Handlers",
+      "fr": "Gestionnaires asynchrones",
+      "ru": "Асинхронные обработчики",
+      "zh": "异步处理器"
+    }
   },
   {
     "slug": "streaming",
     "label": "Streaming",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/4x/api.html"
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "labels": {
+      "en": "Streaming",
+      "fr": "Streaming",
+      "ru": "Стриминг",
+      "zh": "流式传输"
+    }
   },
   {
     "slug": "proxy",
     "label": "Proxy",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html"
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "labels": {
+      "en": "Proxy",
+      "fr": "Proxy",
+      "ru": "Прокси",
+      "zh": "代理"
+    }
   },
   {
     "slug": "clustering",
     "label": "Clustering",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "labels": {
+      "en": "Clustering",
+      "fr": "Clustering",
+      "ru": "Кластеризация",
+      "zh": "集群"
+    }
   },
   {
     "slug": "graceful-shutdown",
     "label": "Graceful Shutdown",
     "group": "Advanced",
-    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html"
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "labels": {
+      "en": "Graceful Shutdown",
+      "fr": "Arrêt propre",
+      "ru": "Корректное завершение работы",
+      "zh": "优雅停机"
+    }
   },
   {
     "slug": "express-generator",
     "label": "Express Generator",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/starter/generator.html"
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "labels": {
+      "en": "Express Generator",
+      "fr": "Express Generator",
+      "ru": "Генератор Express",
+      "zh": "Express 生成器"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/4x/api.html"
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "labels": {
+      "en": "Deployment",
+      "fr": "Déploiement",
+      "ru": "Деплой",
+      "zh": "部署"
+    }
   },
   {
     "slug": "logging",
     "label": "Logging",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html"
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "labels": {
+      "en": "Logging",
+      "fr": "Journalisation",
+      "ru": "Логирование",
+      "zh": "日志记录"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html"
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   },
   {
     "slug": "typescript-express",
     "label": "TypeScript Express",
     "group": "Ecosystem",
-    "docUrl": "https://expressjs.com/en/5x/api.html"
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "labels": {
+      "en": "TypeScript Express",
+      "fr": "TypeScript Express",
+      "ru": "TypeScript Express",
+      "zh": "TypeScript Express"
+    }
   }
 ]
