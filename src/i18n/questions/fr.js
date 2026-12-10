@@ -2231,7 +2231,7 @@ export const questions = [
     "question": "Pourquoi le paramètre trust proxy doit-il être configuré avec prudence ?",
     "options": [
       "Il modifie le moteur de templates",
-      "Il fait faire confiance à Express à des en-têtes de transfert fournis par le client qui peuvent être falsifiés",
+      "Il amène Express à faire confiance aux en-têtes de transfert fournis par le client, qui peuvent être falsifiés",
       "Il désactive tous les cookies",
       "Il empêche les middlewares de s'exécuter"
     ],
@@ -2322,7 +2322,7 @@ export const questions = [
     "options": [
       "Désactiver toute journalisation",
       "Utiliser uniquement des middlewares synchrones",
-      "Réduire à zéro la taille du cache de templates",
+      "Augmenter à zéro la taille du cache de templates",
       "Exécuter un processus par cœur avec le clustering ou un gestionnaire de processus"
     ],
     "correctIndex": 3,
