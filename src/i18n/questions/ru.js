@@ -762,7 +762,7 @@ export const questions = [
     "question": "Что отправляет встроенный обработчик ошибок Express, когда ошибка не обрабатывается пользовательским error middleware?",
     "options": [
       "Страницу 404",
-      "Ответ 500, со стеком трейса только в режиме разработки",
+      "Ответ 500, с трассировкой стека только в режиме разработки",
       "Пустой ответ 200",
       "Перенаправление на /error"
     ],
@@ -1192,7 +1192,7 @@ export const questions = [
       "301 с Location /new"
     ],
     "correctIndex": 3,
-    "explanation": "Указание 301 первым аргументом переопределяет умолчательный 302, а Location задаётся равным /new.",
+    "explanation": "Если первым аргументом указать 301, он переопределяет 302 по умолчанию, а Location устанавливается в /new.",
     "docUrl": "https://expressjs.com/en/5x/api/response/",
     "topics": [
       "response"
@@ -1401,7 +1401,7 @@ export const questions = [
       "500 с телом x",
       "404",
       "200 с телом x",
-      "Стек трейса в рабочей среде"
+      "Трассировка стека в рабочей среде"
     ],
     "correctIndex": 0,
     "explanation": "Выброшенная ошибка попадает в error middleware с четырьмя аргументами, которое отправляет статус 500 с сообщением в качестве тела.",
@@ -1705,7 +1705,7 @@ export const questions = [
       "Cache-Control: no-store"
     ],
     "correctIndex": 2,
-    "explanation": "Middleware cors с опциями по умолчанию задаёт Access-Control-Allow-Origin равным шаблонному значению.",
+    "explanation": "Middleware cors с опциями по умолчанию задаёт Access-Control-Allow-Origin равным подстановочному значению (*).",
     "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
     "topics": [
       "cors",
@@ -2620,7 +2620,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Что делает res.clearCookie(\"theme\")?",
     "options": [
-      "Отправляет заголовок Set-Cookie, истекающий именованную cookie",
+      "Отправляет заголовок Set-Cookie с истёкшим сроком действия указанной cookie",
       "Удаляет cookie только из хранилища сервера",
       "Шифрует значение cookie",
       "Задаёт req.cookies равным пустому объекту"
@@ -2804,7 +2804,7 @@ export const questions = [
       "Выбрасывает ошибку, поскольку destroy не нужен обратный вызов"
     ],
     "correctIndex": 0,
-    "explanation": "req.session.destroy удаляет сессию на стороне сервера, а обратный вызов выполняет перенаправление после завершении этой работы.",
+    "explanation": "req.session.destroy удаляет сессию на стороне сервера, а обратный вызов выполняет перенаправление после завершения этой работы.",
     "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
     "topics": [
       "sessions",
@@ -3353,7 +3353,7 @@ export const questions = [
     "question": "Что нужно этому тесту?\\nconst request = require(\"supertest\");\\nconst app = require(\"../app\");\\ntest(\"ok\", async () => {\\n  const res = await request(app).get(\"/\");\\n  expect(res.status).toBe(200);\\n});",
     "options": [
       "Сначала app должен начать слушать порт 3000",
-      "Должен быть запущен браузер",
+      "Логгер morgan",
       "Движок представлений должен быть Pug",
       "app должен экспортировать приложение Express"
     ],
@@ -3534,7 +3534,7 @@ export const questions = [
       "saveUninitialized: false удаляет все сессии",
       "Секрет должен быть числовым",
       "resave: false запрещает сохранять cookie",
-      "secure-cookie требуют HTTPS-запроса, поэтому доверие к прокси должно быть настроено корректно"
+      "Защищённые cookie требуют HTTPS-запроса, поэтому доверие к прокси должно быть настроено корректно"
     ],
     "correctIndex": 3,
     "explanation": "Secure-cookie отправляется только по HTTPS, поэтому Express должен корректно распознавать проксированное защищённое соединение через настройку trust proxy.",

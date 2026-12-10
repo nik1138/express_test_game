@@ -412,7 +412,7 @@ export const questions = [
       "保留客户端发送的原始混合大小写",
       "小写形式",
       "大写形式",
-      "原始响应头行的数组"
+      "原始请求头行的数组"
     ],
     "correctIndex": 1,
     "explanation": "Express 呈现请求头时使用小写的键，而 req.get 可以不区分大小写地查找请求头。",
@@ -520,7 +520,7 @@ export const questions = [
       "把请求体解析为 JSON"
     ],
     "correctIndex": 0,
-    "explanation": "res.json 会用 JSON.stringify 序列化该值，并把 Content-Type 请求头设置为 application/json。",
+    "explanation": "res.json 会用 JSON.stringify 序列化该值，并把 Content-Type 响应头设置为 application/json。",
     "docUrl": "https://expressjs.com/en/5x/api/response/",
     "topics": [
       "response",
@@ -589,7 +589,7 @@ export const questions = [
       "把 Content-Type 设置为 application/json"
     ],
     "correctIndex": 3,
-    "explanation": "res.type 根据 MIME 类型或扩展名设置 Content-Type 请求头，因此 json 会映射为 application/json。",
+    "explanation": "res.type 根据 MIME 类型或扩展名设置 Content-Type 响应头，因此 json 会映射为 application/json。",
     "docUrl": "https://expressjs.com/en/5x/api/response/",
     "topics": [
       "response",
@@ -745,7 +745,7 @@ export const questions = [
     "options": [
       "它忽略该拒绝",
       "它总是发送 200 响应",
-      "它按设计要求每个处理函数都使用 try/catch",
+      "它要求每个处理函数都使用 try/catch（这是设计使然）",
       "它会自动把拒绝转发到错误处理链"
     ],
     "correctIndex": 3,
@@ -1509,7 +1509,7 @@ export const questions = [
       "must-revalidate"
     ],
     "correctIndex": 1,
-    "explanation": "maxAge 选项会被换算为秒，因此一天变成 Cache-Control 请求头中的 max-age=86400。",
+    "explanation": "maxAge 选项会被换算为秒，因此一天变成 Cache-Control 响应头中的 max-age=86400。",
     "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
     "topics": [
       "static-assets",
@@ -1697,7 +1697,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "这段配置会给响应添加哪个请求头？\nconst cors = require(\"cors\");\napp.use(cors());",
+    "question": "这段配置会给响应添加哪个响应头？",
     "options": [
       "Content-Security-Policy",
       "X-Frame-Options",
@@ -3305,7 +3305,7 @@ export const questions = [
       "undefined"
     ],
     "correctIndex": 2,
-    "explanation": "禁用代理信任时，Express 会忽略转发过来的响应头，而使用直接连接的地址。",
+    "explanation": "禁用代理信任时，Express 会忽略转发过来的请求头，而使用直接连接的地址。",
     "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
     "topics": [
       "proxy",
@@ -3694,13 +3694,13 @@ export const questions = [
     "type": "theoretical",
     "question": "trust proxy 设置启用了什么？",
     "options": [
-      "使 Express 信任代理传来的 X-Forwarded-* 响应头",
+      "使 Express 信任代理传来的 X-Forwarded-* 请求头",
       "自动配置 TLS 证书",
       "响应压缩",
       "会话加密"
     ],
     "correctIndex": 0,
-    "explanation": "默认情况下 Express 会忽略转发过来的响应头。启用 trust proxy 后，req.ip、req.protocol 和 req.secure 可反映受信任代理传来的值。",
+    "explanation": "默认情况下 Express 会忽略转发过来的请求头。启用 trust proxy 后，req.ip、req.protocol 和 req.secure 可反映受信任代理传来的值。",
     "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
     "topics": [
       "proxy",
@@ -3710,7 +3710,7 @@ export const questions = [
   {
     "id": 210,
     "type": "theoretical",
-    "question": "启用 trust proxy 后，哪个响应头可以决定 req.protocol？",
+    "question": "启用 trust proxy 后，哪个请求头可以决定 req.protocol？",
     "options": [
       "Content-Type",
       "Accept-Encoding",
@@ -3731,12 +3731,12 @@ export const questions = [
     "question": "Express 默认如何处理 X-Forwarded-For？",
     "options": [
       "始终信任最左侧的地址",
-      "除非配置了 trust proxy，否则忽略转发过来的响应头",
+      "除非配置了 trust proxy，否则忽略转发过来的请求头",
       "将所有请求视为 HTTPS",
       "以 403 拒绝该请求"
     ],
     "correctIndex": 1,
-    "explanation": "出于安全原因，trust proxy 默认值为 false，因此在显式启用该设置前，转发过来的响应头会被忽略。",
+    "explanation": "出于安全原因，trust proxy 默认值为 false，因此在显式启用该设置前，转发过来的请求头会被忽略。",
     "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
     "topics": [
       "proxy",
