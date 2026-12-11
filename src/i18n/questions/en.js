@@ -1,4 +1,5 @@
-// Express questions (en), from the standalone question bank.
+// Text sourced verbatim from this bank's question chunks.
+// type, topics and docUrl metadata are identical across locales.
 export const questions = [
   {
     "id": 1,
@@ -883,7 +884,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "What does this code do?\\nconst express = require(\"express\");\\nconst app = express();\\napp.listen(3000);",
+    "question": "What does this code do?\n\n```\nconst express = require(\"express\");\nconst app = express();\napp.listen(3000);\n```",
     "options": [
       "Creates but does not start a server",
       "Starts an HTTP server listening on port 3000",
@@ -900,7 +901,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "What header is missing from responses with this setup?\\nconst app = express();\\napp.disable(\"x-powered-by\");\\napp.get(\"/\", (req, res) => res.send(\"ok\"));",
+    "question": "What header is missing from responses with this setup?\n\n```\nconst app = express();\napp.disable(\"x-powered-by\");\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "Content-Type",
       "Date",
@@ -918,7 +919,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "What does req.ip return for a request with X-Forwarded-For when this is set?\\napp.set(\"trust proxy\", 1);\\napp.get(\"/ip\", (req, res) => res.send(req.ip));",
+    "question": "What does req.ip return for a request with X-Forwarded-For when this is set?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
     "options": [
       "The direct socket address always",
       "The client address from the trusted proxy header",
@@ -937,7 +938,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "Which handler responds to GET /user?\\napp.get(\"/user\", (req, res) => res.send(\"get\"));\\napp.post(\"/user\", (req, res) => res.send(\"post\"));",
+    "question": "Which handler responds to GET /user?\n\n```\napp.get(\"/user\", (req, res) => res.send(\"get\"));\napp.post(\"/user\", (req, res) => res.send(\"post\"));\n```",
     "options": [
       "The post handler",
       "Both handlers in order",
@@ -954,7 +955,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "What is the response to DELETE /secret?\\napp.all(\"/secret\", (req, res) => {\\n  res.send(\"locked\");\\n});",
+    "question": "What is the response to DELETE /secret?\n\n```\napp.all(\"/secret\", (req, res) => {\n  res.send(\"locked\");\n});\n```",
     "options": [
       "404 Not Found",
       "405 Method Not Allowed",
@@ -971,7 +972,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "What does GET /book receive?\\napp.route(\"/book\")\\n  .get((req, res) => res.send(\"read\"))\\n  .post((req, res) => res.send(\"write\"));",
+    "question": "What does GET /book receive?\n\n```\napp.route(\"/book\")\n  .get((req, res) => res.send(\"read\"))\n  .post((req, res) => res.send(\"write\"));\n```",
     "options": [
       "read",
       "write",
@@ -988,7 +989,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "What is req.params.splat for GET /a/b/c?\\napp.get(\"/a/*splat\", (req, res) => {\\n  res.json(req.params);\\n});",
+    "question": "What is req.params.splat for GET /a/b/c?\n\n```\napp.get(\"/a/*splat\", (req, res) => {\n  res.json(req.params);\n});\n```",
     "options": [
       "b",
       "undefined",
@@ -1006,7 +1007,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "What does GET /user/42 respond with?\\napp.get(\"/user/:id\", (req, res) => {\\n  res.send(req.params.id);\\n});",
+    "question": "What does GET /user/42 respond with?\n\n```\napp.get(\"/user/:id\", (req, res) => {\n  res.send(req.params.id);\n});\n```",
     "options": [
       "undefined",
       "42",
@@ -1024,7 +1025,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "What does GET /u/7 respond with?\\napp.param(\"id\", (req, res, next, val) => {\\n  req.num = Number(val);\\n  next();\\n});\\napp.get(\"/u/:id\", (req, res) => res.json(req.num));",
+    "question": "What does GET /u/7 respond with?\n\n```\napp.param(\"id\", (req, res, next, val) => {\n  req.num = Number(val);\n  next();\n});\napp.get(\"/u/:id\", (req, res) => res.json(req.num));\n```",
     "options": [
       "\"7\"",
       "null",
@@ -1042,7 +1043,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "What is req.params.id for GET /f/a%20b?\\napp.get(\"/f/:id\", (req, res) => {\\n  res.json(req.params);\\n});",
+    "question": "What is req.params.id for GET /f/a%20b?\n\n```\napp.get(\"/f/:id\", (req, res) => {\n  res.json(req.params);\n});\n```",
     "options": [
       "a b",
       "a%20b",
@@ -1059,7 +1060,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "What is JSON-encoded in the response to GET /s?tag=js&tag=node?\\napp.get(\"/s\", (req, res) => {\\n  res.json(req.query.tag);\\n});",
+    "question": "What is JSON-encoded in the response to GET /s?tag=js&tag=node?\n\n```\napp.get(\"/s\", (req, res) => {\n  res.json(req.query.tag);\n});\n```",
     "options": [
       "[\"js\", \"node\"]",
       "\"js\"",
@@ -1077,7 +1078,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "What is sent for GET /q?page=2?\\napp.get(\"/q\", (req, res) => {\\n  res.send(typeof req.query.page);\\n});",
+    "question": "What is sent for GET /q?page=2?\n\n```\napp.get(\"/q\", (req, res) => {\n  res.send(typeof req.query.page);\n});\n```",
     "options": [
       "number",
       "object",
@@ -1095,7 +1096,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "What is the response body for GET /h with header X-Token: abc?\\napp.get(\"/h\", (req, res) => {\\n  res.send(req.get(\"x-token\"));\\n});",
+    "question": "What is the response body for GET /h with header X-Token: abc?\n\n```\napp.get(\"/h\", (req, res) => {\n  res.send(req.get(\"x-token\"));\n});\n```",
     "options": [
       "undefined",
       "x-token",
@@ -1112,7 +1113,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "What does res.send print for GET /admin/users?\\nconst r = express.Router();\\nr.get(\"/users\", (req, res) => res.send(req.originalUrl));\\napp.use(\"/admin\", r);",
+    "question": "What does res.send print for GET /admin/users?\n\n```\nconst r = express.Router();\nr.get(\"/users\", (req, res) => res.send(req.originalUrl));\napp.use(\"/admin\", r);\n```",
     "options": [
       "/users",
       "/admin/users",
@@ -1130,7 +1131,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "What is req.path for GET /p?x=1?\\napp.get(\"/p\", (req, res) => {\\n  res.send(req.path);\\n});",
+    "question": "What is req.path for GET /p?x=1?\n\n```\napp.get(\"/p\", (req, res) => {\n  res.send(req.path);\n});\n```",
     "options": [
       "/p?x=1",
       "?x=1",
@@ -1147,7 +1148,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "What does this endpoint receive for a request with Cookie: theme=dark?\\napp.use(cookieParser());\\napp.get(\"/c\", (req, res) => {\\n  res.json(req.cookies);\\n});",
+    "question": "What does this endpoint receive for a request with Cookie: theme=dark?\n\n```\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => {\n  res.json(req.cookies);\n});\n```",
     "options": [
       "{}",
       "{\"theme\":\"dark\"}",
@@ -1166,7 +1167,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "What status and body does this send?\\napp.post(\"/item\", (req, res) => {\\n  res.status(201).json({ ok: true });\\n});",
+    "question": "What status and body does this send?\n\n```\napp.post(\"/item\", (req, res) => {\n  res.status(201).json({ ok: true });\n});\n```",
     "options": [
       "201 with {\"ok\":true}",
       "200 with {\"ok\":true}",
@@ -1184,7 +1185,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "What does GET /old receive?\\napp.get(\"/old\", (req, res) => {\\n  res.redirect(301, \"/new\");\\n});",
+    "question": "What does GET /old receive?\n\n```\napp.get(\"/old\", (req, res) => {\n  res.redirect(301, \"/new\");\n});\n```",
     "options": [
       "302 with Location /new",
       "301 with body /new only",
@@ -1201,7 +1202,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "What content type is sent here?\\napp.get(\"/html\", (req, res) => {\\n  res.type(\"html\").send(\"<b>hi</b>\");\\n});",
+    "question": "What content type is sent here?\n\n```\napp.get(\"/html\", (req, res) => {\n  res.type(\"html\").send(\"<b>hi</b>\");\n});\n```",
     "options": [
       "text/plain",
       "application/json",
@@ -1218,7 +1219,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "Why does this handler fail?\\napp.get(\"/file\", (req, res) => {\\n  res.sendFile(\"report.pdf\");\\n});",
+    "question": "Why does this handler fail?\n\n```\napp.get(\"/file\", (req, res) => {\n  res.sendFile(\"report.pdf\");\n});\n```",
     "options": [
       "An absolute path or root option is required",
       "sendFile only accepts URLs",
@@ -1235,7 +1236,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "What does the client receive?\\napp.get(\"/head\", (req, res) => {\\n  res.set(\"X-A\", \"1\");\\n  res.end();\\n});",
+    "question": "What does the client receive?\n\n```\napp.get(\"/head\", (req, res) => {\n  res.set(\"X-A\", \"1\");\n  res.end();\n});\n```",
     "options": [
       "Body \"X-A: 1\"",
       "Header X-A: 1 with an empty body",
@@ -1252,7 +1253,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "What is logged when GET / is requested?\\napp.use((req, res, next) => {\\n  console.log(\"before\");\\n  next();\\n});\\napp.get(\"/\", (req, res) => {\\n  console.log(\"route\");\\n  res.send(\"ok\");\\n});",
+    "question": "What is logged when GET / is requested?\n\n```\napp.use((req, res, next) => {\n  console.log(\"before\");\n  next();\n});\napp.get(\"/\", (req, res) => {\n  console.log(\"route\");\n  res.send(\"ok\");\n});\n```",
     "options": [
       "route then before",
       "only route",
@@ -1270,7 +1271,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "What is the response to GET /x?\\napp.use((req, res, next) => {\\n  res.send(\"stop\");\\n});\\napp.get(\"/x\", (req, res) => res.send(\"route\"));",
+    "question": "What is the response to GET /x?\n\n```\napp.use((req, res, next) => {\n  res.send(\"stop\");\n});\napp.get(\"/x\", (req, res) => res.send(\"route\"));\n```",
     "options": [
       "route",
       "stop",
@@ -1287,7 +1288,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Which requests run the function?\\napp.use(\"/api\", (req, res, next) => {\\n  console.log(\"api\");\\n  next();\\n});",
+    "question": "Which requests run the function?\n\n```\napp.use(\"/api\", (req, res, next) => {\n  console.log(\"api\");\n  next();\n});\n```",
     "options": [
       "Only GET /api",
       "Only POST /api",
@@ -1305,7 +1306,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "What happens for POST / with body { bad json?\\napp.use(express.json());\\napp.post(\"/\", (req, res) => res.json(req.body));",
+    "question": "What happens for POST / with body { bad json?\n\n```\napp.use(express.json());\napp.post(\"/\", (req, res) => res.json(req.body));\n```",
     "options": [
       "req.body is the raw string",
       "An empty 200 response",
@@ -1324,7 +1325,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "What does GET /api/x respond with?\\nconst r = express.Router();\\nr.get(\"/x\", (req, res) => res.send(\"ok\"));\\napp.use(\"/api\", r);",
+    "question": "What does GET /api/x respond with?\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"ok\"));\napp.use(\"/api\", r);\n```",
     "options": [
       "ok",
       "404",
@@ -1342,7 +1343,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "When does the log middleware run?\\nconst r = express.Router();\\nr.use((req, res, next) => {\\n  console.log(\"hit\");\\n  next();\\n});\\nr.get(\"/a\", (req, res) => res.send(\"a\"));\\napp.use(\"/r\", r);",
+    "question": "When does the log middleware run?\n\n```\nconst r = express.Router();\nr.use((req, res, next) => {\n  console.log(\"hit\");\n  next();\n});\nr.get(\"/a\", (req, res) => res.send(\"a\"));\napp.use(\"/r\", r);\n```",
     "options": [
       "Only for GET /r/a",
       "Only for errors",
@@ -1360,7 +1361,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "Which req.params key is missing in the child handler?\\nconst r = express.Router();\\nr.get(\"/:tab\", (req, res) => res.json(req.params));\\napp.use(\"/u/:id\", r);",
+    "question": "Which req.params key is missing in the child handler?\n\n```\nconst r = express.Router();\nr.get(\"/:tab\", (req, res) => res.json(req.params));\napp.use(\"/u/:id\", r);\n```",
     "options": [
       "tab",
       "id",
@@ -1378,7 +1379,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "What does PUT /item receive?\\nconst r = express.Router();\\nr.route(\"/item\")\\n  .get((req, res) => res.send(\"get\"))\\n  .put((req, res) => res.send(\"put\"));\\napp.use(r);",
+    "question": "What does PUT /item receive?\n\n```\nconst r = express.Router();\nr.route(\"/item\")\n  .get((req, res) => res.send(\"get\"))\n  .put((req, res) => res.send(\"put\"));\napp.use(r);\n```",
     "options": [
       "get",
       "404",
@@ -1396,7 +1397,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "What is the response to GET /boom?\\napp.get(\"/boom\", () => {\\n  throw new Error(\"x\");\\n});\\napp.use((err, req, res, next) => {\\n  res.status(500).send(err.message);\\n});",
+    "question": "What is the response to GET /boom?\n\n```\napp.get(\"/boom\", () => {\n  throw new Error(\"x\");\n});\napp.use((err, req, res, next) => {\n  res.status(500).send(err.message);\n});\n```",
     "options": [
       "500 with body x",
       "404",
@@ -1413,7 +1414,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "How does Express 5 treat this handler?\\napp.get(\"/async\", async (req, res) => {\\n  throw new Error(\"fail\");\\n});\\napp.use((err, req, res, next) => res.status(500).send(err.message));",
+    "question": "How does Express 5 treat this handler?\n\n```\napp.get(\"/async\", async (req, res) => {\n  throw new Error(\"fail\");\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
     "options": [
       "The rejection is forwarded to the error middleware",
       "The rejection is ignored and the request hangs",
@@ -1431,7 +1432,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "Which function runs after next(err)?\\napp.get(\"/a\", (req, res, next) => next(new Error(\"bad\")));\\napp.use((req, res) => res.send(\"normal\"));\\napp.use((err, req, res, next) => res.status(400).send(err.message));",
+    "question": "Which function runs after next(err)?\n\n```\napp.get(\"/a\", (req, res, next) => next(new Error(\"bad\")));\napp.use((req, res) => res.send(\"normal\"));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
     "options": [
       "The normal app.use handler",
       "Both",
@@ -1449,7 +1450,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "What is returned for GET /missing?\\napp.get(\"/ok\", (req, res) => res.send(\"ok\"));\\napp.use((req, res) => res.status(404).send(\"nope\"));",
+    "question": "What is returned for GET /missing?\n\n```\napp.get(\"/ok\", (req, res) => res.send(\"ok\"));\napp.use((req, res) => res.status(404).send(\"nope\"));\n```",
     "options": [
       "ok",
       "500",
@@ -1467,7 +1468,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "What does GET /style.css return?\\napp.use(express.static(\"public\"));\\n\\n// public/style.css exists",
+    "question": "What does GET /style.css return?\n\n```\napp.use(express.static(\"public\"));\n\n// public/style.css exists\n```",
     "options": [
       "404",
       "The contents of public/style.css",
@@ -1484,7 +1485,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "What is served for GET / when public/index.html exists?\\napp.use(express.static(\"public\"));",
+    "question": "What is served for GET / when public/index.html exists?\n\n```\napp.use(express.static(\"public\"));\n```",
     "options": [
       "404",
       "A directory listing",
@@ -1501,7 +1502,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "Which Cache-Control directive is set for static files?\\napp.use(express.static(\"public\", { maxAge: \"1d\" }));",
+    "question": "Which Cache-Control directive is set for static files?\n\n```\napp.use(express.static(\"public\", { maxAge: \"1d\" }));\n```",
     "options": [
       "no-cache",
       "max-age=86400",
@@ -1519,7 +1520,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "What is req.body.a for a JSON POST with body {\"a\":1}?\\napp.use(express.json());\\napp.post(\"/\", (req, res) => res.json(req.body.a));",
+    "question": "What is req.body.a for a JSON POST with body {\"a\":1}?\n\n```\napp.use(express.json());\napp.post(\"/\", (req, res) => res.json(req.body.a));\n```",
     "options": [
       "1",
       "undefined",
@@ -1537,7 +1538,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "What happens to a POST with Content-Type text/plain?\\napp.use(express.json());\\napp.post(\"/\", (req, res) => res.json(req.body ?? null));",
+    "question": "What happens to a POST with Content-Type text/plain?\n\n```\napp.use(express.json());\napp.post(\"/\", (req, res) => res.json(req.body ?? null));\n```",
     "options": [
       "The text is parsed into req.body",
       "A 400 error is always sent",
@@ -1555,7 +1556,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "What does GET /data send?\\napp.get(\"/data\", (req, res) => {\\n  res.json({ a: 1 });\\n});",
+    "question": "What does GET /data send?\n\n```\napp.get(\"/data\", (req, res) => {\n  res.json({ a: 1 });\n});\n```",
     "options": [
       "Text a: 1 with text/html",
       "An empty 200 response",
@@ -1573,7 +1574,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "How is the response body formatted?\\napp.set(\"json spaces\", 2);\\napp.get(\"/x\", (req, res) => res.json({ a: 1 }));",
+    "question": "How is the response body formatted?\n\n```\napp.set(\"json spaces\", 2);\napp.get(\"/x\", (req, res) => res.json({ a: 1 }));\n```",
     "options": [
       "Pretty-printed with two-space indentation",
       "Minified {\"a\":1}",
@@ -1591,7 +1592,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "What is req.body.a.b for POST a[b]=c?\\napp.use(express.urlencoded({ extended: true }));\\napp.post(\"/\", (req, res) => res.send(req.body.a.b));",
+    "question": "What is req.body.a.b for POST a[b]=c?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/\", (req, res) => res.send(req.body.a.b));\n```",
     "options": [
       "undefined",
       "c",
@@ -1609,7 +1610,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "Which key exists in req.body for POST a[b]=c?\\napp.use(express.urlencoded({ extended: false }));\\napp.post(\"/\", (req, res) => res.json(Object.keys(req.body)));",
+    "question": "Which key exists in req.body for POST a[b]=c?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/\", (req, res) => res.json(Object.keys(req.body)));\n```",
     "options": [
       "a",
       "b",
@@ -1627,7 +1628,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "What property holds the uploaded file?\\nconst upload = multer({ dest: \"uploads/\" });\\napp.post(\"/up\", upload.single(\"avatar\"), (req, res) => {\\n  res.json({ name: req.file.originalname });\\n});",
+    "question": "What property holds the uploaded file?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/up\", upload.single(\"avatar\"), (req, res) => {\n  res.json({ name: req.file.originalname });\n});\n```",
     "options": [
       "req.files[0]",
       "req.file",
@@ -1644,7 +1645,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "What is req.files.length for two photos?\\nconst upload = multer({ dest: \"uploads/\" });\\napp.post(\"/photos\", upload.array(\"photos\", 2), (req, res) => {\\n  res.json(req.files.length);\\n});",
+    "question": "What is req.files.length for two photos?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/photos\", upload.array(\"photos\", 2), (req, res) => {\n  res.json(req.files.length);\n});\n```",
     "options": [
       "0",
       "1",
@@ -1661,7 +1662,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "What is required for res.render to find index?\\napp.set(\"view engine\", \"ejs\");\\napp.get(\"/\", (req, res) => {\\n  res.render(\"index\", { title: \"Hi\" });\\n});",
+    "question": "What is required for res.render to find index?\n\n```\napp.set(\"view engine\", \"ejs\");\napp.get(\"/\", (req, res) => {\n  res.render(\"index\", { title: \"Hi\" });\n});\n```",
     "options": [
       "A JSON body parser",
       "A static middleware",
@@ -1679,7 +1680,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "Where is site available in the template?\\napp.locals.site = \"Example\";\\napp.get(\"/\", (req, res) => {\\n  res.render(\"page\");\\n});",
+    "question": "Where is site available in the template?\n\n```\napp.locals.site = \"Example\";\napp.get(\"/\", (req, res) => {\n  res.render(\"page\");\n});\n```",
     "options": [
       "In the rendered view as a local variable",
       "Only in req.params",
@@ -1697,7 +1698,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "Which header does this add to responses?\\nconst cors = require(\"cors\");\\napp.use(cors());",
+    "question": "Which header does this add to responses?\n\n```\nconst cors = require(\"cors\");\napp.use(cors());\n```",
     "options": [
       "Content-Security-Policy",
       "X-Frame-Options",
@@ -1715,7 +1716,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "What does this middleware add?\\nconst helmet = require(\"helmet\");\\napp.use(helmet());",
+    "question": "What does this middleware add?\n\n```\nconst helmet = require(\"helmet\");\napp.use(helmet());\n```",
     "options": [
       "Request logging",
       "Several security-related HTTP headers",
@@ -1733,7 +1734,7 @@ export const questions = [
   {
     "id": 99,
     "type": "practical",
-    "question": "What does this setup produce for each request?\\nconst morgan = require(\"morgan\");\\napp.use(morgan(\"combined\"));",
+    "question": "What does this setup produce for each request?\n\n```\nconst morgan = require(\"morgan\");\napp.use(morgan(\"combined\"));\n```",
     "options": [
       "A combined JSON body",
       "An automatic 404",
@@ -1751,7 +1752,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "What does this session middleware provide?\\nconst session = require(\"express-session\");\\napp.use(session({ secret: \"key\", resave: false, saveUninitialized: false }));\\napp.get(\"/\", (req, res) => {\\n  res.send(typeof req.session);\\n});",
+    "question": "What does this session middleware provide?\n\n```\nconst session = require(\"express-session\");\napp.use(session({ secret: \"key\", resave: false, saveUninitialized: false }));\napp.get(\"/\", (req, res) => {\n  res.send(typeof req.session);\n});\n```",
     "options": [
       "\"object\"",
       "\"undefined\"",
@@ -2654,7 +2655,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "What status does an invalid email receive?\\nconst { body, validationResult } = require(\"express-validator\");\\napp.post(\"/signup\", body(\"email\").isEmail(), (req, res) => {\\n  if (!validationResult(req).isEmpty()) return res.status(400).send(\"invalid\");\\n  res.send(\"ok\");\\n});",
+    "question": "What status does an invalid email receive?\n\n```\nconst { body, validationResult } = require(\"express-validator\");\napp.post(\"/signup\", body(\"email\").isEmail(), (req, res) => {\n  if (!validationResult(req).isEmpty()) return res.status(400).send(\"invalid\");\n  res.send(\"ok\");\n});\n```",
     "options": [
       "200 with body ok",
       "404 Not Found",
@@ -2672,7 +2673,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "What happens for POST /age with JSON body {\"age\":17}?\\napp.use(express.json());\\napp.post(\"/age\", check(\"age\").isInt({ min: 18 }), (req, res) => {\\n  if (!validationResult(req).isEmpty()) return res.status(422).json({ ok: false });\\n  res.json({ ok: true });\\n});",
+    "question": "What happens for POST /age with JSON body {\"age\":17}?\n\n```\napp.use(express.json());\napp.post(\"/age\", check(\"age\").isInt({ min: 18 }), (req, res) => {\n  if (!validationResult(req).isEmpty()) return res.status(422).json({ ok: false });\n  res.json({ ok: true });\n});\n```",
     "options": [
       "200 with {\"ok\":true}",
       "400 because JSON parsing fails",
@@ -2690,7 +2691,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "What is req.body.name in the handler?\\napp.use(express.urlencoded({ extended: false }));\\napp.post(\"/name\", body(\"name\").trim().escape(), (req, res) => {\\n  res.send(req.body.name);\\n});",
+    "question": "What is req.body.name in the handler?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/name\", body(\"name\").trim().escape(), (req, res) => {\n  res.send(req.body.name);\n});\n```",
     "options": [
       "The trimmed value with HTML characters escaped",
       "The original unmodified value",
@@ -2708,7 +2709,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "What does GET /c return for a request with Cookie: theme=dark?\\napp.use(cookieParser());\\napp.get(\"/c\", (req, res) => {\\n  res.json(req.cookies);\\n});",
+    "question": "What does GET /c return for a request with Cookie: theme=dark?\n\n```\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => {\n  res.json(req.cookies);\n});\n```",
     "options": [
       "{}",
       "An error from cookieParser",
@@ -2725,7 +2726,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "What does req.signedCookies contain for a valid signed cookie?\\napp.use(cookieParser(\"secret\"));\\napp.get(\"/set\", (req, res) => res.cookie(\"role\", \"admin\", { signed: true }).send(\"set\"));\\napp.get(\"/get\", (req, res) => res.json(req.signedCookies));",
+    "question": "What does req.signedCookies contain for a valid signed cookie?\n\n```\napp.use(cookieParser(\"secret\"));\napp.get(\"/set\", (req, res) => res.cookie(\"role\", \"admin\", { signed: true }).send(\"set\"));\napp.get(\"/get\", (req, res) => res.json(req.signedCookies));\n```",
     "options": [
       "An empty object because signed cookies are not supported",
       "{\"role\":\"s:admin\"} with the signature prefix",
@@ -2743,7 +2744,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "What header does res.clearCookie(\"token\") produce?\\napp.get(\"/logout\", (req, res) => {\\n  res.clearCookie(\"token\");\\n  res.send(\"bye\");\\n});",
+    "question": "What header does res.clearCookie(\"token\") produce?\n\n```\napp.get(\"/logout\", (req, res) => {\n  res.clearCookie(\"token\");\n  res.send(\"bye\");\n});\n```",
     "options": [
       "Set-Cookie with an expired token cookie",
       "Content-Type: application/json",
@@ -2761,7 +2762,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "What is the body on the third request to /count by the same client?\\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: true }));\\napp.get(\"/count\", (req, res) => {\\n  req.session.views = (req.session.views || 0) + 1;\\n  res.send(String(req.session.views));\\n});",
+    "question": "What is the body on the third request to /count by the same client?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: true }));\napp.get(\"/count\", (req, res) => {\n  req.session.views = (req.session.views || 0) + 1;\n  res.send(String(req.session.views));\n});\n```",
     "options": [
       "1",
       "3",
@@ -2779,7 +2780,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "What changes when saveUninitialized is false here?\\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\\napp.get(\"/plain\", (req, res) => res.send(\"hi\"));\\napp.get(\"/set\", (req, res) => { req.session.user = \"a\"; res.send(\"ok\"); });",
+    "question": "What changes when saveUninitialized is false here?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\napp.get(\"/plain\", (req, res) => res.send(\"hi\"));\napp.get(\"/set\", (req, res) => { req.session.user = \"a\"; res.send(\"ok\"); });\n```",
     "options": [
       "No session cookie is saved for /plain until the session is modified",
       "Sessions are disabled for /set",
@@ -2796,7 +2797,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "What does the /out route accomplish?\\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: true }));\\napp.get(\"/out\", (req, res) => {\\n  req.session.destroy(() => res.redirect(\"/\"));\\n});",
+    "question": "What does the /out route accomplish?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: true }));\napp.get(\"/out\", (req, res) => {\n  req.session.destroy(() => res.redirect(\"/\"));\n});\n```",
     "options": [
       "Deletes the session data and then redirects",
       "Only deletes the cookie but keeps session data",
@@ -2814,7 +2815,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "Which file is rendered by GET /?\\napp.set(\"view engine\", \"pug\");\\napp.set(\"views\", \"./templates\");\\napp.get(\"/\", (req, res) => res.render(\"home\", { title: \"Hi\" }));",
+    "question": "Which file is rendered by GET /?\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"./templates\");\napp.get(\"/\", (req, res) => res.render(\"home\", { title: \"Hi\" }));\n```",
     "options": [
       "./templates/home.pug",
       "./views/home.pug",
@@ -2832,7 +2833,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "What does this engine registration allow?\\napp.engine(\"tpl\", (file, options, callback) => {\\n  callback(null, \"<h1>\" + options.title + \"</h1>\");\\n});\\napp.set(\"view engine\", \"tpl\");",
+    "question": "What does this engine registration allow?\n\n```\napp.engine(\"tpl\", (file, options, callback) => {\n  callback(null, \"<h1>\" + options.title + \"</h1>\");\n});\napp.set(\"view engine\", \"tpl\");\n```",
     "options": [
       "Only .pug files can be rendered",
       "res.render(\"page\", { title: \"Hi\" }) uses the custom renderer",
@@ -2850,7 +2851,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "Where is user available in the rendered template?\\napp.get(\"/dash\", (req, res) => {\\n  res.locals.user = \"Ada\";\\n  res.render(\"dash\");\\n});",
+    "question": "Where is user available in the rendered template?\n\n```\napp.get(\"/dash\", (req, res) => {\n  res.locals.user = \"Ada\";\n  res.render(\"dash\");\n});\n```",
     "options": [
       "Only inside the route handler",
       "In req.query automatically",
@@ -2868,7 +2869,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "Which Cache-Control directive does this static setup send for /app.css?\\napp.use(express.static(\"public\", { maxAge: 3600000 }));",
+    "question": "Which Cache-Control directive does this static setup send for /app.css?\n\n```\napp.use(express.static(\"public\", { maxAge: 3600000 }));\n```",
     "options": [
       "no-cache",
       "private",
@@ -2885,7 +2886,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "What is the response for GET /.env?\\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\\napp.get(\"*\", (req, res) => res.send(\"fallback\"));",
+    "question": "What is the response for GET /.env?\n\n```\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\napp.get(\"*\", (req, res) => res.send(\"fallback\"));\n```",
     "options": [
       "The contents of .env",
       "The fallback body",
@@ -2903,7 +2904,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "What does this password check do?\\napp.post(\"/login\", async (req, res) => {\\n  const ok = await bcrypt.compare(req.body.password, user.hash);\\n  res.send(ok ? \"welcome\" : \"denied\");\\n});",
+    "question": "What does this password check do?\n\n```\napp.post(\"/login\", async (req, res) => {\n  const ok = await bcrypt.compare(req.body.password, user.hash);\n  res.send(ok ? \"welcome\" : \"denied\");\n});\n```",
     "options": [
       "Compares a hash with the submitted password and answers accordingly",
       "Stores the password in a cookie",
@@ -2921,7 +2922,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "What must be registered before this route for req.user to be populated?\\napp.get(\"/me\", (req, res) => {\\n  res.json({ user: req.user || null });\\n});",
+    "question": "What must be registered before this route for req.user to be populated?\n\n```\napp.get(\"/me\", (req, res) => {\n  res.json({ user: req.user || null });\n});\n```",
     "options": [
       "express.static only",
       "cors() only",
@@ -2939,7 +2940,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "Where does a failed local login go?\\napp.post(\"/login\", passport.authenticate(\"local\", {\\n  failureRedirect: \"/login\",\\n  successRedirect: \"/dash\"\\n}));",
+    "question": "Where does a failed local login go?\n\n```\napp.post(\"/login\", passport.authenticate(\"local\", {\n  failureRedirect: \"/login\",\n  successRedirect: \"/dash\"\n}));\n```",
     "options": [
       "/dash",
       "/login",
@@ -2957,7 +2958,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "What does a browser see from another origin?\\napp.use(cors({ origin: \"https://client.example\" }));\\napp.get(\"/data\", (req, res) => res.json({ ok: true }));",
+    "question": "What does a browser see from another origin?\n\n```\napp.use(cors({ origin: \"https://client.example\" }));\napp.get(\"/data\", (req, res) => res.json({ ok: true }));\n```",
     "options": [
       "Access-Control-Allow-Origin set to *",
       "No CORS headers at all",
@@ -2974,7 +2975,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "What does the default cors() middleware send for cross-origin requests?\\napp.use(cors());\\napp.get(\"/api\", (req, res) => res.json({ ok: true }));",
+    "question": "What does the default cors() middleware send for cross-origin requests?\n\n```\napp.use(cors());\napp.get(\"/api\", (req, res) => res.json({ ok: true }));\n```",
     "options": [
       "Access-Control-Allow-Origin: *",
       "Access-Control-Allow-Origin: null",
@@ -2992,7 +2993,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "Which response header is added by this setup?\\nconst helmet = require(\"helmet\");\\napp.use(helmet());\\napp.get(\"/\", (req, res) => res.send(\"ok\"));",
+    "question": "Which response header is added by this setup?\n\n```\nconst helmet = require(\"helmet\");\napp.use(helmet());\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "X-Powered-By: Express",
       "X-Content-Type-Options: nosniff",
@@ -3010,7 +3011,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "Which header is controlled by this Helmet configuration?\\napp.use(helmet.contentSecurityPolicy({\\n  directives: { defaultSrc: ['self'] }\\n}));",
+    "question": "Which header is controlled by this Helmet configuration?\n\n```\napp.use(helmet.contentSecurityPolicy({\n  directives: { defaultSrc: ['self'] }\n}));\n```",
     "options": [
       "Set-Cookie",
       "Allow",
@@ -3028,7 +3029,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "What status does the 101st request in 15 minutes receive?\\nconst limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });\\napp.use(\"/api\", limiter);\\napp.get(\"/api/x\", (req, res) => res.send(\"ok\"));",
+    "question": "What status does the 101st request in 15 minutes receive?\n\n```\nconst limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });\napp.use(\"/api\", limiter);\napp.get(\"/api/x\", (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "200 with body ok",
       "403 Forbidden",
@@ -3046,7 +3047,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "What does this limiter send after the quota is exhausted?\\napp.use(rateLimit({\\n  windowMs: 60000,\\n  max: 5,\\n  message: \"slow down\"\\n}));",
+    "question": "What does this limiter send after the quota is exhausted?\n\n```\napp.use(rateLimit({\n  windowMs: 60000,\n  max: 5,\n  message: \"slow down\"\n}));\n```",
     "options": [
       "A 429 response with the body slow down",
       "A 200 response with an empty body",
@@ -3063,7 +3064,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "Which header is absent from this response?\\napp.disable(\"x-powered-by\");\\napp.get(\"/\", (req, res) => res.send(\"ok\"));",
+    "question": "Which header is absent from this response?\n\n```\napp.disable(\"x-powered-by\");\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "Content-Type",
       "Date",
@@ -3081,7 +3082,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "What is req.protocol behind one trusted TLS proxy?\\napp.set(\"trust proxy\", 1);\\napp.get(\"/p\", (req, res) => res.send(req.protocol));",
+    "question": "What is req.protocol behind one trusted TLS proxy?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/p\", (req, res) => res.send(req.protocol));\n```",
     "options": [
       "https",
       "http",
@@ -3099,7 +3100,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "What body does GET /boom return?\\napp.get(\"/boom\", (req, res, next) => next(new Error(\"boom\")));\\napp.use((err, req, res, next) => {\\n  res.status(500).send(err.message);\\n});",
+    "question": "What body does GET /boom return?\n\n```\napp.get(\"/boom\", (req, res, next) => next(new Error(\"boom\")));\napp.use((err, req, res, next) => {\n  res.status(500).send(err.message);\n});\n```",
     "options": [
       "boom with status 500",
       "An HTML stack trace by default",
@@ -3116,7 +3117,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "What happens in Express 5 for GET /fail?\\napp.get(\"/fail\", async (req, res) => {\\n  throw new Error(\"nope\");\\n});\\napp.use((err, req, res, next) => res.status(500).send(err.message));",
+    "question": "What happens in Express 5 for GET /fail?\n\n```\napp.get(\"/fail\", async (req, res) => {\n  throw new Error(\"nope\");\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
     "options": [
       "The process crashes",
       "A 404 is sent",
@@ -3134,7 +3135,7 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "What status does GET /missing send?\\napp.get(\"/missing\", (req, res, next) => {\\n  const err = new Error(\"missing\");\\n  err.status = 404;\\n  next(err);\\n});",
+    "question": "What status does GET /missing send?\n\n```\napp.get(\"/missing\", (req, res, next) => {\n  const err = new Error(\"missing\");\n  err.status = 404;\n  next(err);\n});\n```",
     "options": [
       "200",
       "500",
@@ -3152,7 +3153,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "Which property holds the uploaded file?\\nconst upload = multer({ dest: \"uploads/\" });\\napp.post(\"/avatar\", upload.single(\"avatar\"), (req, res) => {\\n  res.send(req.file.filename);\\n});",
+    "question": "Which property holds the uploaded file?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/avatar\", upload.single(\"avatar\"), (req, res) => {\n  res.send(req.file.filename);\n});\n```",
     "options": [
       "req.files[0]",
       "req.body.avatar",
@@ -3170,7 +3171,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "What happens for POST /data with body { bad json?\\napp.use(express.json());\\napp.post(\"/data\", (req, res) => res.json(req.body));\\napp.use((err, req, res, next) => res.status(400).send(\"bad json\"));",
+    "question": "What happens for POST /data with body { bad json?\n\n```\napp.use(express.json());\napp.post(\"/data\", (req, res) => res.json(req.body));\napp.use((err, req, res, next) => res.status(400).send(\"bad json\"));\n```",
     "options": [
       "The handler sends an empty object",
       "The error handler sends 400 with bad json",
@@ -3189,7 +3190,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "What is req.body.a.b for POST a[b]=c?\\napp.use(express.urlencoded({ extended: false }));\\napp.post(\"/f\", (req, res) => res.json(req.body));",
+    "question": "What is req.body.a.b for POST a[b]=c?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.json(req.body));\n```",
     "options": [
       "\"c\"",
       "An array with one item",
@@ -3207,7 +3208,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "What is req.body for POST /raw with Content-Type text/plain?\\napp.use(express.json());\\napp.post(\"/raw\", (req, res) => res.json(req.body || null));",
+    "question": "What is req.body for POST /raw with Content-Type text/plain?\n\n```\napp.use(express.json());\napp.post(\"/raw\", (req, res) => res.json(req.body || null));\n```",
     "options": [
       "The parsed text",
       "An array",
@@ -3225,7 +3226,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "What does GET /user/42 send?\\napp.get(\"/user/:id\", (req, res) => {\\n  res.send(req.params.id + 1);\\n});",
+    "question": "What does GET /user/42 send?\n\n```\napp.get(\"/user/:id\", (req, res) => {\n  res.send(req.params.id + 1);\n});\n```",
     "options": [
       "43",
       "421",
@@ -3243,7 +3244,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "What is sent for GET /s?tag=js&tag=node?\\napp.get(\"/s\", (req, res) => {\\n  res.json(req.query.tag);\\n});",
+    "question": "What is sent for GET /s?tag=js&tag=node?\n\n```\napp.get(\"/s\", (req, res) => {\n  res.json(req.query.tag);\n});\n```",
     "options": [
       "[\"js\",\"node\"]",
       "\"js\"",
@@ -3261,7 +3262,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "Which handler runs for GET /admin?\\napp.get(\"/admin\", (req, res, next) => {\\n  next(\"route\");\\n  res.send(\"first\");\\n});\\napp.get(\"/admin\", (req, res) => res.send(\"second\"));",
+    "question": "Which handler runs for GET /admin?\n\n```\napp.get(\"/admin\", (req, res, next) => {\n  next(\"route\");\n  res.send(\"first\");\n});\napp.get(\"/admin\", (req, res) => res.send(\"second\"));\n```",
     "options": [
       "second",
       "first",
@@ -3279,7 +3280,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "What is req.params.id inside the child router?\\nconst r = express.Router({ mergeParams: true });\\nr.get(\"/:id\", (req, res) => res.send(req.params.id));\\napp.use(\"/org/:id\", r);",
+    "question": "What is req.params.id inside the child router?\n\n```\nconst r = express.Router({ mergeParams: true });\nr.get(\"/:id\", (req, res) => res.send(req.params.id));\napp.use(\"/org/:id\", r);\n```",
     "options": [
       "undefined",
       "The literal string :id",
@@ -3297,7 +3298,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "What does req.ip return without this setting?\\napp.set(\"trust proxy\", false);\\napp.get(\"/ip\", (req, res) => res.send(req.ip));",
+    "question": "What does req.ip return without this setting?\n\n```\napp.set(\"trust proxy\", false);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
     "options": [
       "The forged X-Forwarded-For value",
       "Always 127.0.0.1",
@@ -3315,7 +3316,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "What is the response body for GET /stream?\\napp.get(\"/stream\", (req, res) => {\\n  res.write(\"a\");\\n  res.write(\"b\");\\n  res.end(\"c\");\\n});",
+    "question": "What is the response body for GET /stream?\n\n```\napp.get(\"/stream\", (req, res) => {\n  res.write(\"a\");\n  res.write(\"b\");\n  res.end(\"c\");\n});\n```",
     "options": [
       "a",
       "abc",
@@ -3333,7 +3334,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "What does this middleware provide?\\napp.use(morgan(\"tiny\"));\\napp.get(\"/\", (req, res) => res.send(\"ok\"));",
+    "question": "What does this middleware provide?\n\n```\napp.use(morgan(\"tiny\"));\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "A compact HTTP request log line per request",
       "A parsed request body",
@@ -3350,7 +3351,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "What does this test need?\\nconst request = require(\"supertest\");\\nconst app = require(\"../app\");\\ntest(\"ok\", async () => {\\n  const res = await request(app).get(\"/\");\\n  expect(res.status).toBe(200);\\n});",
+    "question": "What does this test need?\n\n```\nconst request = require(\"supertest\");\nconst app = require(\"../app\");\ntest(\"ok\", async () => {\n  const res = await request(app).get(\"/\");\n  expect(res.status).toBe(200);\n});\n```",
     "options": [
       "app must listen on port 3000 first",
       "A browser must be running",
@@ -3368,7 +3369,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "Which file does bin/www in a generated app use to start the server?\\nconst app = require(\"../app\");\\nconst server = app.listen(app.get(\"port\"));",
+    "question": "Which file does bin/www in a generated app use to start the server?\n\n```\nconst app = require(\"../app\");\nconst server = app.listen(app.get(\"port\"));\n```",
     "options": [
       "Only a static directory",
       "The exported app module and app.listen",
@@ -3386,7 +3387,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "What does this shutdown handler do?\\nprocess.on(\"SIGTERM\", () => {\\n  server.close(() => process.exit(0));\\n});",
+    "question": "What does this shutdown handler do?\n\n```\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n});\n```",
     "options": [
       "Exits immediately without waiting",
       "Restarts the server on another port",
@@ -3403,7 +3404,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "What is the goal of this pattern?\\nconst cluster = require(\"cluster\");\\nif (cluster.isMaster) {\\n  for (let i = 0; i < 4; i++) cluster.fork();\\n} else { require(\"./app\").listen(3000); }",
+    "question": "What is the goal of this pattern?\n\n```\nconst cluster = require(\"cluster\");\nif (cluster.isMaster) {\n  for (let i = 0; i < 4; i++) cluster.fork();\n} else { require(\"./app\").listen(3000); }\n```",
     "options": [
       "Only the master handles requests",
       "Four worker processes share the listening port",
@@ -3421,7 +3422,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "What does NODE_ENV=production change here?\\napp.set(\"view engine\", \"pug\");\\napp.set(\"views\", \"./views\");\\napp.get(\"/\", (req, res) => res.render(\"index\"));",
+    "question": "What does NODE_ENV=production change here?\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"./views\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
     "options": [
       "The route is removed",
       "Views are cached instead of recompiled on each render",
@@ -3439,7 +3440,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "Which import supplies types for this TypeScript handler?\\nimport type { Request, Response } from \"express\";\\nfunction home(req: Request, res: Response) {\\n  res.send(req.path);\\n}",
+    "question": "Which import supplies types for this TypeScript handler?\n\n```\nimport type { Request, Response } from \"express\";\nfunction home(req: Request, res: Response) {\n  res.send(req.path);\n}\n```",
     "options": [
       "The Node fs module",
       "The morgan logger",
@@ -3457,7 +3458,7 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "What does the second render do?\\napp.set(\"view engine\", \"pug\");\\napp.get(\"/a\", (req, res) => res.render(\"page\"));\\napp.get(\"/b\", (req, res) => res.render(\"page\"));",
+    "question": "What does the second render do?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/a\", (req, res) => res.render(\"page\"));\napp.get(\"/b\", (req, res) => res.render(\"page\"));\n```",
     "options": [
       "Fails because the view was already used",
       "Redirects to /a",
@@ -3475,7 +3476,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "What is printed in the template for this route?\\napp.locals.site = \"Example\";\\napp.get(\"/\", (req, res) => {\\n  res.locals.page = \"Home\";\\n  res.render(\"index\");\\n});",
+    "question": "What is printed in the template for this route?\n\n```\napp.locals.site = \"Example\";\napp.get(\"/\", (req, res) => {\n  res.locals.page = \"Home\";\n  res.render(\"index\");\n});\n```",
     "options": [
       "Both site and page as local variables",
       "Only page",
@@ -3493,7 +3494,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "What is served for GET / here?\\napp.use(express.static(\"public\", { index: \"home.html\" }));",
+    "question": "What is served for GET / here?\n\n```\napp.use(express.static(\"public\", { index: \"home.html\" }));\n```",
     "options": [
       "public/index.html",
       "public/home.html",
@@ -3511,7 +3512,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "What should replace the TODO to protect this cookie in production?\\napp.get(\"/set\", (req, res) => {\\n  res.cookie(\"sid\", value, { httpOnly: true,\\n    secure: true, sameSite: \"strict\" });\\n  res.send(\"ok\");\\n});",
+    "question": "What should replace the TODO to protect this cookie in production?\n\n```\napp.get(\"/set\", (req, res) => {\n  res.cookie(\"sid\", value, { httpOnly: true,\n    secure: true, sameSite: \"strict\" });\n  res.send(\"ok\");\n});\n```",
     "options": [
       "Nothing, these flags already protect the cookie",
       "Remove httpOnly",
@@ -3529,7 +3530,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "Why might this session cookie not be sent after deployment?\\napp.set(\"trust proxy\", 1);\\napp.use(session({ secret: \"s\", resave: false,\\n  saveUninitialized: false,\\n  cookie: { secure: true } }));",
+    "question": "Why might this session cookie not be sent after deployment?\n\n```\napp.set(\"trust proxy\", 1);\napp.use(session({ secret: \"s\", resave: false,\n  saveUninitialized: false,\n  cookie: { secure: true } }));\n```",
     "options": [
       "saveUninitialized false deletes all sessions",
       "The secret must be numeric",
@@ -4067,15 +4068,15 @@ export const questions = [
   {
     "id": 230,
     "type": "theoretical",
-    "question": "What does express.Router() create?",
+    "question": "A child router mounted at /users/:userId needs the userId parameter from the mount path. How is that enabled?",
     "options": [
-      "A template engine",
-      "A modular, mountable set of middleware and routes",
-      "A static file server",
-      "A database model"
+      "Pass { mergeParams: true } when creating the router",
+      "Call app.use() twice",
+      "Assign req.params manually in middleware",
+      "It is impossible with routers"
     ],
-    "correctIndex": 1,
-    "explanation": "A Router is an isolated mini application that can be mounted on an app to organize routes by feature.",
+    "correctIndex": 0,
+    "explanation": "mergeParams merges the parent mount-path parameters into the child router req.params (the child wins on name collisions).",
     "docUrl": "https://expressjs.com/en/5x/api/router/",
     "topics": [
       "router",
@@ -4443,7 +4444,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "Which statement is true?\\nconst admin = express();\\nadmin.get(\"/users\", (req, res) => res.send(\"admin\"));\\napp.use(\"/admin\", admin);",
+    "question": "Which statement is true?\n\n```\nconst admin = express();\nadmin.get(\"/users\", (req, res) => res.send(\"admin\"));\napp.use(\"/admin\", admin);\n```",
     "options": [
       "GET /admin/users is handled by admin with req.baseUrl \"/admin\"",
       "GET /users is handled by admin",
@@ -4461,7 +4462,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "What is sent for GET /admin/panel?\\nconst admin = express();\\nadmin.get(\"/panel\", (req, res) => res.send(admin.mountpath));\\napp.use(\"/admin\", admin);",
+    "question": "What is sent for GET /admin/panel?\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(admin.mountpath));\napp.use(\"/admin\", admin);\n```",
     "options": [
       "/admin/panel",
       "/panel",
@@ -4478,7 +4479,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "What is logged for GET /api/items?\\napp.use(\"/api\", (req, res, next) => {\\n  console.log(req.url);\\n  next();\\n});",
+    "question": "What is logged for GET /api/items?\n\n```\napp.use(\"/api\", (req, res, next) => {\n  console.log(req.url);\n  next();\n});\n```",
     "options": [
       "/api/items",
       "/items",
@@ -4496,7 +4497,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "What is sent for GET /secret?\\napp.use((req, res) => res.send(\"first\"));\\napp.get(\"/secret\", (req, res) => res.send(\"route\"));",
+    "question": "What is sent for GET /secret?\n\n```\napp.use((req, res) => res.send(\"first\"));\napp.get(\"/secret\", (req, res) => res.send(\"route\"));\n```",
     "options": [
       "route",
       "404 Not Found",
@@ -4514,7 +4515,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "What happens when this route rejects?\\napp.get(\"/x\", async (req, res) => {\\n  throw new Error(\"boom\");\\n});\\napp.use((err, req, res, next) => res.status(500).send(err.message));",
+    "question": "What happens when this route rejects?\n\n```\napp.get(\"/x\", async (req, res) => {\n  throw new Error(\"boom\");\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
     "options": [
       "The process crashes with an unhandled rejection",
       "A 404 is returned",
@@ -4532,7 +4533,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "Which wrapper is needed in Express 4?\\napp.get(\"/x\", wrap(async (req, res) => {\\n  await Promise.reject(new Error(\"boom\"));\\n}));",
+    "question": "Which wrapper is needed in Express 4?\n\n```\napp.get(\"/x\", wrap(async (req, res) => {\n  await Promise.reject(new Error(\"boom\"));\n}));\n```",
     "options": [
       "A wrapper that catches rejections and calls next(err)",
       "A wrapper that ignores the promise",
@@ -4550,7 +4551,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "What body does this route send?\\napp.get(\"/stream\", (req, res) => {\\n  res.write(\"a\");\\n  res.write(\"b\");\\n  res.end();\\n});",
+    "question": "What body does this route send?\n\n```\napp.get(\"/stream\", (req, res) => {\n  res.write(\"a\");\n  res.write(\"b\");\n  res.end();\n});\n```",
     "options": [
       "a only",
       "ab",
@@ -4568,7 +4569,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "How is the response delivered?\\napp.get(\"/file\", (req, res) => {\\n  fs.createReadStream(\"big.txt\").pipe(res);\\n});",
+    "question": "How is the response delivered?\n\n```\napp.get(\"/file\", (req, res) => {\n  fs.createReadStream(\"big.txt\").pipe(res);\n});\n```",
     "options": [
       "The whole file is buffered first",
       "Only the first chunk is sent",
@@ -4586,7 +4587,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "What does req.ip return?\\napp.set(\"trust proxy\", 1);\\napp.get(\"/ip\", (req, res) => res.send(req.ip));\\n// X-Forwarded-For: 203.0.113.9",
+    "question": "What does req.ip return?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n// X-Forwarded-For: 203.0.113.9\n```",
     "options": [
       "203.0.113.9",
       "The proxy socket address",
@@ -4604,7 +4605,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "What is req.protocol?\\napp.set(\"trust proxy\", true);\\napp.get(\"/p\", (req, res) => res.send(req.protocol));\\n// X-Forwarded-Proto: https",
+    "question": "What is req.protocol?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/p\", (req, res) => res.send(req.protocol));\n// X-Forwarded-Proto: https\n```",
     "options": [
       "http",
       "ws",
@@ -4622,7 +4623,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "Which command runs four Express instances?\\n// app.js exports the Express app\\npm2 start app.js -i 4",
+    "question": "Which command runs four Express instances?\n\n```\n// app.js exports the Express app\npm2 start app.js -i 4\n```",
     "options": [
       "node app.js -i 4",
       "pm2 start app.js -i 4",
@@ -4640,7 +4641,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "What does this handler do?\\nconst server = app.listen(3000);\\nprocess.on(\"SIGTERM\", () => server.close());",
+    "question": "What does this handler do?\n\n```\nconst server = app.listen(3000);\nprocess.on(\"SIGTERM\", () => server.close());\n```",
     "options": [
       "Immediately kills active requests",
       "Restarts the server on another port",
@@ -4658,7 +4659,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "Which change reports draining during shutdown?\\nlet ready = true;\\napp.get(\"/health\", (req, res) =>\\n  res.status(ready ? 200 : 503).send(ready ? \"ok\" : \"draining\"));",
+    "question": "Which change reports draining during shutdown?\n\n```\nlet ready = true;\napp.get(\"/health\", (req, res) =>\n  res.status(ready ? 200 : 503).send(ready ? \"ok\" : \"draining\"));\n```",
     "options": [
       "Set ready to false before closing the server",
       "Keep returning 200 always",
@@ -4676,7 +4677,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "Which files does the generator create?\\n// express myapp\\n// cd myapp && npm install",
+    "question": "Which files does the generator create?\n\n```\n// express myapp\n// cd myapp && npm install\n```",
     "options": [
       "Only index.js and package.json",
       "app.js, bin/www, routes/ and views/",
@@ -4693,7 +4694,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "Which command uses EJS templates?\\nexpress --view=ejs myapp",
+    "question": "Which command uses EJS templates?\n\n```\nexpress --view=ejs myapp\n```",
     "options": [
       "express myapp ejs",
       "express -ejs myapp",
@@ -4711,7 +4712,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "Which line issues the request?\\nconst request = require(\"supertest\");\\nrequest(app).get(\"/\").expect(200, done);",
+    "question": "Which line issues the request?\n\n```\nconst request = require(\"supertest\");\nrequest(app).get(\"/\").expect(200, done);\n```",
     "options": [
       "request(app).get(\"/\")",
       "app.listen(3000)",
@@ -4729,7 +4730,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "What does this assertion check?\\nrequest(app).post(\"/echo\").send({ a: 1 })\\n  .expect(200)\\n  .expect({ a: 1 }, done);",
+    "question": "What does this assertion check?\n\n```\nrequest(app).post(\"/echo\").send({ a: 1 })\n  .expect(200)\n  .expect({ a: 1 }, done);\n```",
     "options": [
       "Only the status code",
       "Only the Content-Type header",
@@ -4747,7 +4748,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "How should this app be started in production?\\n// app.js reads process.env.PORT\\napp.listen(process.env.PORT || 3000);",
+    "question": "How should this app be started in production?\n\n```\n// app.js reads process.env.PORT\napp.listen(process.env.PORT || 3000);\n```",
     "options": [
       "node --inspect app.js",
       "NODE_ENV=production node app.js",
@@ -4765,7 +4766,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "What does this setting provide behind Nginx?\\napp.set(\"trust proxy\", 1);\\napp.listen(3000);",
+    "question": "What does this setting provide behind Nginx?\n\n```\napp.set(\"trust proxy\", 1);\napp.listen(3000);\n```",
     "options": [
       "It disables the proxy",
       "It changes the port to 80",
@@ -4783,7 +4784,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "Which format gives Apache-style logs?\\napp.use(morgan(\"combined\"));",
+    "question": "Which format gives Apache-style logs?\n\n```\napp.use(morgan(\"combined\"));\n```",
     "options": [
       "combined",
       "tiny",
@@ -4800,7 +4801,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "Where does morgan write by default?\\napp.use(morgan(\"tiny\"));",
+    "question": "Where does morgan write by default?\n\n```\napp.use(morgan(\"tiny\"));\n```",
     "options": [
       "The response body",
       "A file named access.log",
@@ -4818,7 +4819,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "What does this middleware do?\\napp.use(compression());\\napp.get(\"/data\", (req, res) => res.json(bigObject));",
+    "question": "What does this middleware do?\n\n```\napp.use(compression());\napp.get(\"/data\", (req, res) => res.json(bigObject));\n```",
     "options": [
       "Encrypts the response",
       "Compresses the response body",
@@ -4836,7 +4837,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "Which line caches compiled templates?\\napp.set(\"view engine\", \"pug\");\\napp.set(\"view cache\", true);",
+    "question": "Which line caches compiled templates?\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"view cache\", true);\n```",
     "options": [
       "app.set(\"etag\", false)",
       "app.use(express.static(\"views\"))",
@@ -4854,7 +4855,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "Which import types the handler below?\\nimport { Request, Response } from \"express\";\\napp.get(\"/\", (req: Request, res: Response) => {\\n  res.send(\"ok\");\\n});",
+    "question": "Which import types the handler below?\n\n```\nimport { Request, Response } from \"express\";\napp.get(\"/\", (req: Request, res: Response) => {\n  res.send(\"ok\");\n});\n```",
     "options": [
       "Request and Response from express",
       "fs and path",
@@ -4889,7 +4890,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "What is logged for GET /a?\\napp.use((req, res, next) => { console.log(\"one\"); next(); });\\napp.get(\"/a\", (req, res) => { console.log(\"two\"); res.send(\"ok\"); });",
+    "question": "What is logged for GET /a?\n\n```\napp.use((req, res, next) => { console.log(\"one\"); next(); });\napp.get(\"/a\", (req, res) => { console.log(\"two\"); res.send(\"ok\"); });\n```",
     "options": [
       "two then one",
       "only two",
@@ -4907,7 +4908,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "Which handler catches the error?\\napp.get(\"/bad\", (req, res, next) => next(new Error(\"bad\")));\\napp.use((err, req, res, next) => res.status(400).send(err.message));",
+    "question": "Which handler catches the error?\n\n```\napp.get(\"/bad\", (req, res, next) => next(new Error(\"bad\")));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
     "options": [
       "The route handler itself",
       "The four-argument middleware",
@@ -4925,7 +4926,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "What does GET /api/users return?\\nconst router = express.Router();\\nrouter.get(\"/users\", (req, res) => res.json([]));\\napp.use(\"/api\", router);",
+    "question": "What does GET /api/users return?\n\n```\nconst router = express.Router();\nrouter.get(\"/users\", (req, res) => res.json([]));\napp.use(\"/api\", router);\n```",
     "options": [
       "An empty JSON array",
       "404 Not Found",
@@ -4943,7 +4944,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "What is sent for GET /users/42?\\napp.get(\"/users/:id\", (req, res) => res.send(req.params.id));",
+    "question": "What is sent for GET /users/42?\n\n```\napp.get(\"/users/:id\", (req, res) => res.send(req.params.id));\n```",
     "options": [
       ":id",
       "undefined",
@@ -4962,7 +4963,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "What is sent for GET /search?q=node?\\napp.get(\"/search\", (req, res) => res.send(req.query.q));",
+    "question": "What is sent for GET /search?q=node?\n\n```\napp.get(\"/search\", (req, res) => res.send(req.query.q));\n```",
     "options": [
       "?q=node",
       "node",
@@ -4980,7 +4981,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "What does req.body contain for a JSON post?\\napp.use(express.json());\\napp.post(\"/echo\", (req, res) => res.json(req.body));\\n// body: { \"x\": 1 }",
+    "question": "What does req.body contain for a JSON post?\n\n```\napp.use(express.json());\napp.post(\"/echo\", (req, res) => res.json(req.body));\n// body: { \"x\": 1 }\n```",
     "options": [
       "An empty object",
       "undefined",
@@ -4998,7 +4999,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Which middleware parses HTML form posts?\\napp.use(express.urlencoded({ extended: true }));",
+    "question": "Which middleware parses HTML form posts?\n\n```\napp.use(express.urlencoded({ extended: true }));\n```",
     "options": [
       "express.urlencoded",
       "express.json",
@@ -5016,7 +5017,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Which option accepts one uploaded file named avatar?\\nconst upload = multer({ dest: \"uploads/\" });\\napp.post(\"/upload\", upload.single(\"avatar\"), (req, res) => res.send(\"ok\"));",
+    "question": "Which option accepts one uploaded file named avatar?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/upload\", upload.single(\"avatar\"), (req, res) => res.send(\"ok\"));\n```",
     "options": [
       "upload.none()",
       "upload.array(\"avatar\")",
@@ -5033,7 +5034,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "What does this middleware add to the request?\\napp.use(session({ secret: \"s\", resave: false,\\n  saveUninitialized: false }));",
+    "question": "What does this middleware add to the request?\n\n```\napp.use(session({ secret: \"s\", resave: false,\n  saveUninitialized: false }));\n```",
     "options": [
       "req.cookies",
       "req.session",
@@ -5051,7 +5052,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Which header is added by default?\\napp.use(cors());",
+    "question": "Which header is added by default?\n\n```\napp.use(cors());\n```",
     "options": [
       "Content-Encoding: gzip",
       "X-Powered-By: Express",
@@ -5068,7 +5069,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Which header can helmet set?\\napp.use(helmet());",
+    "question": "Which header can helmet set?\n\n```\napp.use(helmet());\n```",
     "options": [
       "X-Content-Type-Options: nosniff",
       "X-Powered-By: Express",
@@ -5086,7 +5087,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "What is served for GET /style.css?\\napp.use(express.static(\"public\"));",
+    "question": "What is served for GET /style.css?\n\n```\napp.use(express.static(\"public\"));\n```",
     "options": [
       "views/style.css",
       "404 Not Found",
@@ -5104,7 +5105,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Which engine renders the view?\\napp.set(\"view engine\", \"pug\");\\napp.get(\"/\", (req, res) => res.render(\"index\"));",
+    "question": "Which engine renders the view?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
     "options": [
       "ejs",
       "pug",
@@ -5122,7 +5123,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Which cookie cannot be read by client JavaScript?\\nres.cookie(\"sid\", \"abc\", { httpOnly: true });",
+    "question": "Which cookie cannot be read by client JavaScript?\n\n```\nres.cookie(\"sid\", \"abc\", { httpOnly: true });\n```",
     "options": [
       "None",
       "All cookies",
@@ -5140,7 +5141,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "What does this limit?\\napp.use(rateLimit({ windowMs: 60000, max: 5 }));",
+    "question": "What does this limit?\n\n```\napp.use(rateLimit({ windowMs: 60000, max: 5 }));\n```",
     "options": [
       "Five requests per minute per client",
       "Five requests per second globally",
@@ -5158,7 +5159,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "What status does this route send on failure?\\napp.post(\"/login\", (req, res) => {\\n  if (!valid(req.body)) return res.status(401).send(\"no\");\\n  res.send(\"yes\");\\n});",
+    "question": "What status does this route send on failure?\n\n```\napp.post(\"/login\", (req, res) => {\n  if (!valid(req.body)) return res.status(401).send(\"no\");\n  res.send(\"yes\");\n});\n```",
     "options": [
       "200 OK",
       "301 Moved",
@@ -5176,7 +5177,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "What does passport.use register?\\npassport.use(new LocalStrategy(verify));",
+    "question": "What does passport.use register?\n\n```\npassport.use(new LocalStrategy(verify));\n```",
     "options": [
       "A view engine",
       "A strategy",
@@ -5194,7 +5195,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Which export does a custom engine provide?\\n// my-engine.js\\nexports.__express = function (path, options, cb) {\\n  cb(null, \"<h1>ok</h1>\");\\n};",
+    "question": "Which export does a custom engine provide?\n\n```\n// my-engine.js\nexports.__express = function (path, options, cb) {\n  cb(null, \"<h1>ok</h1>\");\n};\n```",
     "options": [
       "render",
       "compile",
@@ -5212,7 +5213,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Which variable is visible in the template?\\napp.locals.site = \"Example\";\\napp.get(\"/\", (req, res) => res.render(\"index\"));",
+    "question": "Which variable is visible in the template?\n\n```\napp.locals.site = \"Example\";\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
     "options": [
       "site",
       "Nothing",
@@ -5230,7 +5231,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "What is sent for GET /a/b?\\napp.get(\"/a/b\", (req, res) => res.send(req.path));",
+    "question": "What is sent for GET /a/b?\n\n```\napp.get(\"/a/b\", (req, res) => res.send(req.path));\n```",
     "options": [
       "/b",
       "a/b",
@@ -5247,7 +5248,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "What does this line define?\\napp.set(\"port\", process.env.PORT || 3000);",
+    "question": "What does this line define?\n\n```\napp.set(\"port\", process.env.PORT || 3000);\n```",
     "options": [
       "A route parameter",
       "An application setting named port",
@@ -5265,7 +5266,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "What status is sent?\\napp.get(\"/missing\", (req, res) => res.status(404).send(\"gone\"));",
+    "question": "What status is sent?\n\n```\napp.get(\"/missing\", (req, res) => res.status(404).send(\"gone\"));\n```",
     "options": [
       "200",
       "302",
@@ -5282,7 +5283,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "What is sent for GET /err?\\napp.get(\"/err\", (req, res, next) => next(\"oops\"));\\napp.use((err, req, res, next) => res.status(500).send(String(err)));",
+    "question": "What is sent for GET /err?\n\n```\napp.get(\"/err\", (req, res, next) => next(\"oops\"));\napp.use((err, req, res, next) => res.status(500).send(String(err)));\n```",
     "options": [
       "500 with oops",
       "404 Not Found",
@@ -5299,7 +5300,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Which header is removed?\\napp.disable(\"x-powered-by\");",
+    "question": "Which header is removed?\n\n```\napp.disable(\"x-powered-by\");\n```",
     "options": [
       "Content-Type",
       "Date",
@@ -5317,7 +5318,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "What does this endpoint provide?\\napp.get(\"/healthz\", (req, res) => res.status(200).send(\"ok\"));",
+    "question": "What does this endpoint provide?\n\n```\napp.get(\"/healthz\", (req, res) => res.status(200).send(\"ok\"));\n```",
     "options": [
       "A 404 handler",
       "A liveness response with status 200",
@@ -5330,6 +5331,3594 @@ export const questions = [
     "topics": [
       "graceful-shutdown",
       "deployment"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "How does app.get distinguish reading a setting from registering a route?",
+    "options": [
+      "One argument reads a setting; a path plus handler registers a GET route",
+      "The number of arguments never matters, both register routes",
+      "A setting is read only when the handler is a string",
+      "app.get always registers a route and settings use app.set only"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.get(name) with a single argument returns an application setting, while app.get(path, handler) registers a GET route. The arity of the call decides which behaviour applies.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "What happens after app.set(\"case sensitive routing\", true)?",
+    "options": [
+      "All routes are deleted and must be re-registered",
+      "Paths /Users and /users are treated as different routes",
+      "Query strings become case-sensitive",
+      "Only POST routes keep working"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enabling case sensitive routing makes Express compare path segments case-sensitively. By default, routing is case-insensitive, so casing differences in a path are ignored.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "What does next(\"route\") do inside a route handler?",
+    "options": [
+      "It restarts the whole middleware stack from the first layer",
+      "It sends the matched route handler response immediately",
+      "It skips the remaining handlers of the current route and continues to the next matching route",
+      "It throws an error handled as a 500 response"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passing the string \"route\" to next skips the rest of the current route callbacks for that request. Express then looks for the next matching route instead of the next middleware.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Where does req.hostname come from in a proxied deployment?",
+    "options": [
+      "Always from the TCP connection peer address",
+      "Only from a body field named host",
+      "From the request path segment before the first slash",
+      "From the Host header, or X-Forwarded-Host when trust proxy honours it"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.hostname is parsed from the Host header. When trust proxy is enabled, Express instead trusts X-Forwarded-Host, so the value reflects the host seen by clients.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "What body does res.sendStatus(200) send?",
+    "options": [
+      "The plain text reason phrase OK with status 200",
+      "An empty body with status 200",
+      "A JSON object describing the status",
+      "The request path with status 200"
+    ],
+    "correctIndex": 0,
+    "explanation": "sendStatus sets the status code and sends the standard reason phrase as the body, so 200 produces the text OK. It is a shorthand for setting the status and sending that phrase.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Why can a Router be passed directly to app.use(\"/api\", router)?",
+    "options": [
+      "app.use converts plain objects into routers automatically",
+      "A Router is itself a middleware function with the (req, res, next) signature",
+      "Routers only work after app.listen is called",
+      "app.use registers a separate HTTP server for the router"
+    ],
+    "correctIndex": 1,
+    "explanation": "express.Router() returns a middleware function that internally manages its own route stack. Because it has the middleware signature, app.use can mount it like any other middleware.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "What does the default error handler do differently when NODE_ENV is production?",
+    "options": [
+      "It returns a 200 status for every error",
+      "It disables all error-handling middleware",
+      "It omits the stack trace from the HTML error response",
+      "It automatically retries the failed handler"
+    ],
+    "correctIndex": 2,
+    "explanation": "The built-in final handler hides the stack trace in production so internals are not leaked to clients. In development it includes the stack to help debugging.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "deployment"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "What goes wrong if the static folder is given as a bare relative name like \"public\"?",
+    "options": [
+      "It is always resolved relative to the file that calls express.static",
+      "Express refuses relative paths entirely",
+      "It searches the node_modules folder first",
+      "It resolves against process.cwd(), so the working directory must be the project root"
+    ],
+    "correctIndex": 3,
+    "explanation": "express.static resolves a relative root against the current working directory, not the source file location. Applications therefore usually build an absolute path with path.join(__dirname, \"public\") to be launch-directory independent.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "What does a named parameter such as :id capture in /user/:id?",
+    "options": [
+      "Exactly one path segment, up to the next slash",
+      "Everything after /user/ including slashes",
+      "The whole query string",
+      "Only numeric text, never words"
+    ],
+    "correctIndex": 0,
+    "explanation": "A named route parameter matches a single path segment and stops at the next slash. Capturing the remainder including slashes requires a wildcard pattern instead.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "What does app.set(\"query parser\", \"simple\") change?",
+    "options": [
+      "It disables route parameters entirely",
+      "Query parsing uses the flat querystring module instead of nested qs parsing",
+      "It encodes query values before handlers see them",
+      "It moves query values into req.params"
+    ],
+    "correctIndex": 1,
+    "explanation": "The simple parser uses Node querystring, producing flat keys. The extended default uses qs, which understands nested bracket syntax such as a[b]=1.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Which built-in body parser leaves the body as a Buffer?",
+    "options": [
+      "express.json()",
+      "express.urlencoded()",
+      "express.raw()",
+      "express.text()"
+    ],
+    "correctIndex": 2,
+    "explanation": "express.raw() collects the body without decoding it and exposes req.body as a Buffer. express.text() instead decodes it into a string.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "What does the strict option of express.json() (its default) reject?",
+    "options": [
+      "Any JSON body larger than 100kb",
+      "JSON sent without a charset",
+      "Duplicate keys in a JSON object",
+      "Top-level primitives such as 42 or \"text\", allowing only objects and arrays"
+    ],
+    "correctIndex": 3,
+    "explanation": "With strict enabled, the JSON parser only accepts top-level arrays and objects. A bare primitive body is rejected as invalid JSON for this parser.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "What does the parameterLimit option of express.urlencoded() control?",
+    "options": [
+      "The maximum number of key=value pairs accepted in one body",
+      "The length of the longest single value",
+      "How many routes may read the body",
+      "The maximum size of the uploaded file"
+    ],
+    "correctIndex": 0,
+    "explanation": "parameterLimit caps how many parameters the urlencoded parser will process from a single body. Bodies exceeding it are rejected, limiting abuse through huge form posts.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "What does multer memory storage keep for an uploaded file?",
+    "options": [
+      "Only the original filename",
+      "The file contents in req.file.buffer held in memory",
+      "A temporary path on disk",
+      "A resized thumbnail image"
+    ],
+    "correctIndex": 1,
+    "explanation": "With memory storage, multer stores the uploaded bytes in req.file.buffer instead of writing them to disk. That suits pipelines that process or forward the file without persisting it.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "In express-validator, what does matchedData(req) return?",
+    "options": [
+      "Every header sent with the request",
+      "The raw unparsed request body",
+      "Only the fields covered by validation chains, after sanitizers have run",
+      "A list of database records matching the query"
+    ],
+    "correctIndex": 2,
+    "explanation": "matchedData extracts the fields that validation chains actually handled, with sanitizers applied. Unvalidated extra fields from the client are left out.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "request"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "What appears in req.signedCookies when a signed cookie fails verification?",
+    "options": [
+      "The decoded value as if it were unsigned",
+      "The cookie is silently moved into req.cookies",
+      "An exception is thrown for the whole request",
+      "The key with the value false, marking the signature as invalid"
+    ],
+    "correctIndex": 3,
+    "explanation": "cookie-parser verifies signed cookies and reports failures by setting that key to false in req.signedCookies. Handlers can use that to reject tampered cookies.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "What can the views setting contain besides a single directory string?",
+    "options": [
+      "An array of directories searched in order for the template",
+      "A port number for the template server",
+      "Only a URL pointing at a CDN",
+      "A function that renders templates itself"
+    ],
+    "correctIndex": 0,
+    "explanation": "The views setting accepts an array of folders, and Express searches them in order when resolving a view name. This allows layering theme templates over application templates.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "How does Express find the engine for res.render(\"index\") when no engine was registered for the extension?",
+    "options": [
+      "It uses a built-in HTML renderer",
+      "It requires the module named by the view engine setting and uses its __express export",
+      "It downloads the engine at runtime",
+      "It treats the template as plain text unchanged"
+    ],
+    "correctIndex": 1,
+    "explanation": "For an unregistered extension, Express loads the package named by the view engine setting, for example pug, and calls its __express function. Registering with app.engine overrides that lookup.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Why set values on res.locals inside middleware registered before the routes?",
+    "options": [
+      "They are shared with every later request",
+      "They are written into a database by Express",
+      "They become available to templates rendered later in the same request",
+      "They replace the request headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "res.locals is scoped to one response cycle, so middleware can populate values that route handlers and their templates then read during that same request.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "What does the index option of express.static set to false accomplish?",
+    "options": [
+      "It disables the whole static middleware",
+      "It forbids index.html files anywhere",
+      "It stops ETag generation",
+      "A request for a directory no longer serves an index file and falls through or 403s"
+    ],
+    "correctIndex": 3,
+    "explanation": "By default serve-static serves index.html for directory requests. Setting index to false disables that behaviour so directory requests are not answered with an index file.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-assets",
+      "static-files"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Why should a session identifier be regenerated when a user logs in?",
+    "options": [
+      "To defend against session fixation with a pre-login identifier",
+      "To change the database schema automatically",
+      "To make cookies larger and harder to steal",
+      "To remove the need for a session secret"
+    ],
+    "correctIndex": 0,
+    "explanation": "Regenerating the session id at login prevents an attacker who fixated the earlier anonymous id from reusing it after authentication. The authenticated session gets a fresh identifier.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "What does passport.serializeUser decide?",
+    "options": [
+      "Which OAuth scopes to request",
+      "What minimal value is stored in the session to identify the user later",
+      "The password hashing algorithm",
+      "Which routes require login"
+    ],
+    "correctIndex": 1,
+    "explanation": "serializeUser chooses the value, commonly the user id, written into the session. On later requests deserializeUser turns that stored value back into a user object.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "When does a session cookie without an explicit maxAge expire?",
+    "options": [
+      "After exactly 24 hours",
+      "When the server restarts",
+      "When the browser closes, as a browser-session cookie",
+      "Never, HTTP cookies are permanent without maxAge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without Expires or Max-Age, a cookie is a session cookie kept only while the browser runs. The session store may keep server data longer, but the browser drops the cookie on close.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Why does a credentialed cross-origin request fail with cors origin set to the wildcard?",
+    "options": [
+      "Browsers ignore CORS for credentialed requests entirely",
+      "The cors package refuses to start with a wildcard",
+      "Credentialed responses must use JSON bodies",
+      "Browsers reject Access-Control-Allow-Origin * together with credentials, so a specific origin must be reflected"
+    ],
+    "correctIndex": 3,
+    "explanation": "For requests with credentials, browsers will not accept a wildcard allow-origin. The server must echo one specific trusted origin and send the credentials allowance header.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "What does helmet frameguard (X-Frame-Options) protect against?",
+    "options": [
+      "Clickjacking by pages framing this site in an iframe",
+      "SQL injection in route handlers",
+      "Brute-force login attempts",
+      "Slow loris style connection holding"
+    ],
+    "correctIndex": 0,
+    "explanation": "X-Frame-Options tells browsers whether the page may be framed. Denying framing prevents clickjacking attacks that overlay the real page inside an attacker frame.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "What does the standardHeaders option of express-rate-limit add to responses?",
+    "options": [
+      "A free tier of extra requests",
+      "RateLimit headers describing limit, remaining count and reset time",
+      "An automatic 200 response after the limit",
+      "Session cookies for limited clients"
+    ],
+    "correctIndex": 1,
+    "explanation": "With standardHeaders enabled, the limiter sends RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset headers. Clients can adapt before being throttled instead of only discovering the limit from a 429.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Where is TLS usually terminated for a deployed Express application?",
+    "options": [
+      "Inside every route handler",
+      "By installing certificates in express.json options",
+      "At a reverse proxy in front of the app, which forwards plain HTTP to Express",
+      "By the view engine before rendering"
+    ],
+    "correctIndex": 2,
+    "explanation": "A reverse proxy such as Nginx or a cloud load balancer commonly terminates TLS and forwards HTTP to Express on a private port. Express then runs normally without managing certificates itself.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "When a sub-app is mounted with app.use(\"/admin\", admin), what happens to parent middleware registered after that mount?",
+    "options": [
+      "It always runs before the sub-app",
+      "It is copied into the sub-app permanently",
+      "Express rejects middleware after a sub-app mount",
+      "It runs only if the sub-app yields back control by calling next out to the parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Registration order still governs execution across the mount boundary. Middleware after the mount runs only when the sub-app does not answer and passes the request back out.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "Which paths can one app.use call cover by passing an array of mount paths?",
+    "options": [
+      "Several prefixes at once, such as [\"/a\", \"/b\"], for the same middleware or router",
+      "Only paths that contain a URL fragment",
+      "Paths in a completely different application",
+      "Only the exact root path repeated"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.use accepts an array of paths and mounts the middleware or router at each of them. A path segment boundary still applies, so \"/a\" matches \"/a\" and \"/a/...\" but not \"/ab\".",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "In Express 5, does automatic promise rejection handling also apply to async middleware passed to app.use?",
+    "options": [
+      "No, async middleware is silently ignored",
+      "Yes, rejected async middleware is forwarded to error handlers like route handlers",
+      "Only when the middleware is registered with app.get",
+      "Only in production mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 5 forwards rejected promises from layers generally, including async middleware registered with app.use. The error then flows to the next error-handling middleware.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "When res.write(chunk) returns false while streaming a large response, what should the sender do?",
+    "options": [
+      "Immediately call res.end() to flush",
+      "Repeat writes faster ignoring the return value",
+      "Pause writing until the drain event, respecting backpressure",
+      "Convert the stream into a single res.send call"
+    ],
+    "correctIndex": 2,
+    "explanation": "A false return from write signals the internal buffer is above its high-water mark. Waiting for drain avoids buffering the whole payload in memory.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "What predefined subnet names can trust proxy accept as strings?",
+    "options": [
+      "\"internal\", \"external\" and \"cloud\"",
+      "\"local\", \"remote\" and \"global\"",
+      "\"private\" and \"public\" only",
+      "\"loopback\", \"linklocal\" and \"uniquelocal\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Besides explicit addresses, Express accepts the predefined names loopback, linklocal and uniquelocal for trusted proxy ranges. These cover 127.0.0.0/8, link-local and private address blocks respectively.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "In modern Node, which cluster property tells whether the current process is the primary that forks workers?",
+    "options": [
+      "cluster.isPrimary (cluster.isMaster is its older alias)",
+      "cluster.isWorkerOnly",
+      "cluster.isLeader",
+      "process.isPrimary"
+    ],
+    "correctIndex": 0,
+    "explanation": "cluster.isPrimary is the current name for the forking process, with isMaster kept as an alias. Workers check the opposite condition and proceed to run the application.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "How should readiness and liveness checks differ while an Express process is shutting down?",
+    "options": [
+      "Both must fail as soon as any signal arrives",
+      "Readiness should fail so load balancers stop sending traffic, while liveness stays healthy until exit",
+      "Liveness should fail early and readiness stay healthy",
+      "Neither endpoint matters during shutdown"
+    ],
+    "correctIndex": 1,
+    "explanation": "During draining, readiness probes should start failing so no new traffic arrives, while liveness remains up until the process actually exits. Conflating them causes premature restarts or traffic to a dying instance.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "In a generated Express app, where does the entry point bin/www put the listening code?",
+    "options": [
+      "Inside the view template",
+      "In every router file",
+      "In bin/www itself, which requires the app and starts the HTTP server",
+      "In package.json scripts only"
+    ],
+    "correctIndex": 2,
+    "explanation": "The generator places server bootstrap in bin/www: it requires the app, normalizes the port, creates the HTTP server and calls listen. The app module itself stays listen-free and testable.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "app"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Why separate the Express app module from the listen call when using supertest?",
+    "options": [
+      "supertest requires a database connection first",
+      "It makes every test run in production mode",
+      "It is needed for view rendering in tests",
+      "Tests can bind an ephemeral port through the exported app and avoid port conflicts"
+    ],
+    "correctIndex": 3,
+    "explanation": "An exported app with no listen call lets supertest drive it in-process on an ephemeral port. Fixed ports in tests cause collisions and flaky parallel runs.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Why must a deployed Express app read its port from process.env.PORT?",
+    "options": [
+      "Hosting platforms assign the port dynamically and expect the app to bind it",
+      "Express forbids literal ports above 1024",
+      "The PORT variable enables HTTPS automatically",
+      "It switches the app to cluster mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Platforms such as PaaS providers inject a chosen port through PORT and route traffic to it. Hardcoding 3000 means the platform cannot reach the process.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "What does the morgan token :response-time report?",
+    "options": [
+      "Time since the server started",
+      "How long the response took to generate, in milliseconds",
+      "The TTL of the session cookie",
+      "The rate limit window remaining"
+    ],
+    "correctIndex": 1,
+    "explanation": "The :response-time token measures elapsed handling time for the request. Including it in a custom format string helps spot slow endpoints in logs.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "performance"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "Why do fingerprinted static assets suit very long Cache-Control lifetimes?",
+    "options": [
+      "Long lifetimes disable ETags automatically",
+      "Browsers refuse to cache non-fingerprinted files",
+      "A new deploy changes the filename, so cached copies under old names are simply never requested again",
+      "Express requires long lifetimes in production"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a content hash is part of the filename, changed content gets a new URL. Old cached copies become unreachable by name, so assets can use immutable long caching safely.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "For Response<T> in TypeScript Express types, what does the first type argument describe?",
+    "options": [
+      "The request query shape",
+      "The HTTP method union",
+      "The route parameter names",
+      "The response body type"
+    ],
+    "correctIndex": 3,
+    "explanation": "The generics of Response are ordered ResBody, ReqBody, ReqParams and Query. The first argument therefore types what will be sent through res.json and related methods.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "What value does app.get(\"env\") return when NODE_ENV is not set?",
+    "options": [
+      "\"development\"",
+      "\"production\"",
+      "\"test\"",
+      "undefined in all cases"
+    ],
+    "correctIndex": 0,
+    "explanation": "The env setting defaults to the NODE_ENV environment variable, falling back to development. Many behaviours, such as view caching and error stacks, branch on this value.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "How are trailing slashes treated by default in Express routing?",
+    "options": [
+      "/users/ always returns 404",
+      "A trailing slash is ignored unless strict routing is enabled",
+      "It redirects permanently to the slash-less path",
+      "It is kept as an empty route parameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Non-strict routing treats /users and /users/ as equivalent. Enabling strict routing makes the trailing slash significant and the two paths distinct.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "What happens to normal (non-error) middleware after next(err) is called?",
+    "options": [
+      "It runs anyway before the error handler",
+      "It is re-run from the first layer",
+      "It is skipped until an error-handling middleware matches",
+      "It converts back into an error handler automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Once an error is in flight, Express skips ordinary layers and looks for four-argument error middleware. Normal middleware resumes only if an error handler calls next() with no error.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "What does req.accepts(\"json\") do?",
+    "options": [
+      "Parses a JSON request body",
+      "Sends a JSON response immediately",
+      "Validates the session content type",
+      "Checks the Accept header and reports whether JSON is acceptable, returning the matched type or false"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.accepts performs server-driven content negotiation against the Accept header. Handlers can branch between representations based on its result.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "What does res.location(\"/users/7\") do on its own?",
+    "options": [
+      "Sets the Location header without sending a redirect response",
+      "Immediately redirects the client to that path",
+      "Stores the path in a cookie",
+      "Rewrites the request URL for later middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "location() only sets the Location header. Combined with a 201 status it is the standard way to point at a newly created resource while still sending a body.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "What does express.Router({ strict: true }) change for routes inside that router?",
+    "options": [
+      "It merges parent route parameters",
+      "Trailing slashes become significant for the router paths",
+      "It disables query parsing in the router",
+      "It requires an absolute mount path"
+    ],
+    "correctIndex": 1,
+    "explanation": "Router options apply to the routes declared on that router. With strict enabled, /items and /items/ are different paths within the router.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "What happens when error-handling middleware calls next() with no argument?",
+    "options": [
+      "The process exits with the error",
+      "The original error is rethrown to the client",
+      "Normal middleware registered after it resumes for this request",
+      "Express sends a 500 response automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Calling next() without an error clears the error state. Processing then continues with ordinary middleware and routes registered after the error handler.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "With its default fallthrough behaviour, what does express.static do when no file matches?",
+    "options": [
+      "It sends a 404 response itself",
+      "It throws an uncaught exception",
+      "It serves the directory listing",
+      "It calls next(), letting later middleware or routes handle the request"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static falls through by default when the file is absent. That lets an app place static serving before routes yet still let its own 404 handling run for missing files.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "If two app.param callbacks are registered for the same name, in what order do they run?",
+    "options": [
+      "In registration order, once per request that includes the parameter",
+      "In reverse registration order",
+      "Only the last registered callback ever runs",
+      "Alphabetically by callback function name"
+    ],
+    "correctIndex": 0,
+    "explanation": "Param callbacks for a name execute in the order they were defined, each receiving the captured value. They run when a route containing that parameter matches.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "params",
+      "app"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "What happens when the query parser setting is disabled with app.set(\"query parser\", false)?",
+    "options": [
+      "All query values are merged into req.params",
+      "req.query is left as an empty object because parsing is skipped",
+      "The server refuses requests with query strings",
+      "Query values are parsed from the request body instead"
+    ],
+    "correctIndex": 1,
+    "explanation": "Disabling the query parser stops Express from populating req.query, leaving an empty object. Applications needing raw query handling can then parse req.url themselves.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "What is sent for a POST with body abc handled this way?\n\n```\napp.use(express.raw());\napp.post(\"/raw\", (req, res) => res.send(Buffer.isBuffer(req.body)));\n```",
+    "options": [
+      "false, because raw bodies stay strings",
+      "A 415 error since there is no content type",
+      "true, because req.body is a Buffer holding the bytes",
+      "The string abc unchanged"
+    ],
+    "correctIndex": 2,
+    "explanation": "express.raw() collects the request stream into a Buffer without decoding. Therefore Buffer.isBuffer(req.body) is true, and the bytes are available for manual parsing.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "What is typeof req.body for a POST whose JSON body is 42 with this setup?\n\n```\napp.use(express.json({ strict: false }));\napp.post(\"/n\", (req, res) => res.send(typeof req.body));\n```",
+    "options": [
+      "\"string\"",
+      "\"object\"",
+      "A SyntaxError reaches the error handler",
+      "\"number\", because strict false allows top-level primitives"
+    ],
+    "correctIndex": 3,
+    "explanation": "Disabling strict lets the JSON parser accept primitives at the top level. The body 42 is parsed into the number 42, so typeof reports number.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "What does POST user[name]=Ada&tags[]=a&tags[]=b produce here?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.json(req.body));\n```",
+    "options": [
+      "{\"user\":{\"name\":\"Ada\"},\"tags\":[\"a\",\"b\"]}",
+      "{\"user[name]\":\"Ada\",\"tags[]\":[\"a\",\"b\"]}",
+      "{\"user\":\"Ada\",\"tags\":\"a\"} with duplicate keys overwriting earlier values",
+      "A parser error sent to error middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extended parsing uses qs, so bracket notation builds nested objects and arrays. The name lands under user.name and the two tag values form an array.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "What can the handler read from an uploaded file with memory storage?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/up\", upload.single(\"doc\"), (req, res) => {\n  res.send(req.file.buffer.length > 0);\n});\n```",
+    "options": [
+      "Only a temporary disk path for the file",
+      "The bytes in req.file.buffer, kept in memory",
+      "A URL on the static file server",
+      "Nothing until the file is moved manually"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memory storage keeps uploaded bytes in a Buffer exposed as req.file.buffer. The handler checks its length directly without touching the filesystem.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "What is sent for a JSON POST {\"age\":\"41\"} with this chain?\n\n```\napp.use(express.json());\napp.post(\"/age\", body(\"age\").toInt(), (req, res) => {\n  res.json({ value: req.body.age, type: typeof req.body.age });\n});\n```",
+    "options": [
+      "{\"value\":\"41\",\"type\":\"string\"}",
+      "A 400 validation error response",
+      "{\"value\":41,\"type\":\"number\"}",
+      "The value is deleted from the body"
+    ],
+    "correctIndex": 2,
+    "explanation": "The toInt sanitizer converts the submitted string \"41\" into the number 41 in place. The handler therefore reports a numeric value with typeof number.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "What does GET /c send when the client sends an unsigned cookie theme=dark?\n\n```\napp.use(cookieParser(\"s3cret\"));\napp.get(\"/c\", (req, res) => res.json(req.signedCookies));\n```",
+    "options": [
+      "{\"theme\":\"dark\"}",
+      "{\"theme\":false}",
+      "A 500 error from the parser",
+      "An empty object, because unsigned cookies are not in signedCookies"
+    ],
+    "correctIndex": 3,
+    "explanation": "signedCookies only contains cookies that were set signed and pass verification. An unsigned cookie appears in req.cookies instead, leaving signedCookies empty.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "Which file renders when home exists only in the second views directory?\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", [\"./theme\", \"./views\"]);\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "./views/home.pug, after ./theme/home.pug is not found",
+      "./theme/home.pug, created automatically",
+      "A 500 error because views must be one directory",
+      "The first file alphabetically in either directory"
+    ],
+    "correctIndex": 0,
+    "explanation": "With an array of view directories, Express tries each in order. Since home is absent from ./theme, it resolves to ./views/home.pug.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "What does GET / rely on for files with the .hbs extension?\n\n```\napp.engine(\"hbs\", hbsEngine);\napp.set(\"view engine\", \"hbs\");\napp.get(\"/\", (req, res) => res.render(\"page\"));\n```",
+    "options": [
+      "The built-in HTML engine of Express",
+      "The custom hbsEngine registered for that extension",
+      "A module named page installed from npm",
+      "Express refuses unknown extensions"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.engine registers hbsEngine for the hbs extension, and the view engine setting makes it the default. Rendering page therefore looks up page.hbs through that custom engine.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Which title does the template for /a use?\n\n```\napp.locals.title = \"Site\";\napp.get(\"/a\", (req, res) => res.render(\"page\", { title: \"Page A\" }));\napp.get(\"/b\", (req, res) => res.render(\"page\"));\n```",
+    "options": [
+      "\"Site\" for both routes",
+      "\"Page A\" for both routes",
+      "\"Page A\" for /a, while /b falls back to the app.locals title \"Site\"",
+      "An error, since locals and options cannot share a key"
+    ],
+    "correctIndex": 2,
+    "explanation": "Options passed to res.render override app.locals values for that render. Route /b passes no title, so it inherits the app.locals value Site.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "What Cache-Control does this static setup send for /app.css?\n\n```\napp.use(express.static(\"public\", { maxAge: \"7d\", immutable: true }));\n```",
+    "options": [
+      "no-store",
+      "max-age=0, must-revalidate",
+      "private, no-cache",
+      "public, max-age=604800, immutable"
+    ],
+    "correctIndex": 3,
+    "explanation": "A 7d maxAge becomes 604800 seconds, and immutable marks the response as reusable without revalidation. serve-static combines those into a public immutable cache directive.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "What happens to the session identifier in this login handler?\n\n```\napp.post(\"/login\", (req, res) => {\n  req.session.regenerate(() => {\n    req.session.userId = 7;\n    res.send(\"in\");\n  });\n});\n```",
+    "options": [
+      "A new session id is issued and the user is stored in the fresh session",
+      "The pre-login id is retained intentionally",
+      "The session is destroyed without a replacement",
+      "The user id is written into a cookie instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "regenerate discards the old session data and id, then the callback stores the user id in the new session. This prevents fixation of the anonymous pre-login identifier.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "What does a client receive when the verify callback calls done(null, false) with no failure redirect configured?\n\n```\npassport.use(new LocalStrategy((u, p, done) => done(null, false)));\napp.post(\"/login\", passport.authenticate(\"local\"));\n```",
+    "options": [
+      "A redirect to / with a session",
+      "401 Unauthorized from the default failure handling",
+      "A 500 stack trace response",
+      "The request continues with req.user set to false"
+    ],
+    "correctIndex": 1,
+    "explanation": "A false user from a strategy is an authentication failure. Without success or failure redirects, Passport ends the response with 401 Unauthorized.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "Does the first GET /count response here set a session cookie?\n\n```\napp.use(session({ secret: \"s\", saveUninitialized: false, resave: false }));\napp.get(\"/count\", (req, res) => {\n  req.session.views = (req.session.views || 0) + 1;\n  res.send(String(req.session.views));\n});\n```",
+    "options": [
+      "No, saveUninitialized false never sets a cookie",
+      "No, a cookie is set only on the second request",
+      "Yes, because modifying req.session makes the session initialized and worth saving",
+      "Only if the handler also calls res.cookie manually"
+    ],
+    "correctIndex": 2,
+    "explanation": "saveUninitialized false skips brand-new untouched sessions, but assigning req.session.views modifies the session. Express-session therefore persists it and sends the cookie.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "What happens to a preflight for a POST from https://a.example with this CORS setup?\n\n```\napp.use(cors({ origin: \"https://a.example\", methods: [\"GET\"] }));\n```",
+    "options": [
+      "The preflight allows POST because origin matched",
+      "All methods are allowed once the origin matches",
+      "The browser sends the POST without a preflight",
+      "POST is not in Access-Control-Allow-Methods, so the browser blocks the actual request"
+    ],
+    "correctIndex": 3,
+    "explanation": "The origin matches, but the configured methods list contains only GET. A preflight asking for POST therefore fails and the browser never sends the real request.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "What is missing from responses with this Helmet configuration?\n\n```\napp.use(helmet({ contentSecurityPolicy: false }));\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "The Content-Security-Policy header, while other Helmet headers remain",
+      "Every security header Helmet sets",
+      "Only the X-Powered-By header",
+      "Nothing changes, the option is ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "Disabling the contentSecurityPolicy submodule removes just that header. The remaining default Helmet protections such as nosniff and frameguard still apply.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "With max 2 and skipSuccessfulRequests true, what happens on the third successful GET /ok?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, max: 2, skipSuccessfulRequests: true });\napp.use(limiter);\napp.get(\"/ok\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "It is rejected with 429 like any third request",
+      "It still passes, because successful requests were not counted",
+      "It passes only twice more per minute",
+      "The limiter resets after the second success"
+    ],
+    "correctIndex": 1,
+    "explanation": "skipSuccessfulRequests excludes responses below the error threshold from the counter. Repeated 200 responses therefore never consume the quota.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "What happens to this cookie when the site is served over plain HTTP in production?\n\n```\napp.get(\"/set\", (req, res) => {\n  res.cookie(\"sid\", \"abc\", { httpOnly: true, secure: true });\n  res.send(\"ok\");\n});\n```",
+    "options": [
+      "Browsers send it over HTTP and HTTPS alike",
+      "Express strips the secure flag automatically",
+      "Browsers refuse to send it back over HTTP, so it only travels over HTTPS",
+      "The cookie is rejected by the server on the next request"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Secure attribute restricts the cookie to HTTPS transport. Over plain HTTP a conforming browser withholds it, which is why HTTPS termination must be in place.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "cookies"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "What does GET /admin/panel send here?\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(req.user || \"anon\"));\napp.use((req, res, next) => { req.user = \"root\"; next(); });\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"anon\", because sub-apps cannot see parent middleware",
+      "A 404, since middleware before a mount is skipped",
+      "The mount path \"/admin\"",
+      "root, because parent middleware ran before the sub-app handled the request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Middleware registered in the parent before the mount runs first and annotates the request. When the sub-app then handles /panel, req.user from the parent is visible.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "What responds to GET /apix with this mount?\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"in\"));\napp.use(\"/api\", r);\n```",
+    "options": [
+      "No router route, because /api matches only on a segment boundary and the request falls through",
+      "The router route \"in\", since /api is a prefix of /apix",
+      "A redirect to /api/x",
+      "The router with req.url equal to x"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mount paths match whole path segments, not raw string prefixes. /apix belongs to a different segment than /api, so the router is never entered.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "router"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "What status and body does GET /down produce in Express 5?\n\n```\napp.get(\"/down\", async (req, res) => {\n  const err = new Error(\"down\");\n  err.status = 503;\n  throw err;\n});\napp.use((err, req, res, next) => res.status(err.status || 500).send(err.message));\n```",
+    "options": [
+      "200 with an empty body",
+      "503 with the body down",
+      "500 with the body down, status ignored",
+      "The request hangs until timeout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 5 forwards the rejected async handler to the error middleware. It reads err.status 503 and sends that status with the message down.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "What body does the client receive from this streaming handler?\n\n```\napp.get(\"/s\", async (req, res) => {\n  for (const part of [\"a\", \"b\", \"c\"]) {\n    res.write(part);\n    await delay(10);\n  }\n  res.end();\n});\n```",
+    "options": [
+      "Only c, the final chunk",
+      "Nothing until a redirect happens",
+      "abc, delivered as successive chunks",
+      "A JSON array of the three parts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each res.write appends to the response stream in call order, and res.end finishes it. The client therefore assembles the concatenated body abc.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "What is req.ip for X-Forwarded-For: 203.0.113.9, 10.0.0.1 with this setting?\n\n```\napp.set(\"trust proxy\", [\"10.0.0.1\"]);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "10.0.0.1, the nearest proxy address",
+      "An empty string, because the proxy is trusted",
+      "The server own address",
+      "203.0.113.9, because 10.0.0.1 is the one trusted hop revealing the client"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trusting only 10.0.0.1 means Express walks the forwarding chain past that trusted hop to the first untrusted address. That yields the original client 203.0.113.9.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "With two cluster workers both calling listen(3000), who accepts an incoming connection?\n\n```\nif (cluster.isPrimary) {\n  cluster.fork();\n  cluster.fork();\n} else {\n  require(\"./app\").listen(3000);\n}\n```",
+    "options": [
+      "Whichever worker the operating system hands the shared listening socket to",
+      "Always the first forked worker",
+      "Only the primary process, workers are idle",
+      "A separate load balancer process Express creates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cluster workers share the same server handle, so the operating system distributes accepted connections among them. That spreads CPU-bound request handling across cores.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "What happens if a keep-alive connection stays open past the forced timeout here?\n\n```\nconst server = app.listen(3000);\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n  setTimeout(() => process.exit(0), 5000).unref();\n});\n```",
+    "options": [
+      "server.close force-closes idle sockets instantly",
+      "The process exits at the timeout once the fallback timer fires",
+      "Shutdown is cancelled and SIGTERM ignored",
+      "The port is rebound for a rolling restart"
+    ],
+    "correctIndex": 1,
+    "explanation": "server.close stops accepting new connections but waits for existing ones. The unref timer guarantees the process still exits after five seconds even if a connection lingers.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "What does npm start run in an app produced by the Express generator?\n\n```\n// package.json generated by express-generator\n\"scripts\": { \"start\": \"node ./bin/www\" }\n```",
+    "options": [
+      "Only the test suite",
+      "A webpack development server",
+      "bin/www, which requires the app and starts the HTTP server",
+      "The generator again with the same flags"
+    ],
+    "correctIndex": 2,
+    "explanation": "The generated start script launches bin/www. That file creates the HTTP server from the exported app and begins listening, keeping app.js free of listen calls.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "app"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "What outcome does this supertest case have?\n\n```\nconst request = require(\"supertest\");\napp.post(\"/echo\", (req, res) => res.json(req.body));\ntest(\"echo\", async () => {\n  await request(app).post(\"/echo\").send({ a: 1 }).expect(200).expect({ a: 1 });\n});\n```",
+    "options": [
+      "It fails because supertest cannot POST",
+      "It fails because no server was listening",
+      "It fails because JSON bodies need a header set manually",
+      "It passes, the echoed JSON matches the expectation"
+    ],
+    "correctIndex": 3,
+    "explanation": "supertest drives the exported app in process and sends a JSON body. The echo route returns that same object, so the status and body expectations both pass.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "json"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Which port does this process bind on a platform that sets PORT=8080?\n\n```\napp.listen(process.env.PORT || 3000);\n```",
+    "options": [
+      "8080, taken from the environment",
+      "3000 always, because the fallback wins",
+      "A random free port",
+      "It refuses to start without a literal port"
+    ],
+    "correctIndex": 0,
+    "explanation": "process.env.PORT is 8080 on that platform, so the listener binds 8080. The 3000 fallback only applies when the variable is unset.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "What log line does GET /x produce with this morgan format?\n\n```\napp.use(morgan(\":method :url :status :response-time ms\"));\napp.get(\"/x\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Only the word ok",
+      "A line like GET /x 200 followed by a millisecond value ms",
+      "The full request headers",
+      "Nothing, custom formats are unsupported"
+    ],
+    "correctIndex": 1,
+    "explanation": "Morgan replaces each token for the finished request: method, url, status and elapsed time. The line therefore starts with GET /x 200 and ends with the measured milliseconds.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "What does a gzip-capable client receive for GET /data with compression enabled?\n\n```\napp.use(compression());\napp.get(\"/data\", (req, res) => res.json(bigPayload));\n```",
+    "options": [
+      "An uncompressed body with no extra headers",
+      "A 406 response asking for identity encoding",
+      "A gzipped body with Content-Encoding gzip when accepted",
+      "Only the response headers, no body"
+    ],
+    "correctIndex": 2,
+    "explanation": "The compression middleware gzips eligible responses when the client sends Accept-Encoding gzip. The payload arrives smaller with a Content-Encoding gzip header.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "What type does req.params.id have in this TypeScript handler?\n\n```\nimport type { Request } from \"express\";\napp.get(\"/u/:id\", (req: Request<{ id: string }>, res) => {\n  res.send(req.params.id);\n});\n```",
+    "options": [
+      "number",
+      "string[]",
+      "unknown",
+      "string, matching the declared params shape"
+    ],
+    "correctIndex": 3,
+    "explanation": "The generic declares params as an object with id of type string. Route parameters are strings at runtime, and the annotation tells the compiler the same.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "What does GET /p send with X-Forwarded-Proto https when this is set?\n\n```\napp.enable(\"trust proxy\");\napp.get(\"/p\", (req, res) => res.send(req.protocol));\n```",
+    "options": [
+      "https, taken from the trusted forwarded header",
+      "http, always the direct connection scheme",
+      "The value of app.get(\"trust proxy\")",
+      "An error because enable needs a numeric value"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enabling trust proxy makes Express honour X-Forwarded-Proto when computing req.protocol. Behind a TLS-terminating proxy the handler therefore sees https.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "proxy"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "What responds to GET /Users with this configuration?\n\n```\napp.set(\"case sensitive routing\", true);\napp.get(\"/users\", (req, res) => res.send(\"list\"));\napp.use((req, res) => res.status(404).send(\"nf\"));\n```",
+    "options": [
+      "list, because routing stays case-insensitive",
+      "The custom 404 handler, because /Users differs from /users",
+      "A redirect to /users with status 301",
+      "A 500 error from the router"
+    ],
+    "correctIndex": 1,
+    "explanation": "With case sensitive routing enabled, the capitalised path no longer matches the lowercase route. The request falls through to the 404 handler.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "In what order are these logged for GET /api/x?\n\n```\napp.use((req, res, next) => { console.log(\"one\"); next(); });\nconst r = express.Router();\nr.use((req, res, next) => { console.log(\"two\"); next(); });\nr.get(\"/x\", (req, res) => { console.log(\"three\"); res.send(\"ok\"); });\napp.use(\"/api\", r);\n```",
+    "options": [
+      "three, two, one",
+      "one, three, two",
+      "one, two, three",
+      "two, one, three"
+    ],
+    "correctIndex": 2,
+    "explanation": "Execution follows registration order down the stack: the app logger first, then the router logger, then the route handler. Each calls next or responds in turn.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "router"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "What is sent for a JSON POST handled this way?\n\n```\napp.post(\"/ct\", (req, res) => res.send(req.get(\"content-type\")));\n```",
+    "options": [
+      "text/html",
+      "undefined, because headers cannot be read",
+      "application/x-www-form-urlencoded",
+      "application/json"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.get reads request headers case-insensitively. A JSON client sends Content-Type application/json, and that value is returned as the body.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "json"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "What response does this handler produce?\n\n```\napp.post(\"/jobs\", (req, res) => {\n  res.status(202).location(\"/jobs/1\").send(\"queued\");\n});\n```",
+    "options": [
+      "Status 202, a Location header of /jobs/1 and body queued",
+      "A 302 redirect to /jobs/1 with no body",
+      "Status 201 with no Location header",
+      "Status 202 with the request body echoed"
+    ],
+    "correctIndex": 0,
+    "explanation": "status sets 202, location only sets the Location header, and send dispatches the body. The client gets an accepted response pointing at the job resource.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "What is sent for GET /org/9/items without mergeParams?\n\n```\nconst r = express.Router();\nr.get(\"/items\", (req, res) => res.send(String(req.params.id)));\napp.use(\"/org/:id\", r);\n```",
+    "options": [
+      "9, merged from the mount path",
+      "undefined, because parent params are not merged by default",
+      "The whole path /org/9/items",
+      "A routing error is thrown"
+    ],
+    "correctIndex": 1,
+    "explanation": "A child router only sees parameters declared in its own routes unless mergeParams is enabled. The mount path id is therefore undefined inside the handler.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "params"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "What answers GET /boom when the error handler is registered first?\n\n```\napp.use((err, req, res, next) => res.status(500).send(\"custom\"));\napp.get(\"/boom\", () => { throw new Error(\"x\"); });\n```",
+    "options": [
+      "The custom handler sends custom",
+      "The request hangs because no handler matches",
+      "The default Express error handler, since the custom one sits before the throwing route",
+      "The route handler result is sent with status 500"
+    ],
+    "correctIndex": 2,
+    "explanation": "Error flow moves forward through layers after the throwing route. An error handler registered earlier is behind the route in the stack, so the default final handler responds.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "What responds to GET /missing.css with fallthrough disabled?\n\n```\napp.use(express.static(\"public\", { fallthrough: false }));\napp.use((req, res) => res.status(404).send(\"app404\"));\n```",
+    "options": [
+      "app404 from the application handler",
+      "The directory index of public",
+      "A redirect to /missing.css",
+      "A 404 generated by serve-static itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "With fallthrough false, serve-static ends the request with its own 404 when the file is missing. Later application middleware never runs for that path.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "What JSON is sent for GET /user/4/book/9?\n\n```\napp.get(\"/user/:uid/book/:bid\", (req, res) => res.json(req.params));\n```",
+    "options": [
+      "{\"uid\":\"4\",\"bid\":\"9\"}",
+      "{\"0\":\"user\",\"1\":\"4\"}",
+      "{\"uid\":4,\"bid\":9} as numbers",
+      "Only {\"bid\":\"9\"}, earlier params overwritten"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each named segment is captured under its declared name. The values remain strings, so the JSON shows uid 4 and bid 9 as quoted text.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "What is sent for GET /s?q=node&q=express?\n\n```\napp.get(\"/s\", (req, res) => res.json(req.query.q));\n```",
+    "options": [
+      "The single string node",
+      "The array [\"node\",\"express\"]",
+      "The single string express",
+      "undefined, because duplicate keys are rejected"
+    ],
+    "correctIndex": 1,
+    "explanation": "The extended query parser collects repeated keys into an array. Both q values are preserved in order as node and express.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "What does POST /f receive when a form body is sent but only the JSON parser is registered?\n\n```\napp.use(express.json());\napp.post(\"/f\", (req, res) => res.json(req.body || {}));\n// Content-Type: application/x-www-form-urlencoded, body a=1\n```",
+    "options": [
+      "{\"a\":\"1\"} parsed from the form",
+      "A 415 error from express.json",
+      "An empty object, because the JSON parser skips this content type",
+      "The raw string a=1"
+    ],
+    "correctIndex": 2,
+    "explanation": "express.json only parses requests whose Content-Type matches JSON. A urlencoded body passes through unparsed, so req.body is empty for this handler.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "urlencoded"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "What happens when a 2kb JSON body is posted with a 1kb limit?\n\n```\napp.use(express.json({ limit: \"1kb\" }));\napp.post(\"/big\", (req, res) => res.json(req.body));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"err\"));\n```",
+    "options": [
+      "The body is silently truncated to 1kb",
+      "The route runs with a partial object",
+      "Express automatically raises the limit",
+      "The parser errors with status 413 and the error handler sends 413"
+    ],
+    "correctIndex": 3,
+    "explanation": "Exceeding the configured limit makes body-parser reject with a payload-too-large error carrying status 413. That error reaches the error middleware, which sends 413.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "What is req.body.a for POST a=1&a=2 with flat urlencoded parsing?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.json(req.body.a));\n```",
+    "options": [
+      "The array [\"1\",\"2\"]",
+      "Only the string 1",
+      "Only the string 2",
+      "An object { \"0\": \"1\", \"1\": \"2\" }"
+    ],
+    "correctIndex": 0,
+    "explanation": "The flat querystring parser turns repeated keys into an array of their values. req.body.a therefore holds both submitted values in order.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "Where is the avatar file after a multipart POST with fields configuration?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/p\", upload.fields([{ name: \"avatar\", maxCount: 1 }, { name: \"cover\", maxCount: 1 }]), (req, res) => {\n  res.send(req.files.avatar[0].originalname);\n});\n```",
+    "options": [
+      "In req.file, as with single upload",
+      "In req.files.avatar[0], keyed by field name",
+      "In req.body under the field name",
+      "Nowhere, fields uploads are discarded"
+    ],
+    "correctIndex": 1,
+    "explanation": "upload.fields groups files by field name in req.files. The avatar entry is an array whose first element describes the uploaded avatar file.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "What status does POST /opt with an empty JSON body receive?\n\n```\napp.use(express.json());\napp.post(\"/opt\", body(\"email\").optional().isEmail(), (req, res) => {\n  if (!validationResult(req).isEmpty()) return res.status(400).send(\"bad\");\n  res.send(\"ok\");\n});\n```",
+    "options": [
+      "400 bad, because email is missing",
+      "500, because optional throws",
+      "200 ok, because an absent optional field skips its validators",
+      "422 with a validation error list"
+    ],
+    "correctIndex": 2,
+    "explanation": "optional() tells the chain to skip its validators when the field is absent. An empty body therefore validates cleanly and the handler sends ok.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "What does the Set-Cookie header contain for this cookie?\n\n```\napp.get(\"/set\", (req, res) => {\n  res.cookie(\"theme\", \"dark\", { maxAge: 60000, path: \"/prefs\" });\n  res.send(\"ok\");\n});\n```",
+    "options": [
+      "theme=dark with no attributes",
+      "theme=dark; Expires only, never Max-Age",
+      "A signed value because a secret is implied",
+      "theme=dark with Max-Age=60 and Path=/prefs"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxAge is given in milliseconds, so 60000 becomes Max-Age 60 seconds in the header. The path option adds Path=/prefs alongside the value.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "Which template file serves GET /card in this setup?\n\n```\napp.set(\"views\", \"./v\");\napp.set(\"view engine\", \"ejs\");\napp.get(\"/card\", (req, res) => res.render(\"card\", { item: 1 }));\n```",
+    "options": [
+      "./v/card.ejs",
+      "./views/card.ejs under the project root",
+      "./v/card.html",
+      "A file named card with no extension"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express joins the views directory, the view name and the configured engine extension. Rendering card therefore resolves to ./v/card.ejs.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "What happens when the custom engine reports an error through its callback?\n\n```\napp.engine(\"tpl\", (file, options, cb) => cb(new Error(\"bad tpl\")));\napp.set(\"view engine\", \"tpl\");\napp.get(\"/\", (req, res) => res.render(\"page\"));\n```",
+    "options": [
+      "The template is sent anyway with empty content",
+      "The error is forwarded to error-handling middleware",
+      "Express retries with the default engine",
+      "The server process crashes immediately"
+    ],
+    "correctIndex": 1,
+    "explanation": "A template engine signals failure by calling its callback with an error. Express forwards that error like any next(err), so error middleware or the default handler responds.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "What does the template print for a request carrying header x-user: Ada?\n\n```\napp.use((req, res, next) => { res.locals.user = req.get(\"x-user\"); next(); });\napp.get(\"/\", (req, res) => res.render(\"page\"));\n// page template prints <%= user %>\n```",
+    "options": [
+      "A ReferenceError, because locals are not template variables",
+      "The app.locals value of user",
+      "Ada, from res.locals populated for this request",
+      "An empty string, because headers cannot feed locals"
+    ],
+    "correctIndex": 2,
+    "explanation": "Middleware copies the header into res.locals before the route renders. Locals are merged into template data, so the template prints Ada for this request only.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "request"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "What does a conditional GET with a matching If-None-Match receive here?\n\n```\napp.use(express.static(\"public\"));\n// client sends If-None-Match with the current ETag for /app.css\n```",
+    "options": [
+      "200 with the full CSS body",
+      "404 from the static middleware",
+      "A redirect to /app.css",
+      "304 Not Modified with no body"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static generates ETags by default and honours conditional requests. A matching If-None-Match yields 304 so the client reuses its cached copy.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "An API returns 401 for a missing token but 403 for a valid token without permission. Why the different codes?",
+    "options": [
+      "401 means unauthenticated while 403 means authenticated but forbidden",
+      "401 is for expired sessions and 403 for expired passwords",
+      "403 is always a server configuration error",
+      "Both codes mean the same and are interchangeable"
+    ],
+    "correctIndex": 0,
+    "explanation": "401 signals the client has not authenticated, so credentials are needed. 403 means identity is known but the resource is still off limits.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "What does the session: false option of passport.authenticate change?",
+    "options": [
+      "It disables the strategy and always fails",
+      "It authenticates without creating or using a login session, suiting stateless APIs",
+      "It forces a redirect after login",
+      "It stores the password in the session"
+    ],
+    "correctIndex": 1,
+    "explanation": "With session false, Passport verifies credentials for this request only and does not log the user into a session. Token based APIs use that stateless mode.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Why is the default MemoryStore unsuitable for express-session in production?",
+    "options": [
+      "It requires TLS to function",
+      "It stores data only in cookies",
+      "It leaks memory, loses sessions on restart, and cannot be shared across instances",
+      "It does not support signed cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "The in-memory store keeps sessions in the process, so restarts drop them and multiple instances diverge. Production apps use a shared store such as Redis or a database backed store.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "deployment"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "What is a CORS preflight request?",
+    "options": [
+      "A GET request sent before the real request to fetch a session",
+      "The server asking the browser for permission to log",
+      "A request the client sends only after a 401 response",
+      "An OPTIONS request the browser sends first, carrying Access-Control-Request-Method, to check permission"
+    ],
+    "correctIndex": 3,
+    "explanation": "For non-simple requests the browser first sends an OPTIONS preflight describing method and headers. Only a suitable allow response lets the real request proceed.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "What does helmet referrerPolicy control?",
+    "options": [
+      "How much Referer information pages send to other origins",
+      "Which routes require a referrer check",
+      "The order of middleware execution",
+      "Session cookie lifetimes"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Referrer-Policy header governs whether and how the Referer header is included on outbound requests. Strict policies reduce leakage of sensitive URL paths to third parties.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "By default, what key does express-rate-limit use to bucket clients?",
+    "options": [
+      "The user agent string only",
+      "The client IP address from req.ip",
+      "A random session identifier",
+      "The full request URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "The default key generator buckets by IP, so each source address gets its own quota. Custom keyGenerator functions can key by user id or API key instead.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "request"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Which attack is a Content Security Policy mainly meant to mitigate?",
+    "options": [
+      "Brute-force password guessing",
+      "DNS spoofing of the server",
+      "Cross-site scripting through injected scripts",
+      "Slow request header attacks"
+    ],
+    "correctIndex": 2,
+    "explanation": "CSP restricts which script, style and resource origins a page may load or execute. That limits the impact of injected markup that tries to run attacker scripts.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "helmet"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "If a mounted sub-app has no error-handling middleware of its own, where does an error from its route go?",
+    "options": [
+      "It is swallowed and the request hangs",
+      "It always crashes the parent process",
+      "It is automatically converted to a 404",
+      "It propagates out to the parent application error-handling middleware"
+    ],
+    "correctIndex": 3,
+    "explanation": "A mounted app participates in the parent middleware chain, so an unhandled error calling next(err) exits the sub-app. Parent error middleware registered after the mount can then respond.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "A router is mounted at /api and inside it a sub-router at /v1. What is req.baseUrl in the innermost handler?",
+    "options": [
+      "/api/v1, accumulating each mount prefix",
+      "Only /v1, the innermost mount",
+      "The entire original URL including the route",
+      "Always an empty string inside routers"
+    ],
+    "correctIndex": 0,
+    "explanation": "baseUrl accumulates the matched mount path at every level of nesting. Nested mounts therefore yield the combined prefix up to the current router.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "mounting",
+      "router",
+      "request"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "In Express 4 and 5 alike, must a synchronous throw inside a plain (non-async) handler be wrapped manually to reach error middleware?",
+    "options": [
+      "Yes, Express never catches synchronous throws",
+      "No, the framework catches synchronous throws itself; wrappers are only for promise rejections in Express 4",
+      "Only if the handler is registered with app.use",
+      "Only in production mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express has always caught synchronous exceptions thrown by handlers and forwarded them to error middleware. Manual catching is needed for asynchronous failures, which Express 4 could not see.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "When a readable stream is piped into res, what ends the response?",
+    "options": [
+      "A manual res.end call is always required",
+      "The JSON parser finishing the body",
+      "The source stream ending normally, which ends the destination response",
+      "A timeout after the last chunk"
+    ],
+    "correctIndex": 2,
+    "explanation": "pipe ends the destination writable when the source finishes by default. Piping a file read stream into res therefore streams the file and finishes the response automatically.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Why is trust proxy true dangerous when the Express port is directly reachable from the internet?",
+    "options": [
+      "It disables HTTPS entirely",
+      "It makes routing case-sensitive",
+      "It parses JSON bodies twice",
+      "Clients can forge X-Forwarded-For values and spoof their apparent IP and protocol"
+    ],
+    "correctIndex": 3,
+    "explanation": "With trust proxy enabled Express believes forwarded headers from any peer. Directly exposed apps must only trust specific proxy addresses so clients cannot forge their origin.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "security"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Why do in-memory sessions break when an Express server runs as several cluster workers?",
+    "options": [
+      "Each worker keeps its own session copy, so requests balanced elsewhere lose the login state",
+      "Workers cannot share a listening port",
+      "Sessions require a single view engine",
+      "Clustering disables cookies in workers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cluster workers are separate processes with separate heaps. A session created in one worker is invisible to another, so a shared external session store is required.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "sessions"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Which signal do orchestrators typically send first when stopping a container, that a graceful shutdown handler listens for?",
+    "options": [
+      "SIGKILL, which cannot be handled",
+      "SIGTERM, then SIGKILL after a grace period if the process lingers",
+      "SIGHUP only",
+      "SIGPIPE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Platforms send SIGTERM to ask for an orderly stop and escalate to SIGKILL after a timeout. Handling SIGTERM lets the server close listeners and finish in-flight work.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "What does the generator flag --view=pug arrange in a newly scaffolded app?",
+    "options": [
+      "It installs Pug and disables routing",
+      "It removes the public folder",
+      "It scaffolds Pug templates and lists pug as a dependency of the generated app",
+      "It starts a Pug development server"
+    ],
+    "correctIndex": 2,
+    "explanation": "The view flag chooses the template engine at generation time. Pug is the generator default, and its package plus views are written into the scaffold.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "How does supertest support async test code without callbacks?",
+    "options": [
+      "It requires a running external server",
+      "It only supports synchronous assertions",
+      "It launches a browser per test",
+      "Its request object is thenable, so tests can await the response directly"
+    ],
+    "correctIndex": 3,
+    "explanation": "The supertest chain implements then, making it awaitable in async tests. Assertions in expect still run and failures reject the awaited promise.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "For horizontal scaling of an Express app, what must move out of process memory?",
+    "options": [
+      "Session data and uploaded files, into a shared store and object storage",
+      "The route definitions",
+      "The templates",
+      "The package dependencies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interchangeable instances cannot rely on per-process memory for state. Sessions go to a shared store and uploads to shared storage so any instance can serve any request.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "sessions"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "What is morgan skip option used for?",
+    "options": [
+      "Skipping middleware execution for errors",
+      "Conditionally omitting the log line, for example for health-check noise",
+      "Skipping authentication on a route",
+      "Skipping the JSON body parser"
+    ],
+    "correctIndex": 1,
+    "explanation": "The skip function receives req and res and can suppress logging per request. Teams often use it to keep frequent health-check probes out of access logs.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Why should request handlers avoid long synchronous CPU work or blocking file APIs?",
+    "options": [
+      "They make Express use HTTP/2 only",
+      "They disable the view cache",
+      "They block the event loop, stalling every other request on the process",
+      "They require extra route registration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Node runs handlers on a single event loop thread per process. A blocking call freezes all concurrent requests until it returns, so heavy work belongs in workers or async APIs.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "For Request<Params, ResBody, ReqBody> in TypeScript, what does the third generic describe?",
+    "options": [
+      "The query string shape",
+      "The session object type",
+      "The HTTP method union",
+      "The request body type"
+    ],
+    "correctIndex": 3,
+    "explanation": "Request generics are ordered Params, ResBody, ReqBody and Query. The third argument therefore types req.body for handlers whose bodies need checking.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "What ETag form does Express generate for responses by default?",
+    "options": [
+      "A weak ETag validator",
+      "No ETag unless explicitly enabled",
+      "A strong ETag derived from the body hash",
+      "The current timestamp as the validator"
+    ],
+    "correctIndex": 0,
+    "explanation": "The etag setting defaults to weak, so res.send generates a weak validator for the body. Conditional requests carrying that value can be answered 304 when fresh.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "What does passing an array of handlers to app.get(path, [fn1, fn2]) produce?",
+    "options": [
+      "Parallel execution of all handlers",
+      "A chain run in order, each calling next to reach the next or ending by responding",
+      "Only the last handler is kept",
+      "An error at registration time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Handler arrays are flattened into the route stack for that path. Each function must call next to pass control along or send a response to stop the chain.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "How do application-level and router-level middleware differ in Express?",
+    "options": [
+      "Router middleware cannot call next",
+      "Application middleware only runs for POST",
+      "They use the same mechanism, but router middleware is scoped to that router stack and its mount path",
+      "Router middleware requires authentication first"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both are ordinary middleware functions. Router-level registration confines execution to requests entering that router, while app-level middleware applies from the point of registration in the app.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "router"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "What does req.fresh report for a conditional request?",
+    "options": [
+      "Whether the session was just created",
+      "Whether the body passed validation",
+      "Whether the client passed rate limiting",
+      "Whether validators in the request mean the cached response is still fresh"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.fresh compares If-None-Match and If-Modified-Since against response validators already set. Handlers can use it to answer 304 instead of resending a body.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "How does res.append differ from res.set for a header such as Link?",
+    "options": [
+      "append adds a value while keeping earlier values of the same header",
+      "append can only be used before express() runs",
+      "set is limited to Content-Type only",
+      "append removes the header after setting it"
+    ],
+    "correctIndex": 0,
+    "explanation": "append adds to any existing header values instead of replacing them, which suits multi-value headers like Link or Set-Cookie. set overwrites the previous value.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Where does an error-handling middleware registered on a Router apply?",
+    "options": [
+      "To every route in the whole parent application",
+      "Only to requests passing through that router after its registration point",
+      "Only to routes registered before it on the same router with GET",
+      "It is promoted to app level automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Router error middleware lives in the router stack, so it sees errors from routes in that router reached through its mount. Parent app routes outside the router are unaffected.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "Which error properties does the default Express handler consult to pick a status?",
+    "options": [
+      "err.code and err.message only",
+      "Only err.stack",
+      "err.status or err.statusCode when they are valid HTTP codes",
+      "err.name mapped through a fixed table"
+    ],
+    "correctIndex": 2,
+    "explanation": "The final handler derives the response status from err.status or err.statusCode, falling back to 500. Setting either property lets errors carry intentional HTTP statuses.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "What does the serve-static dotfiles option set to deny do for /.git/config?",
+    "options": [
+      "It serves the file normally",
+      "It falls through to the next middleware",
+      "It redirects to the directory index",
+      "It responds 403 instead of serving or falling through"
+    ],
+    "correctIndex": 3,
+    "explanation": "The deny setting actively forbids dotfiles with a 403 response. Ignore instead falls through quietly, which is why deny suits protecting sensitive folders.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "For a RegExp route such as app.get(/\\/ab(cd)?e/, handler), where do captured groups appear?",
+    "options": [
+      "As numbered entries in req.params, such as req.params[0]",
+      "Only in req.query",
+      "Discarded, RegExp routes capture nothing",
+      "In a header named X-Capture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express exposes RegExp capture groups through numeric keys of req.params. The first group is available as req.params[0] inside the handler.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "What value does the query flag in /search?flag receive in req.query?",
+    "options": [
+      "The string \"flag\"",
+      "An empty string, since no value follows the key",
+      "The boolean true",
+      "undefined, the key is dropped"
+    ],
+    "correctIndex": 1,
+    "explanation": "A query key written without an equals sign parses to an empty string value. Handlers can detect its presence by checking the key exists on req.query.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "What does the type option of a body parser accept to decide which requests to parse?",
+    "options": [
+      "Only a port number",
+      "A view engine name",
+      "A string, array of content types, or a function(req) returning whether to parse",
+      "A session secret"
+    ],
+    "correctIndex": 2,
+    "explanation": "The type option selects requests by Content-Type or via a predicate function. That lets one parser handle custom media types without a separate middleware stack.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "What is the verify option of express.json() for?",
+    "options": [
+      "Verifying user passwords before parsing",
+      "Checking view engine versions",
+      "Verifying session signatures",
+      "Inspecting or rejecting the raw body bytes before they are parsed"
+    ],
+    "correctIndex": 3,
+    "explanation": "verify receives the raw buffer and encoding before parsing, so handlers can capture raw bytes for signature checks or reject suspicious payloads early.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "With extended urlencoded parsing, what key results from the field name a.b?",
+    "options": [
+      "A flat key \"a.b\", because dots are not nest syntax by default",
+      "A nested object a inside b",
+      "An array named a",
+      "The key is rejected as invalid"
+    ],
+    "correctIndex": 0,
+    "explanation": "qs builds nesting from bracket syntax, not dots, unless allowDots is enabled. A field named a.b therefore stays a single flat key in req.body.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "What goes wrong when an upload exceeds a multer limits fileSize setting and no error handling catches it?",
+    "options": [
+      "The file is silently truncated",
+      "A MulterError LIMIT_FILE_SIZE is passed to error middleware or the default handler",
+      "Express automatically compresses the file",
+      "The request is retried with a larger limit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exceeding limits makes multer pass a coded error onward. Without an error handler the default response replaces the friendly rejection the route intended.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "What does bail() do in an express-validator chain?",
+    "options": [
+      "Skips the entire route",
+      "Stops validation of all remaining fields",
+      "Ends the chain at the first failure instead of collecting later errors for that field",
+      "Automatically sanitizes passing values"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without bail a chain keeps running and accumulates errors. With bail, the first failure ends that chain, which avoids cascading messages about one bad field.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "When is a cookie with sameSite lax withheld by a browser?",
+    "options": [
+      "On every HTTPS request",
+      "When the value contains spaces",
+      "Whenever JavaScript reads it",
+      "On cross-site POST requests, while top-level GET navigations still send it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lax sends the cookie on same-site requests and top-level cross-site GET navigations, but not on cross-site POSTs. That blunts CSRF while keeping normal link navigation signed in.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "What happens when res.render is given an explicit extension such as page.ejs?",
+    "options": [
+      "It resolves that exact file using the engine registered for .ejs",
+      "Express appends the default extension anyway",
+      "It ignores the views directory",
+      "It always throws a configuration error"
+    ],
+    "correctIndex": 0,
+    "explanation": "An explicit extension selects the matching engine directly instead of appending the view engine extension. The file is then resolved inside the views directory as named.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "With view caching enabled, how often is a template engine invoked for the same file?",
+    "options": [
+      "On every request, caching only affects Express itself",
+      "Once per file until the process restarts, after which compiled output is reused",
+      "Only in development mode",
+      "Twice per render as a safety check"
+    ],
+    "correctIndex": 1,
+    "explanation": "View caching stores the compiled template function keyed by resolved file. Later renders reuse it without rereading or recompiling, which is why template edits need a restart when caching is on.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "performance"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "In what precedence order are template values merged by res.render?",
+    "options": [
+      "app.locals only, render options are ignored",
+      "Render options first, then app.locals, then res.locals",
+      "Render options win, then res.locals, then app.locals",
+      "All three must be identical or rendering fails"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express merges app.locals, then res.locals, then the render options object, with later sources winning per key. A per-render option therefore overrides request and application defaults.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "What does the serve-static redirect option (default true) do for a directory request without a trailing slash?",
+    "options": [
+      "It serves the directory listing inline",
+      "It deletes the index file",
+      "It falls through to routes",
+      "It redirects to the same path with a trailing slash added"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redirecting to the slash-terminated URL lets relative links inside the directory resolve correctly. Disabling it keeps the request at the slash-less path for later handling.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Why should a failed login return one generic message for unknown user and wrong password alike?",
+    "options": [
+      "To avoid revealing whether the account exists",
+      "To make brute force succeed faster",
+      "Because distinct messages break sessions",
+      "Because password hashes cannot be compared"
+    ],
+    "correctIndex": 0,
+    "explanation": "Different messages let attackers enumerate valid usernames before guessing passwords. A single invalid credentials response removes that oracle.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "What does passing a custom callback to passport.authenticate enable?",
+    "options": [
+      "Direct storage of passwords",
+      "Handling success, failure and errors in route code, for example for token APIs",
+      "Automatic view rendering",
+      "Bypassing every strategy"
+    ],
+    "correctIndex": 1,
+    "explanation": "The callback form gives the route err, user and info directly instead of the default redirect or 401 behaviour. API handlers use it to issue tokens or custom error bodies.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "What does req.session.touch() accomplish?",
+    "options": [
+      "It destroys the session immediately",
+      "It rotates the session secret",
+      "It refreshes the stored session expiry without changing its data",
+      "It copies the session into a cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "touch marks the session as active so its store entry rolls forward expiry. With resave disabled, that keeps idle-but-present users signed in without rewriting data.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "What does the cors exposedHeaders option make possible?",
+    "options": [
+      "Sending cookies cross-origin",
+      "Allowing every origin",
+      "Skipping preflight checks",
+      "Letting browser JavaScript read custom response headers such as Link or total-count"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cross-origin scripts can only read CORS-safelisted headers by default. exposedHeaders whitelists additional response headers through Access-Control-Expose-Headers.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "What does helmet hsts do where it is respected by browsers?",
+    "options": [
+      "It tells browsers to reach the site over HTTPS for the configured period",
+      "It hashes session cookies",
+      "It rate-limits login attempts",
+      "It disables HTTP keep-alive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict-Transport-Security instructs browsers to upgrade future visits to HTTPS for max-age seconds. That prevents downgrade interception after the first secure visit.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Behind a reverse proxy without trust proxy set, how are rate-limit buckets formed?",
+    "options": [
+      "One bucket per user agent",
+      "Every client shares the proxy IP bucket, so one heavy client can exhaust the quota for all",
+      "Buckets key by session cookie correctly",
+      "Rate limiting is automatically disabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without trusting the proxy, req.ip is the proxy address seen by the server. All proxied clients then share one bucket unless keying or trust proxy is configured.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "rate-limiting",
+      "proxy"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "Where should user uploads be stored so a malicious file cannot be executed by the web server?",
+    "options": [
+      "Inside the views folder",
+      "In res.locals for the request",
+      "Outside the web root, with size and type limits enforced",
+      "In the same folder as route handlers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Storing uploads outside the served tree and validating type and size prevents uploaded content being reached or executed as code. The app streams validated files back explicitly.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "file-upload"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Which statement about a mounted sub-app is true?",
+    "options": [
+      "Sub-apps cannot define their own routes",
+      "Mounting a sub-app consumes a second port",
+      "Sub-apps have no middleware support",
+      "A sub-app is a full Express app that can also listen standalone as well as being mounted"
+    ],
+    "correctIndex": 3,
+    "explanation": "express() creates the same kind of application whether it ends up mounted or listening. An instance can therefore be mounted in a parent during development and run standalone in its own deployment.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Other than strings, what kind of value can app.use accept as a mount path?",
+    "options": [
+      "A regular expression matched against the request path",
+      "A port number",
+      "A Promise resolving to a path",
+      "A Buffer of the path bytes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mount paths may be strings, arrays of strings, or regular expressions. A RegExp mount lets middleware run for paths matching a pattern rather than a fixed prefix.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "In Express 5, which failures from a handler reach error middleware without manual next(err) calls?",
+    "options": [
+      "Only database connection errors",
+      "Both synchronous throws and rejected promises from async handlers",
+      "Only errors carrying a status property",
+      "Failures after res.send has already been called"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 5 treats a synchronous throw and a rejected returned promise uniformly by forwarding to error-handling middleware. Express 4 needed manual catching only for the promise case.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "What does GET /f send when the streamed file is missing?\n\n```\napp.get(\"/f\", (req, res) => {\n  const stream = fs.createReadStream(\"no.txt\");\n  stream.on(\"error\", () => res.status(500).send(\"read fail\"));\n  stream.pipe(res);\n});\n```",
+    "options": [
+      "An empty 200 response",
+      "A hanging connection with no response",
+      "500 with the body read fail, from the stream error handler",
+      "404 from the static middleware"
+    ],
+    "correctIndex": 2,
+    "explanation": "The read stream emits an error event that pipe does not forward. The registered handler answers 500 before any file bytes were written to the response.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "What is req.ip when the direct peer is loopback and the forwarded client is public?\n\n```\napp.set(\"trust proxy\", \"loopback\");\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n// X-Forwarded-For: 203.0.113.9, peer 127.0.0.1\n```",
+    "options": [
+      "127.0.0.1, the direct peer",
+      "An empty string",
+      "The name loopback itself",
+      "203.0.113.9, because the loopback peer is trusted to report it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trusting loopback allows Express to walk past the local proxy address in the forwarding chain. The first untrusted address, the public client, becomes req.ip.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "What does the primary do when a worker exits in this setup?\n\n```\nif (cluster.isPrimary) {\n  cluster.fork();\n  cluster.on(\"exit\", () => cluster.fork());\n} else {\n  require(\"./app\").listen(3000);\n}\n```",
+    "options": [
+      "It forks a replacement worker to keep serving",
+      "It exits with the worker",
+      "It waits for both workers to finish",
+      "It restarts the whole machine"
+    ],
+    "correctIndex": 0,
+    "explanation": "The exit listener runs in the primary when any worker dies. Forking again replaces it, restoring the worker count without restarting the surviving workers.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "What does GET /health answer after SIGTERM begins the drain?\n\n```\nlet ready = true;\nprocess.on(\"SIGTERM\", () => { ready = false; server.close(); });\napp.get(\"/health\", (req, res) => res.status(ready ? 200 : 503).send(ready ? \"ok\" : \"draining\"));\n```",
+    "options": [
+      "200 ok, because health checks ignore readiness",
+      "503 draining, so balancers stop routing new traffic",
+      "A redirect to /",
+      "Connection refused from Express itself with no handler run"
+    ],
+    "correctIndex": 1,
+    "explanation": "The signal handler flips ready before closing the listener. Health requests during the drain therefore receive 503, signalling balancers to stop sending new work.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "What is served at / by a freshly generated app after npm start?\n\n```\n// generated routes/index.js\nrouter.get(\"/\", (req, res) => {\n  res.render(\"index\", { title: \"Express\" });\n});\n```",
+    "options": [
+      "A 404, because generated apps ship no routes",
+      "Only the word Express as plain text",
+      "The generated index template rendered with title Express",
+      "A JSON object { \"title\": \"Express\" }"
+    ],
+    "correctIndex": 2,
+    "explanation": "The scaffold registers an index router whose GET handler renders the index view. Starting via bin/www therefore serves the generated home page at the root.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "What outcome does this supertest case have when only GET / is defined?\n\n```\ntest(\"missing gives 404\", async () => {\n  await request(app).get(\"/missing\").expect(404);\n});\n```",
+    "options": [
+      "It fails because app was never listened",
+      "It times out waiting for a port",
+      "It sends a 500 from the default handler",
+      "It passes, because no route matches /missing"
+    ],
+    "correctIndex": 3,
+    "explanation": "supertest supplies its own ephemeral transport for the exported app. An unmatched path produces a 404, exactly as the expectation requires.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "routing"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "What changes for the second render when NODE_ENV=production is set before starting?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "Compiled templates are cached, so later renders reuse the first compilation",
+      "Templates are rendered as plain text",
+      "The views directory becomes ./templates",
+      "Rendering is disabled in production"
+    ],
+    "correctIndex": 0,
+    "explanation": "Production mode enables the view cache by default. The first render compiles index.pug and subsequent requests reuse the compiled function until restart.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "views"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "What appears in the terminal for each request with this logger?\n\n```\napp.use(morgan(\"dev\"));\napp.get(\"/x\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Full request and response headers",
+      "A colour-coded line with method, path, status and response time",
+      "Nothing, dev format is silent",
+      "Only errors above status 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "The dev format prints a compact coloured line per request, colouring by status class on supporting terminals. It is aimed at local development rather than production aggregation.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "What does a repeat GET /x with the returned strong ETag receive?\n\n```\napp.set(\"etag\", \"strong\");\napp.get(\"/x\", (req, res) => res.send(\"hi\"));\n// request sends If-None-Match with the strong ETag from the first response\n```",
+    "options": [
+      "200 with body hi again",
+      "404 because ETags expire instantly",
+      "304 Not Modified with no body",
+      "500 from ETag generation"
+    ],
+    "correctIndex": 2,
+    "explanation": "A strong ETag exactly matching If-None-Match tells Express the cached body is current. It answers 304 so the client reuses its copy instead of downloading hi again.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "What is the type of req.query.q in this handler?\n\n```\nimport type { RequestHandler } from \"express\";\nconst handler: RequestHandler<{}, {}, {}, { q: string }> = (req, res) => {\n  res.send(req.query.q);\n};\n```",
+    "options": [
+      "unknown at compile time",
+      "string[] always",
+      "number, coerced by the generic",
+      "string, from the declared query shape"
+    ],
+    "correctIndex": 3,
+    "explanation": "The fourth RequestHandler generic types the query object. With { q: string } declared, req.query.q is a string to the compiler.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "query"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "What does a conditional repeat request receive when etags are disabled?\n\n```\napp.disable(\"etag\");\napp.get(\"/x\", (req, res) => res.send(\"hi\"));\n// repeat request sends If-None-Match: \"abc\"\n```",
+    "options": [
+      "200 with the full body hi, since no ETag is generated to match",
+      "304, because disabling etag forces revalidation success",
+      "404 from the send helper",
+      "A strong ETag anyway from the default"
+    ],
+    "correctIndex": 0,
+    "explanation": "Disabling the etag setting stops Express generating validators for send responses. Without a current ETag to compare, the conditional request is answered with the full 200 body.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "What responds to GET /users/ with strict routing enabled?\n\n```\napp.set(\"strict routing\", true);\napp.get(\"/users\", (req, res) => res.send(\"list\"));\napp.use((req, res) => res.status(404).send(\"nf\"));\n```",
+    "options": [
+      "list, trailing slash still ignored",
+      "The custom 404, because /users/ differs from /users under strict routing",
+      "A redirect to /users",
+      "A 500 from the trailing slash"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strict routing makes the trailing slash significant. The path /users/ no longer matches the /users route and falls through to the 404 handler.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "What does GET /a send here?\n\n```\napp.get(\"/a\", (req, res, next) => next(\"route\"), (req, res) => res.send(\"first\"));\napp.get(\"/a\", (req, res) => res.send(\"second\"));\n```",
+    "options": [
+      "first, from the skipped sibling handler",
+      "Nothing, next(\"route\") ends the request",
+      "second, from the next matching route",
+      "A 500 error response"
+    ],
+    "correctIndex": 2,
+    "explanation": "next(\"route\") skips the remaining handlers attached to the current route. Express then continues matching and reaches the second GET /a handler.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "What is sent for a request with Accept: text/html and this handler?\n\n```\napp.get(\"/negotiate\", (req, res) => {\n  res.send(req.accepts([\"json\", \"html\"]) || \"none\");\n});\n```",
+    "options": [
+      "json, the first listed type",
+      "application/json, the first listed type",
+      "none",
+      "html, the type matching the Accept header"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.accepts checks offered types against the Accept header and returns the matching one. text/html matches the offered html entry, so html is sent.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "Which branch runs for a request with Accept: application/json?\n\n```\napp.get(\"/doc\", (req, res) => {\n  res.format({\n    \"text/plain\": () => res.send(\"plain\"),\n    \"application/json\": () => res.json({ ok: true })\n  });\n});\n```",
+    "options": [
+      "The application/json branch, sending {\"ok\":true}",
+      "The text/plain branch by default",
+      "A 406 response, format never matches",
+      "Both branches in registration order"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.format performs content negotiation over the supplied keys and invokes the matching callback. An application/json Accept therefore runs the JSON branch once.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "What does GET /api/v1/x send from the innermost router?\n\n```\nconst inner = express.Router();\ninner.get(\"/x\", (req, res) => res.send(req.baseUrl));\nconst outer = express.Router();\nouter.use(\"/v1\", inner);\napp.use(\"/api\", outer);\n```",
+    "options": [
+      "Only /v1, from the innermost mount",
+      "/api/v1, accumulated from both mounts",
+      "The full path /api/v1/x",
+      "An empty string"
+    ],
+    "correctIndex": 1,
+    "explanation": "baseUrl accumulates each mount prefix as control descends through nested routers. Inside the inner handler it therefore equals /api/v1.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "What does GET /a send when the error handler recovers with a bare next()?\n\n```\napp.get(\"/a\", (req, res, next) => next(new Error(\"x\")));\napp.use((err, req, res, next) => next());\napp.use((req, res) => res.send(\"resumed\"));\n```",
+    "options": [
+      "500 with body x",
+      "Nothing, bare next() in an error handler hangs",
+      "resumed, from normal middleware after the error handler",
+      "custom from the error handler body"
+    ],
+    "correctIndex": 2,
+    "explanation": "Calling next() with no argument clears the error state and resumes ordinary layers after the handler. The following normal middleware then sends resumed.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "What responds to GET /.hidden.txt with dotfiles denied?\n\n```\napp.use(express.static(\"public\", { dotfiles: \"deny\" }));\napp.use((req, res) => res.status(404).send(\"nf\"));\n```",
+    "options": [
+      "The file content from public",
+      "nf from the fallback handler",
+      "A redirect to /",
+      "403 from serve-static"
+    ],
+    "correctIndex": 3,
+    "explanation": "The deny setting makes serve-static refuse dotfiles outright with 403. The later fallback handler is never reached for this path.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "What is sent for GET /w/abc with this param callback?\n\n```\napp.param(\"word\", (req, res, next, val) => {\n  req.checkedWord = val.toUpperCase();\n  next();\n});\napp.get(\"/w/:word\", (req, res) => res.send(req.checkedWord));\n```",
+    "options": [
+      "ABC, uppercased by the param callback before the handler",
+      "abc, param callbacks cannot modify data",
+      "A 500 because app.param runs after handlers",
+      "undefined, the callback runs only for POST"
+    ],
+    "correctIndex": 0,
+    "explanation": "Param callbacks run when the route matches, before the handler, with the captured string as val. Stashing the uppercased value lets the handler send ABC.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "params",
+      "app"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "What JSON is sent for GET /s?a[b]=1 with the simple query parser?\n\n```\napp.set(\"query parser\", \"simple\");\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "{\"a\":{\"b\":\"1\"}} nested by bracket parsing",
+      "{\"a[b]\":\"1\"} kept as a flat key",
+      "An empty object because simple parsing fails",
+      "{\"b\":\"1\"} with the prefix dropped"
+    ],
+    "correctIndex": 1,
+    "explanation": "The simple parser uses flat querystring semantics, so brackets carry no nesting meaning. The whole a[b] text remains the key with value 1.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "What is req.body for a text/csv POST with this parser?\n\n```\napp.use(express.text({ type: \"text/csv\" }));\napp.post(\"/csv\", (req, res) => res.send(String(req.body)));\n```",
+    "options": [
+      "{\"a\":\"b\"} parsed as JSON",
+      "An empty object",
+      "The raw CSV text as a string",
+      "undefined, text parser cannot run"
+    ],
+    "correctIndex": 2,
+    "explanation": "The type option routes text/csv requests to the text parser, which decodes the stream to a string. The handler therefore receives the CSV payload unchanged.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "What exact string does GET /raw-echo return after a POST with spaced JSON?\n\n```\napp.use(express.json({\n  verify: (req, res, buf) => { req.rawBody = buf.toString(); }\n}));\napp.post(\"/raw-echo\", (req, res) => res.send(req.rawBody));\n// body bytes: {  \"a\": 1 }\n```",
+    "options": [
+      "{\"a\":1} re-serialised without spaces",
+      "undefined because verify runs too late",
+      "A parser error sent to error middleware",
+      "The original bytes {  \"a\": 1 } with spacing intact"
+    ],
+    "correctIndex": 3,
+    "explanation": "verify runs on the untouched buffer before JSON parsing, so rawBody preserves the exact submitted bytes. Echoing it returns the spaced JSON verbatim.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "What is req.body.items for POST items[]=x&items[]=y with extended parsing?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.json(req.body.items));\n```",
+    "options": [
+      "The array [\"x\",\"y\"]",
+      "Only the string y",
+      "An object {\"0\":\"x\",\"1\":\"y\"}",
+      "undefined, empty brackets are invalid"
+    ],
+    "correctIndex": 0,
+    "explanation": "qs interprets empty brackets as array push syntax under extended parsing. Both submitted values collect into items in submission order.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "What does this route answer when three files are posted to a two-file limit?\n\n```\nconst upload = multer({ dest: \"uploads/\", limits: { files: 2 } });\napp.post(\"/many\", upload.array(\"photos\"), (req, res) => res.send(\"ok\"));\napp.use((err, req, res, next) => res.status(400).send(err.code));\n```",
+    "options": [
+      "ok, extra files are silently dropped",
+      "400 with LIMIT_FILE_COUNT from the multer error",
+      "500 from an uncaught token error",
+      "201 created with all three files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multer enforces the files limit while streaming and passes a coded MulterError onward. The error middleware therefore answers 400 with LIMIT_FILE_COUNT as the body.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "What status and body result from POST /opt with an empty JSON body?\n\n```\napp.use(express.json());\napp.post(\"/opt\", body(\"q\").isLength({ min: 1 }).withMessage(\"q required\"), (req, res) => {\n  const errors = validationResult(req);\n  if (!errors.isEmpty()) return res.status(422).json({ msg: errors.array()[0].msg });\n  res.send(\"ok\");\n});\n```",
+    "options": [
+      "200 ok, missing fields always pass",
+      "500 from validationResult",
+      "422 with {\"msg\":\"q required\"}",
+      "400 with an empty body"
+    ],
+    "correctIndex": 2,
+    "explanation": "The missing q fails the minimum length check and records the custom message. The handler sees a non-empty result and replies 422 carrying that message.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "What does document.cookie contain after this response, on the page that set it?\n\n```\napp.get(\"/set\", (req, res) => {\n  res.cookie(\"pref\", \"dark\", { httpOnly: true });\n  res.send(\"ok\");\n});\n// page script then reads document.cookie\n```",
+    "options": [
+      "pref=dark is included because the cookie was just set",
+      "The full Set-Cookie header text",
+      "An error thrown when reading document.cookie",
+      "It does not include pref=dark, because httpOnly hides it from JavaScript"
+    ],
+    "correctIndex": 3,
+    "explanation": "An httpOnly cookie is still sent by the browser to the server, but client-side JavaScript cannot read it through document.cookie. Page scripts therefore never see the pref value.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "What answers GET / when the view file does not exist?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"missing\"));\napp.use((err, req, res, next) => res.status(500).send(\"render fail\"));\n```",
+    "options": [
+      "500 with body render fail from the error handler",
+      "200 with an empty page",
+      "404 with body render fail",
+      "The default Express error page showing the stack"
+    ],
+    "correctIndex": 0,
+    "explanation": "A failed template lookup makes res.render pass an error onward as if next(err) had been called. The error-handling middleware registered after the route receives it and sends the 500 reply.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "What does the second GET /count send?\n\n```\napp.locals.count = 0;\napp.get(\"/count\", (req, res) => {\n  app.locals.count += 1;\n  res.send(String(app.locals.count));\n});\n```",
+    "options": [
+      "\"0\" on every request, because locals reset per request",
+      "\"2\", because app.locals is shared across requests",
+      "\"1\" on the second request too",
+      "A 500, because app.locals is read-only"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.locals is a single object living on the application, so every handler mutates the same count. The first request sends 1 and the second sends 2.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "What responds to GET / when public/index.html exists but the index option is disabled?\n\n```\napp.use(express.static(\"public\", { index: false }));\napp.use((req, res) => res.status(404).send(\"nf\"));\n```",
+    "options": [
+      "public/index.html served by serve-static",
+      "A redirect to /index.html",
+      "404 with body nf from the fallthrough handler",
+      "403 from serve-static"
+    ],
+    "correctIndex": 2,
+    "explanation": "Setting index to false stops serve-static from looking up a directory index file. The request falls through to the later handler, which answers 404.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "What status does POST /admin get from a signed-in editor?\n\n```\napp.post(\"/admin\", (req, res) => {\n  if (!req.user) return res.status(401).send(\"login\");\n  if (req.user.role !== \"admin\") return res.status(403).send(\"forbidden\");\n  res.send(\"panel\");\n});\n// req.user is { role: \"editor\" }\n```",
+    "options": [
+      "200 with body panel",
+      "401 with body login",
+      "404 because /admin is not a real resource",
+      "403 with body forbidden, because the editor is authenticated but not authorized"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.user is present, so the authentication check passes. The role check then fails for an editor and the handler answers 403.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "What does this handler send after valid local credentials?\n\n```\napp.post(\"/login\", passport.authenticate(\"local\", { session: false }), (req, res) => {\n  res.send(String(req.user.id));\n});\n// strategy calls done(null, { id: 8 })\n```",
+    "options": [
+      "\"8\", from req.user set for this request even without a session",
+      "\"undefined\", because session false leaves req.user empty",
+      "A redirect to /login",
+      "401 with an empty body"
+    ],
+    "correctIndex": 0,
+    "explanation": "Successful authentication populates req.user before the next handler runs, whichever session option is used. session false only skips persisting a login session, so the id is still available here.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "What does GET /out send after destroying the session?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: true }));\napp.get(\"/out\", (req, res) => {\n  req.session.destroy(() => res.send(req.session === undefined ? \"gone\" : \"present\"));\n});\n```",
+    "options": [
+      "\"present\", because destroy only clears the stored data",
+      "\"gone\", because destroy unsets req.session",
+      "A 500 from destroying an undefined session",
+      "A 302 redirect issued by express-session"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.session.destroy() removes the session and unsets req.session on the request. Inside its callback the session is therefore undefined and the handler sends gone.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Which headers accompany a simple GET from https://app.example?\n\n```\napp.use(cors({ origin: \"https://app.example\", credentials: true }));\napp.get(\"/me\", (req, res) => res.json({ ok: true }));\n// Origin: https://app.example\n```",
+    "options": [
+      "Access-Control-Allow-Origin: * together with credentials allowed",
+      "No CORS headers, because credentials disables the cors middleware",
+      "Access-Control-Allow-Origin: https://app.example and Access-Control-Allow-Credentials: true",
+      "Only Access-Control-Allow-Methods, with no origin header"
+    ],
+    "correctIndex": 2,
+    "explanation": "With a specific origin configured, cors echoes that origin instead of a wildcard. credentials true adds the allow-credentials header that credentialed browser requests require.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "Which header does GET / carry with this setup?\n\n```\napp.use(helmet.frameguard({ action: \"deny\" }));\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "X-Frame-Options: SAMEORIGIN",
+      "Content-Security-Policy: frame-ancestors none",
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: DENY"
+    ],
+    "correctIndex": 3,
+    "explanation": "helmet.frameguard is the standalone middleware for clickjacking protection, and the deny action forbids framing by any origin. It sets X-Frame-Options to DENY on the response.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "What does a request with x-api-key k2 receive after k1 used the quota?\n\n```\nconst limiter = rateLimit({\n  windowMs: 60000,\n  max: 1,\n  keyGenerator: (req) => req.get(\"x-api-key\") || req.ip\n});\napp.use(limiter);\napp.get(\"/x\", (req, res) => res.send(\"ok\"));\n// k1 already made one successful request in this window\n```",
+    "options": [
+      "200 ok, because k2 has its own bucket",
+      "429, because a max of 1 is global for all keys",
+      "401, because the limiter rejects API keys",
+      "500, because req.get cannot be used in keyGenerator"
+    ],
+    "correctIndex": 0,
+    "explanation": "keyGenerator replaces the default IP-based key with the API key header value. Each distinct key gets a separate counter, so k2 is unaffected by the request k1 already made.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "Where does GET /go?next=https://evil.example send the browser?\n\n```\napp.get(\"/go\", (req, res) => {\n  const next = req.query.next || \"/\";\n  if (!next.startsWith(\"/\")) return res.redirect(\"/\");\n  res.redirect(next);\n});\n```",
+    "options": [
+      "To https://evil.example, because next is honoured as given",
+      "To \"/\", because absolute external targets fall back to the home page",
+      "Nowhere, it answers 500 because startsWith fails on a query string",
+      "To /go itself, causing a redirect loop"
+    ],
+    "correctIndex": 1,
+    "explanation": "The guard rejects any next value that does not start with a slash, which blocks absolute external URLs. Such requests are redirected to the home page instead.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "What answers GET /admin/boom?\n\n```\nconst admin = express();\nadmin.get(\"/boom\", () => { throw new Error(\"x\"); });\napp.use(\"/admin\", admin);\napp.use((err, req, res, next) => res.status(500).send(\"parent-err\"));\n```",
+    "options": [
+      "500 with body x from the sub-app default handler",
+      "404 nf from the parent fallthrough",
+      "500 with body parent-err from the parent error handler",
+      "200 ok, because the throw is swallowed by the mount"
+    ],
+    "correctIndex": 2,
+    "explanation": "The sub-app registers no error-handling middleware of its own, so the thrown error propagates out of the mount. Error middleware registered in the parent after the mount then answers.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "What does GET /dogs send?\n\n```\napp.use([\"/cats\", \"/dogs\"], (req, res, next) => { req.animal = true; next(); });\napp.get(\"/dogs\", (req, res) => res.send(String(req.animal)));\n```",
+    "options": [
+      "\"undefined\", because arrays only work on routes",
+      "\"false\", because the middleware runs after the route",
+      "404, because mounting at /dogs strips the route path",
+      "\"true\", because the /dogs mount entry matched and set the flag"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.use accepts an array of mount paths, and /dogs includes the requested path. The middleware therefore runs before the route and sets req.animal to true.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "What answers GET /api/x in Express 5?\n\n```\napp.use(\"/api\", async (req, res, next) => {\n  await Promise.reject(new Error(\"mw fail\"));\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "500 with body mw fail from the error handler",
+      "The request hangs until it times out",
+      "500 from the default handler showing a stack trace",
+      "200 ok, because rejections in middleware are ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Express 5 a rejected promise from middleware is forwarded to error-handling middleware just like a route rejection. The custom handler registered afterwards therefore sends the 500 reply.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "What body does the client receive?\n\n```\napp.get(\"/lines\", (req, res) => {\n  for (const n of [1, 2]) res.write(`id:${n}\\n`);\n  res.end();\n});\n```",
+    "options": [
+      "id:1id:2 with no separators between the chunks",
+      "Two lines, \"id:1\" and \"id:2\", each ended by a newline",
+      "{\"id\":1}{\"id\":2} as JSON objects",
+      "undefined, because res.write after a loop is invalid"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each res.write appends its chunk to the streamed body, and the template literal adds a newline after every id. res.end() then terminates the response after both lines.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "What does GET /h send with X-Forwarded-Host: example.org?\n\n```\napp.enable(\"trust proxy\");\napp.get(\"/h\", (req, res) => res.send(req.hostname));\n// Host: internal.local\n```",
+    "options": [
+      "internal.local, taken from the Host header",
+      "example.org:443, including the forwarded port",
+      "example.org, taken from X-Forwarded-Host",
+      "undefined, because hostname ignores forwarded headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "When trust proxy is enabled, Express derives req.hostname from X-Forwarded-Host when that header is present. The internal Host header is therefore not used.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "How many processes run the listen branch in this setup?\n\n```\nif (cluster.isPrimary) {\n  for (let i = 0; i < 4; i++) cluster.fork();\n} else {\n  require(\"./app\").listen(3000);\n}\n```",
+    "options": [
+      "1, only the first worker listens",
+      "5, including the primary process",
+      "0, because workers cannot share a port",
+      "4 workers listen, and the primary itself does not listen"
+    ],
+    "correctIndex": 3,
+    "explanation": "The primary only forks workers and never enters the listen branch. Each of the four forked workers runs the else branch and binds the shared port.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "What happens to idle keep-alive sockets when SIGTERM arrives?\n\n```\nconst server = app.listen(3000);\nprocess.on(\"SIGTERM\", () => {\n  server.close();\n  server.closeIdleConnections();\n});\n```",
+    "options": [
+      "Idle sockets close at once while in-flight requests can finish",
+      "Every socket, active or idle, is destroyed immediately",
+      "The server keeps accepting new connections indefinitely",
+      "The process is killed instantly with SIGKILL"
+    ],
+    "correctIndex": 0,
+    "explanation": "server.close() stops new connections, and closeIdleConnections() ends keep-alive sockets with no active request. Requests already in flight are left to complete normally.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "What does GET /users send in a freshly generated app?\n\n```\n// generated routes/users.js\nrouter.get(\"/\", (req, res) => {\n  res.send(\"respond with a resource\");\n});\n```",
+    "options": [
+      "The Express home page title",
+      "\"respond with a resource\" from the generated users route",
+      "404, because generated apps ship no users route",
+      "The static index.html file from public"
+    ],
+    "correctIndex": 1,
+    "explanation": "The generator scaffolds a users router and mounts it at /users. Its index route replies with the stock respond with a resource text.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "router"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "What outcome does this supertest case have?\n\n```\nconst request = require(\"supertest\");\ntest(\"home is 200\", async () => {\n  await request(app).get(\"/missing\").expect(200);\n});\n// only GET / is defined\n```",
+    "options": [
+      "It passes, because 404 satisfies any status expectation",
+      "It passes, with the 404 asserted implicitly",
+      "It fails, because the response is 404 but the test expects 200",
+      "It hangs awaiting a done callback"
+    ],
+    "correctIndex": 2,
+    "explanation": "supertest expect(status) throws an assertion error when the actual status differs. Only GET / is defined, so /missing answers 404 and the awaited expectation rejects.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "What does GET /ready send before the database emits open?\n\n```\nlet ready = false;\nmongoose.connection.once(\"open\", () => { ready = true; });\napp.get(\"/ready\", (req, res) => res.status(ready ? 200 : 503).send(ready ? \"ready\" : \"not ready\"));\n```",
+    "options": [
+      "200 ready, because readiness is assumed at startup",
+      "404, because /ready is not a route",
+      "500 db error, because the connection is not open yet",
+      "503 not ready, because the ready flag is still false"
+    ],
+    "correctIndex": 3,
+    "explanation": "Until the connection emits open, the flag stays false and the handler takes the 503 branch. An orchestrator therefore keeps traffic away until the database is actually usable.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "What log output does GET /x produce with this logger?\n\n```\napp.use(morgan(\":res[content-length]\"));\napp.get(\"/x\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "A line containing 2, the length of the ok body",
+      "A line containing ok",
+      "No log line, because the token selects a request header",
+      "A line containing GET /x 200"
+    ],
+    "correctIndex": 0,
+    "explanation": "The :res[content-length] token reads the response Content-Length header, which res.send sets to 2 for the body ok. Morgan therefore logs that number for the request.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "What does a gzip-capable client receive for GET /small with this setup?\n\n```\napp.use(compression({ threshold: 0 }));\napp.get(\"/small\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Plain ok with no encoding header, because the body is below any threshold",
+      "Gzipped ok with Content-Encoding gzip, because a threshold of 0 lets tiny bodies compress",
+      "406, because compression rejects tiny bodies",
+      "500, because threshold must be at least 1024"
+    ],
+    "correctIndex": 1,
+    "explanation": "The threshold option is the minimum body size worth compressing, so 0 disables that minimum. Even the two-byte ok body is therefore gzipped for a client that accepts gzip.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "What JSON body does GET /u/9 send?\n\n```\nimport type { Request, Response } from \"express\";\napp.get(\"/u/:id\", (req: Request<{ id: string }>, res: Response<{ id: string }>) => {\n  res.json(req.params);\n});\n```",
+    "options": [
+      "{\"id\":9} with a numeric id",
+      "{\"name\":\"9\"} under a different key",
+      "{\"id\":\"9\"} with the route capture as a string",
+      "undefined, because typed params are erased at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route parameters are captured from the URL as strings, which is exactly what the { id: string } generic declares. res.json therefore sends the id as the string \"9\".",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "What does GET /env send when NODE_ENV=test is set before startup?\n\n```\napp.get(\"/env\", (req, res) => res.send(app.get(\"env\")));\n```",
+    "options": [
+      "\"development\", the fixed Express default",
+      "\"production\", because test mode is treated as production",
+      "undefined, because env is not a readable setting",
+      "\"test\", because app.get(\"env\") reads NODE_ENV"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express initializes the env setting from NODE_ENV, falling back to development when it is unset. With NODE_ENV=test the handler therefore sends test.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response"
     ]
   }
 ];
