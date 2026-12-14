@@ -1699,7 +1699,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "这段配置会给响应添加哪个响应头？",
+    "question": "这段配置会给响应添加哪个响应头？\n\n```\nconst cors = require(\"cors\");\napp.use(cors());\n```",
     "options": [
       "Content-Security-Policy",
       "X-Frame-Options",
@@ -2745,7 +2745,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "```\nres.clearCookie(\"token\") 会产生什么响应头？\napp.get(\"/logout\", (req, res) => {\n  res.clearCookie(\"token\");\n  res.send(\"bye\");\n});\n```",
+    "question": "res.clearCookie(\"token\") 会产生什么响应头？\n\n```\napp.get(\"/logout\", (req, res) => {\n  res.clearCookie(\"token\");\n  res.send(\"bye\");\n});\n```",
     "options": [
       "包含已过期 token cookie 的 Set-Cookie",
       "Content-Type: application/json",
@@ -3423,7 +3423,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "```\nNODE_ENV=production 在此处改变了什么？\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"./views\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "question": "NODE_ENV=production 在此处改变了什么？\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"./views\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
     "options": [
       "路由被移除",
       "视图会被缓存，而不是每次渲染时重新编译",
@@ -8920,6 +8920,14810 @@ export const questions = [
     "topics": [
       "app",
       "response"
+    ]
+  }
+,
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "与 app.set(\"case sensitive routing\", true) 相比，app.enable(\"case sensitive routing\") 有什么作用？",
+    "options": [
+      "它是把同一布尔设置设为 true 的简写",
+      "它只适用于 router，从不适用于 app",
+      "它改为启用大小写敏感的 JSON 解析",
+      "它把 app 挂载到大小写敏感路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "enable() 是 set(name, true) 的糖，disable() 是 set(name, false) 的糖，所以两种形式都改同一设置，路由编译时要查该设置。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "routing"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "在挂载为子应用的 application 内调用 app.path() 返回什么？",
+    "options": [
+      "当前请求的完整 URL",
+      "该 app 在其父应用内的挂载路径，顶层时为空字符串",
+      "最早注册的路由路径",
+      "views 设置的值"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.path() 报告 app 本身的挂载位置。顶层 app 无挂载点，所以返回空字符串，而不是请求 URL。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "app.render(view, options, callback) 与 res.render(view, options) 有何不同？",
+    "options": [
+      "app.render 直接写入响应",
+      "app.render 只适用于 JSON 视图",
+      "app.render 渲染视图并通过 callback 交付 HTML，不发送响应",
+      "app.render 完全忽略 options 对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.render 是底层 API：它渲染模板并把结果字符串传给 callback。res.render 内部使用它，然后发送结果。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "把 \"subdomain offset\" 设为 2 对 req.subdomains 有何改变？",
+    "options": [
+      "它允许 cookie 中多两个子域名",
+      "它按两个片段截断路径",
+      "它让 offset 只适用于 IPv4 主机",
+      "它在列出子域名前去掉主机名前面两个标签"
+    ],
+    "correctIndex": 3,
+    "explanation": "offset 在按标签拆分主机名时跳过从右数那么多个标签，这在公共后缀有多个部分（如 co.uk）时很重要。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "request"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "传给 app.listen(port, callback) 的最后一个参数 callback 何时运行？",
+    "options": [
+      "服务器开始监听并准备接受连接时",
+      "第一个请求被处理后",
+      "立即，在绑定之前",
+      "仅当端口已被占用时"
+    ],
+    "correctIndex": 0,
+    "explanation": "callback 注册在 listening 事件上，所以绑定成功时运行。进一步的就绪工作应放在那里，而不是模块加载时。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "子应用通过 app.use(path, subApp) 挂载到父应用时，会在自身发出什么事件？",
+    "options": [
+      "带端口号的 \"ready\" 事件",
+      "携带父 app 的 \"mount\" 事件",
+      "每个请求一个 \"route\" 事件",
+      "根本不发事件；挂载是静默的"
+    ],
+    "correctIndex": 1,
+    "explanation": "挂载会在子应用上触发 mount 事件并传入父应用。子应用用它在挂载时继承父应用设置和中间件。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "调用 app.enable(\"trust proxy\") 后，app.enabled(\"trust proxy\") 返回什么？",
+    "options": [
+      "描述代理子网的字符串",
+      "false，直到请求到达才为真",
+      "true，反映布尔设置值",
+      "undefined，因为 enable 只影响路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "enabled() 以布尔值读回设置。enable() 后值为 true，所以 enabled() 返回 true，而不是原始设置值。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "proxy"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "哪个设置控制 res.jsonp() 使用的 callback 参数名，其默认值是什么？",
+    "options": [
+      "\"json spaces\"，默认 2",
+      "\"query parser\"，默认 extended",
+      "\"etag\"，默认 weak",
+      "\"jsonp callback name\"，默认 \"callback\""
+    ],
+    "correctIndex": 3,
+    "explanation": "res.jsonp 用 jsonp callback name 设置查找 callback 查询参数，它默认 callback，所以 ?callback=fn 会包装该 JSON。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "如何通过 application 设置为 ETag 生成提供自定义函数？",
+    "options": [
+      "app.set(\"etag fn\", fn)，fn 接收正文并返回标签",
+      "app.set(\"etag\", \"strong\")，在 app.get 第二参数传函数",
+      "app.engine(\"etag\", fn) 像模板引擎一样注册它",
+      "ETag 生成根本无法自定义"
+    ],
+    "correctIndex": 0,
+    "explanation": "设置 etag fn 会替换 weak 或 strong 生成器。该函数接收响应正文，返回要发送和比较的 ETag 值。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "仅通过 app.set(\"port\", 3000) 设置数字端口本身能得到什么启动值？",
+    "options": [
+      "它自动开始监听",
+      "直到用该值调用 app.listen() 才绑定任何端口",
+      "它只影响静态文件服务",
+      "它立即在所有接口上绑定 3000 端口"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.set 只是存一个值。常见写法 app.listen(app.get(\"port\")) 在启动时读回它，所以存端口本身从不打开套接字。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "在 app.route(\"/book\").get(fn).post(fn2) 上链式调用得到什么？",
+    "options": [
+      "一个同时运行于两种方法的处理函数",
+      "一个挂载在 /book 的 router",
+      "通过单个 route 对象在同一路径上注册的各方法处理函数",
+      "总拒绝第二种方法的路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.route 返回一个 route 对象，其动词方法为那一个路径注册处理函数。在其上调 get 和 post 可附两个动词而不用重复路径。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "某路径只存在 GET 处理函数时，Express 如何处理 HEAD 请求？",
+    "options": [
+      "返回 404，因为未声明 HEAD 路由",
+      "运行 GET 处理函数并照常发送完整正文",
+      "把请求重定向为 GET 请求",
+      "运行 GET 处理函数，保留响应头但丢弃正文"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 让 HEAD 回落到 GET 处理函数，HTTP 层抑制正文。客户端仍收到 Content-Length 等响应头，但无载荷字节。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "app.get([\"/one\", \"/two\"], fn) 注册了什么？",
+    "options": [
+      "单个路由匹配任一路径，由同一处理函数服务",
+      "两个 router，每路径一个",
+      "从 /one 到 /two 的重定向",
+      "只匹配字面字符串 /one 的一个路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由路径可以是模式数组。Express 为每个条目注册该处理函数，所以请求任一路径都运行同一函数。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "除字符串外，还可以给 app.get 传什么作为路径参数？",
+    "options": [
+      "只能是字符串数组",
+      "针对请求路径测试的正则表达式",
+      "返回路径字符串的函数",
+      "带 path 属性的 options 对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "路径参数除字符串和数组外还接受 RegExp。Express 在决定层是否匹配时用该表达式测试 pathname。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "路由模式中如何把命名参数约束为数字？",
+    "options": [
+      "在片段后写 :id<number>",
+      "把片段包进 RegExp 字面量",
+      "在参数名后加 (\\d+)，如 /user/:id(\\d+)",
+      "Express 路径不可能加约束"
+    ],
+    "correctIndex": 2,
+    "explanation": "参数可带内联正则表达式。/user/:id(\\d+) 只捕获数字片段，其他值根本不匹配该路由。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Express 5 中，带可选路径片段（如 id）的路径在 path-to-regexp v8 中怎么写？",
+    "options": [
+      "/user/:id?",
+      "在整个模式前加问号",
+      "必须用旧 :id? 形式，花括号无效",
+      "用花括号包住片段组，如 /user/{:id}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 使用 path-to-regexp v8，可选性用分组表达：/user/{:id} 匹配带或不带该片段。旧后缀形式属于早期版本。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "注册了两个相同的 GET 路由，第一个处理函数结束响应。第二个会怎样？",
+    "options": [
+      "除非第一个调 next()，否则第二个从不运行",
+      "第二个在注册时替换第一个",
+      "两者都运行，正文拼接",
+      "Express 启动时抛重复路由错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由按注册顺序尝试，处理函数一旦响应就停止。后面的重复路由只有第一个处理函数用 next() 传出控制时才能到达。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "匹配的路由处理函数内 req.route 包含什么？",
+    "options": [
+      "完整请求头对象",
+      "匹配路由的信息，包括其路径模式",
+      "父 application 设置",
+      "全部已注册路由列表"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 把匹配层的 route 附到 req.route 上，公开声明的路径模式。处理函数可用它记录通用路由信息。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "app.all(\"/thing\", fn) 比 app.get(\"/thing\", fn) 多匹配什么？",
+    "options": [
+      "仅带 JSON 正文的请求",
+      "/thing 的任何子路径请求",
+      "所有 HTTP 方法，包括 POST、PUT 和 DELETE",
+      "仅无查询字符串的请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.all 为该路径所有动词注册处理函数。这适合方法对匹配不应重要的兜底端点。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "为什么 Express 5 通配路由需要诸如 *splat 的名字？",
+    "options": [
+      "未命名通配符被当作正则表达式解释",
+      "名字本身成为路由路径",
+      "无名通配符只匹配根路径",
+      "命名通配符把捕获的剩余部分存入 req.params 中该参数名下"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 中通配符按声明名捕获路径其余部分，可通过 req.params.splat 访问。Express 4 的裸星模式不再编译。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  }
+,
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Express 如何判定传给 app.use 的函数是错误处理中间件？",
+    "options": [
+      "看它声明的参数个数是否为四个",
+      "看函数对象上设置的属性",
+      "看其第一个参数的名字",
+      "用 app.error 而非 app.use 注册"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 检查函数 length。四参数处理函数接收错误，三参数函数则被当作普通中间件，与参数名无关。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "为什么这些包通过工厂（如 cors() 或 express.json()）公开中间件？",
+    "options": [
+      "调用它们就自动挂载中间件",
+      "工厂一次性校验选项并返回配置好的中间件函数",
+      "异步中间件必须用工厂",
+      "一次调用可注册多个命名路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "工厂闭包住选项并返回按其配置的中间件函数。选项只解析一次，返回的函数则逐请求运行。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers",
+      "cors"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "挂载在 app.use(\"/api\", fn) 的中间件内，req.url 会怎样？",
+    "options": [
+      "保留完整路径 /api/items",
+      "变为匹配的路由模式",
+      "挂载前缀被去掉，剩下 /items，而 req.baseUrl 记录 /api",
+      "响应结束前被清空"
+    ],
+    "correctIndex": 2,
+    "explanation": "按路径挂载的中间件看到前缀之后的 URL 剩余部分。被去掉的部分保存在 req.baseUrl 中，处理函数可据此重建完整路径。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Express 5 中异步中间件函数 reject 时发生什么？",
+    "options": [
+      "reject 被忽略，请求挂起",
+      "Express 5 崩溃，只有 Express 4 转发 reject",
+      "reject 变成 404 响应",
+      "Express 像 next(err) 一样把它转发给错误处理中间件"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 捕获处理函数和中间件返回的 promise，并把 reject 转发给错误链。异步失败不再需要手动 try/catch 加 next(err)。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "早期中间件不调 next() 就结束响应，后续中间件会怎样？",
+    "options": [
+      "链停止，该请求跳过后续中间件和路由",
+      "后续中间件仍运行但不能写入",
+      "Express 发送后自动调 next()",
+      "后续中间件与响应并行运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "中间件执行由 next() 驱动。不推进就结束响应意味着控制永不到达后续层，即使它们已注册。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "中间件常用什么方式把已认证用户等计算数据传给路由处理函数？",
+    "options": [
+      "只写 res.locals",
+      "给 req 附属性，供下游层读取",
+      "从 next() 返回值",
+      "按请求存入 app 设置"
+    ],
+    "correctIndex": 1,
+    "explanation": "同一 req 对象流经整条链，中间件可给它装饰 req.user 之类字段。路由处理函数随后从请求读这些字段。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "app.use(fn1, fn2) 传两个函数注册了什么？",
+    "options": [
+      "只注册 fn2，后面参数覆盖前面",
+      "带两个处理函数的路由，不是中间件",
+      "按给定顺序注册两个函数处理匹配请求",
+      "除非包进数组否则报错"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.use 接受多个中间件函数并按顺序注册。前一个调 next() 时后一个运行，如同分别注册一样。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "路由后注册的普通中间件为何不在该路由已发送响应时运行？",
+    "options": [
+      "路由后中间件启动时被删除",
+      "路由后层中间件顺序反转",
+      "Express 缓冲响应直到所有中间件结束",
+      "不调 next() 发送响应会在后续层之前停止链"
+    ],
+    "correctIndex": 3,
+    "explanation": "层执行依赖 next() 调用。响应的路由若不调 next()，会阻止之后所有层运行，包括在其后注册的中间件。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "路由处理函数内调用 next(\"route\") 的作用范围是什么？",
+    "options": [
+      "只跳过当前路由的剩余处理函数，然后继续匹配",
+      "跳过 app 中其余全部中间件",
+      "以 500 错误结束响应",
+      "从第一个中间件重新开始匹配"
+    ],
+    "correctIndex": 0,
+    "explanation": "route 信号放弃当前 route 层其余部分，同路径其他路由等后续匹配层仍会被考虑。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "下列哪项也是 Express 5 自带的正文解析中间件？",
+    "options": [
+      "express.multipart()，用于文件上传",
+      "express.text() 和 express.raw()，与 json()、urlencoded() 并列",
+      "express.post()，用于表单处理",
+      "除 json() 外没有其他内置解析器"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 把 text 和 raw 解析器与 json、urlencoded 一起打包。multipart 处理仍委托给 multer 等第三方中间件。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers"
+    ]
+  }
+,
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "路径挂载中间件内，req.originalUrl 与 req.url 有何不同？",
+    "options": [
+      "originalUrl 去掉查询字符串",
+      "originalUrl 只在第一个中间件设置",
+      "originalUrl 保留含挂载前缀的完整 URL，而 url 被去掉前缀",
+      "originalUrl 不含 HTTP 方法"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 在整个请求期间把传入 URL 保存在 originalUrl。req.url 随各层去掉挂载前缀而变，所以日志记录需要 originalUrl 取得真实路径。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "启用 trust proxy 且 X-Forwarded-For 列出多跳时，req.ips 包含什么？",
+    "options": [
+      "仅直接 TCP 对端地址",
+      "Host 头条目",
+      "正文解析器运行前为空数组",
+      "从 X-Forwarded-For 解析的转发地址，最近代理在前"
+    ],
+    "correctIndex": 3,
+    "explanation": "trust proxy 开启时，Express 把转发链解析进 req.ips。最近代理在首，trust 适用时 req.ip 是该列表第一项。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "req.is(\"application/json\") 告诉处理函数什么？",
+    "options": [
+      "请求 Content-Type 是否匹配给定类型或类型们",
+      "响应能否为 JSON",
+      "客户端 IP 是否可信",
+      "正文是否已被解析"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.is 用提供的类型检查 Content-Type 头，返回匹配类型或 false。它只检查响应头，从不解析正文。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Accept-Language: fr, en 时，req.acceptsLanguages([\"en\", \"fr\"]) 返回什么？",
+    "options": [
+      "完整头字符串原样不变",
+      "提供的列表中最佳匹配语言，这里是 fr",
+      "只要提供多于一种语言就返回 false",
+      "服务器默认语言 en"
+    ],
+    "correctIndex": 1,
+    "explanation": "acceptsLanguages 按客户端质量值协商，返回首选的支持语言。该头中质量排序让 fr 胜过 en。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "HTTP 头拼作 Referer，为何 req.get(\"Referrer\") 仍能工作？",
+    "options": [
+      "两种拼写分别存放，Referrer 优先",
+      "该方法给 headers 对象加错别字",
+      "Express 把 Referer 和 Referrer 当作同一头名",
+      "Referrer 支持只存在于代理之后"
+    ],
+    "correctIndex": 2,
+    "explanation": "历史上头的拼写错误 Referer 是规范拼写，但 req.get 对正确拼写的 Referrer 特殊处理，所以调用方可安全用任一拼写。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "请求经 TLS 终止代理以明文 HTTP 到达时，何时 req.secure 为 true？",
+    "options": [
+      "仅直接 TLS 套接字时",
+      "NODE_ENV 为 production 时",
+      "Host 头用 443 端口时",
+      "连接为 TLS，或 trust proxy 看到 X-Forwarded-Proto https 时"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.secure 反映有效协议。直接 TLS 会置位，在可信代理之后则由转发 proto 头决定，而不是本地套接字。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Host: example.com:8443 时，req.hostname 返回什么？",
+    "options": [
+      "去掉端口的 example.com",
+      "含端口的 example.com:8443",
+      "仅端口部分 8443",
+      "第一个 X-Forwarded-Host 条目原样"
+    ],
+    "correctIndex": 0,
+    "explanation": "hostname 从 Host 头派生，可信代理之后从 X-Forwarded-Host 派生，并去掉任何端口。IPv6 字面量保留方括号但无端口。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "深度挂载的 router 内 GET /a/b?x=1 时，req.path 包含什么？",
+    "options": [
+      "含查询字符串的完整 URL",
+      "仅 pathname，相对于当前挂载点",
+      "前面加主机的 originalUrl",
+      "仅最后路径片段"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.path 是当前（已去挂载前缀）URL 解析出的 pathname，所以不含查询。router 内它反映挂载前缀以下的剩余部分。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "可信代理之后 req.socket.remoteAddress 与 req.ip 有何不同？",
+    "options": [
+      "它们总是相同",
+      "remoteAddress 改用 X-Forwarded-For",
+      "remoteAddress 是直接 TCP 对端，而 req.ip 跟随转发链",
+      "remoteAddress 只在安全连接可用"
+    ],
+    "correctIndex": 2,
+    "explanation": "套接字总报告实际连接者，通常是代理。req.ip 应用 trust proxy 规则呈现原始客户端地址。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "客户端未发该头时，req.get(\"x-missing\") 返回什么？",
+    "options": [
+      "空字符串",
+      "null，随后字符串比较时抛错",
+      "字符串 \"undefined\"",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "头查找对缺失头返回 undefined，与小写 headers 的普通对象访问一致。处理函数用值前必须测试 undefined。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  }
+,
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "res.send({ ok: true }) 与 res.send(\"ok\") 有何不同？",
+    "options": [
+      "它委托给 res.json 并发送 application/json",
+      "它抛错，因为 send 只接受字符串",
+      "它把对象 inspect 成文本发送",
+      "对象正文时设状态 201"
+    ],
+    "correctIndex": 0,
+    "explanation": "参数是对象或数组时，res.send 行为像 res.json：序列化值并设置 JSON 内容类型后发送。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "res.send(buffer) 对 Buffer 参数选什么 Content-Type？",
+    "options": [
+      "text/html，像字符串一样",
+      "application/octet-stream",
+      "application/json",
+      "根本没有 Content-Type 头"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buffer 被当作二进制数据。处理函数未预设类型时，Express 默认其内容类型为 application/octet-stream。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "查询含 ?callback=fn 时，res.jsonp({ ok: true }) 增加什么？",
+    "options": [
+      "重定向到 callback URL",
+      "嵌入 JSON 的 HTML 页面",
+      "如 fn({...}) 的 JavaScript 包装及 JavaScript 内容类型",
+      "无增加；jsonp 与 json 相同"
+    ],
+    "correctIndex": 2,
+    "explanation": "jsonp 把 JSON 载荷包进以 callback 参数命名的函数调用，让遗留跨源 script 标签能消费数据。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json",
+      "query"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "res.download(path) 与 res.sendFile(path) 有何不同？",
+    "options": [
+      "download 总重定向到文件 URL",
+      "download 只适用于 .zip 文件",
+      "download 发送前压缩文件",
+      "download 设置 Content-Disposition attachment，让浏览器保存而非显示"
+    ],
+    "correctIndex": 3,
+    "explanation": "两者都从磁盘传文件，但 download 增加带文件名的附件处置。浏览器于是提供另存为，而不是内联渲染。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "res.format(map) 根据什么选择？",
+    "options": [
+      "Accept 头，从 map 中选匹配处理函数",
+      "请求方法",
+      "仅查询字符串 format 参数",
+      "已认证用户角色"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.format 做内容协商：把 Accept 与提供的类型匹配，运行对应 callback，无匹配时用默认处理函数。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "处理函数内 res.get(\"X-Token\") 返回什么？",
+    "options": [
+      "同名请求头",
+      "此前以该名设置的响应头",
+      "同名 app 设置",
+      "除非客户端也发了该头否则 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.get 大小写不敏感地读发出响应上存的响应头。它是 res.set 的对应者，不看传入请求头。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "中间件中为何用 res.vary(\"Accept-Encoding\") 而不是 res.set(\"Vary\", \"Accept-Encoding\")？",
+    "options": [
+      "set() 不能写 Vary 头",
+      "vary() 还会压缩响应",
+      "vary() 追加且不重复已有值",
+      "set() 会覆盖其他中间件加入的值"
+    ],
+    "correctIndex": 2,
+    "explanation": "vary 把该头当集合管理：缺失时加入，已有条目保持不变。各中间件用 set 可能覆盖先前的 vary 值。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "调用 res.send() 后 res.headersSent 报告什么？",
+    "options": [
+      "客户端读正文前为 false",
+      "改为报告 Content-Length",
+      "流式响应时保持 undefined",
+      "响应头写入套接字后为 true"
+    ],
+    "correctIndex": 3,
+    "explanation": "头块刷新时 headersSent 变 true。错误处理函数查它决定还能否改状态，还是只能关闭。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "res.redirect(\"back\") 重定向到哪里？",
+    "options": [
+      "Referer URL（若有），否则回退路径 /",
+      "app 中注册的前一路由",
+      "去掉查询字符串的请求路径",
+      "总是 /login"
+    ],
+    "correctIndex": 0,
+    "explanation": "特殊 back 目标通过 Referer 头解析。无 referer 时 Express 回退到 /，除非第二参数给出其他回退。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "res.sendStatus(404) 发送什么正文？",
+    "options": [
+      "空正文",
+      "状态原因短语 Not Found 的纯文本",
+      "JSON 错误对象",
+      "与 res.json 相同的正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "sendStatus 设置状态码并发送标准原因短语作正文。404 时文本为 Not Found，内容类型为 text。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  }
+,
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "一个 Router 实例用 app.use 同时挂在 /a 和 /b 时发生什么？",
+    "options": [
+      "第二次挂载抛重复 router 错误",
+      "只有第一个前缀有效；第二个被忽略",
+      "两个前缀都分发进同一 router 及其路由",
+      "router 按每次挂载复制，状态独立"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载不克隆 router；app.use 只是在每个前缀把它注册为中间件。任一前缀的请求都进入同一共享路由栈。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "挂载的 router 找不到匹配路由时，之后继续什么？",
+    "options": [
+      "Express 立即返回 404",
+      "第一个 router 路由把它当兜底处理",
+      "错误传给错误中间件",
+      "控制穿过到挂载点之后注册的 app 层"
+    ],
+    "correctIndex": 3,
+    "explanation": "router 是中间件：未匹配请求调其对外的 next() 并恢复 app 栈。挂载之后的层仍可回答或产生最终 404。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "router.route(\"/users\") 如何组织多个动词？",
+    "options": [
+      "创建单个 route 对象，可在其上链式 get、post 等动词",
+      "把所有动词合并为单个处理函数",
+      "每动词需要一个 router",
+      "把 router 变成 app"
+    ],
+    "correctIndex": 0,
+    "explanation": "route() 返回该路径的 Route，其上的动词方法为同一模式注册处理函数。这让一个路径定义与全部方法处理函数放在一起。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "无选项调用 express.Router() 时默认什么？",
+    "options": [
+      "caseSensitive true、strict true、mergeParams true",
+      "caseSensitive false、strict false、mergeParams false",
+      "全部选项从挂载 app 动态继承",
+      "挂载后才应用选项默认"
+    ],
+    "correctIndex": 1,
+    "explanation": "裸 Router 大小写不敏感、尾随斜杠不 strict、也不合并父 params。每项行为须通过 options 显式开启。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "用 router.param(\"id\", fn) 注册的 callback 在哪里触发？",
+    "options": [
+      "app 中每条含 :id 的路由",
+      "挂载时，每次注册一次",
+      "仅本 router 内路径含 :id 的路由之前",
+      "仅处理函数调 next(\"route\") 时"
+    ],
+    "correctIndex": 2,
+    "explanation": "param callback 限定于注册它的 router 及其使用该参数的路由。别处 app 路由从不触发该 router callback。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "params"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "router 无自身设置时，router 处理函数如何访问 application 设置？",
+    "options": [
+      "像 app.get 一样通过 router.get(name)",
+      "router 内无法访问设置",
+      "通过全局 Express 设置对象",
+      "通过 req.app.get(name)，即挂载该 router 的 app"
+    ],
+    "correctIndex": 3,
+    "explanation": "请求携带挂载 application 的引用为 req.app。router 处理函数从那里读设置，让配置集中在 app 上。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "app",
+      "request"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "大应用中为何按资源拆分路由为独立 Router 实例？",
+    "options": [
+      "每模块在单一挂载前缀后拥有其路径、中间件和 param callback",
+      "router 限制每文件路由数上限",
+      "app 根本不能直接注册路由",
+      "独立 router 绕过中间件链"
+    ],
+    "correctIndex": 0,
+    "explanation": "每资源的 router 把功能局部化在如 /users 的前缀后。app 挂载时其中间件和 param 逻辑随模块一起。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "router 内 router.all(\"/ping\", fn) 匹配什么？",
+    "options": [
+      "首次请求后仅 GET 后续",
+      "该 router 内该路径的任意 HTTP 方法",
+      "/ping 以下全部路径",
+      "仅无已注册动词处理函数的方法"
+    ],
+    "correctIndex": 1,
+    "explanation": "all 为该路径每动词注册处理函数，限定于进入本 router 的请求。健康检查等与方法无关端点用它。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "router 路由调 next(err)，且 router 无错误中间件。错误去哪？",
+    "options": [
+      "被吞掉，router 返回 404",
+      "Express 因 router 不能转发错误而崩溃",
+      "向外传播到 app 上注册的错误中间件",
+      "重试同一路由处理函数"
+    ],
+    "correctIndex": 2,
+    "explanation": "未处理 router 错误经挂载层退出，进入外层 app 错误链。挂载之后 app 级处理函数照常接收。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "无路径前缀的 app.use(router) 挂载什么？",
+    "options": [
+      "什么都不挂，因为 router 需要前缀",
+      "默认挂在 /router 下",
+      "除非启用 mergeParams 否则报错",
+      "在根挂载 router，按完整请求路径匹配其路由"
+    ],
+    "correctIndex": 3,
+    "explanation": "省略路径即挂在 /，router 路由看到完整路径。这适合用 router 作整个顶层路由表的 app。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  }
+,
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "多个错误处理中间件如何对同一错误协作？",
+    "options": [
+      "每个可处理它，或调 next(err) 传给下一错误处理函数",
+      "只有最早注册的才运行",
+      "它们并行运行并竞答",
+      "错误处理函数必须合并为一个"
+    ],
+    "correctIndex": 0,
+    "explanation": "抛错后错误中间件形成自己的链。调 next(err) 的处理函数作委托，让专用处理函数传给最终兜底。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "错误处理中间件在处理错误时自己抛错会怎样？",
+    "options": [
+      "Express 重跑原始路由处理函数",
+      "新错误取代处理并移到下一错误处理函数或默认处理函数",
+      "已发响应被收回",
+      "进程总立即退出"
+    ],
+    "correctIndex": 1,
+    "explanation": "错误处理函数内的失败在该链位置当新错误。控制推进到下一错误处理函数，内置处理函数为最终兜底。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "应用代码如何控制内置错误处理函数对自定义错误发送的状态？",
+    "options": [
+      "给错误类命名为 Error404",
+      "内置处理函数总发 500",
+      "传递前设置 err.status 或 err.statusCode",
+      "从 next() 返回状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 查询的最终处理函数读错误对象上的状态数据。附上 status 或 statusCode 可让领域错误产生刻意码（如 403）。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "错误处理函数何时应先记录再响应，而不是只响应？",
+    "options": [
+      "从不；记错误会永久拖慢响应",
+      "仅 err.status 为 404 时",
+      "记日志只能在路由处理函数",
+      "为诊断记录意外失败，同时客户端仍收到安全答复"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应结束请求，所以错误处理函数是记录上下文的最后可靠位置。先记日志保留诊断且不向客户端泄露内部细节。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "logging"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "兜底 404 中间件相对最终错误中间件应放哪里？",
+    "options": [
+      "在错误中间件之前，作为调 next 带 404 错误或自行响应的普通中间件",
+      "在错误中间件之后，让错误变 404",
+      "完全取代错误中间件",
+      "路由存在后其位置无关"
+    ],
+    "correctIndex": 0,
+    "explanation": "404 兜底是放在路由之后的普通三参数中间件。它直接响应，或把 404 错误转发给其后的最终错误处理函数。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "头已发送、又来一错误时内置处理函数做什么？",
+    "options": [
+      "照样尝试设新状态",
+      "委托给默认错误处理，通常不发新响应直接关连接",
+      "把第二响应缓冲在第一响应后",
+      "把错误转成重定向"
+    ],
+    "correctIndex": 1,
+    "explanation": "头刷新后状态和头不能再改。Express 把这类错误留给最终默认处理，它关套接字而非破坏输出。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "为何在领域错误到达错误处理函数前给它附稳定 code 属性？",
+    "options": [
+      "code 自动作为 HTTP 头发送",
+      "Express 要求 code 才能识别错误",
+      "处理函数可可靠按 code 分支，而非解析消息文本",
+      "code 让抛出值可被 res.json 序列化"
+    ],
+    "correctIndex": 2,
+    "explanation": "错误消息供人阅读，措辞可能变。机读 code 给错误链稳定切换键，用于把失败映射为响应。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Express 5 中异步错误处理中间件 reject 时发生什么？",
+    "options": [
+      "错误处理函数按契约同步，故被忽略",
+      "原样成为响应正文",
+      "原始错误总重发给客户端",
+      "像其他异步失败一样向后转发该 reject"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 把 promise 转发普遍应用于异步层。reject 的错误处理函数以新 reject 理由推进错误链。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "调 next(err) 前处理函数如何区分预期客户端错误与意外服务器故障？",
+    "options": [
+      "按 HTTP 状态范围和 code，而非解析堆栈",
+      "预期错误从不进入错误中间件",
+      "只有意外错误可带 status",
+      "Express 中无法区分"
+    ],
+    "correctIndex": 0,
+    "explanation": "预期失败得刻意 4xx 状态和 code，意外故障变通用 500。在错误上编码意图可让一个处理函数恰当响应。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "发送响应的错误中间件为何不能之后也调 next(err)？",
+    "options": [
+      "无害且总是被忽略",
+      "响应后调 next(err) 会转发给可能尝试写第二响应的后续处理函数",
+      "它删除已发响应",
+      "next(err) 只在路由运行前合法"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数结束响应后带错误推进，会把请求送入剩余错误链。后续处理函数可能在已完成响应上尝试非法写入。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "static 挂在 /assets 时，GET /assets/style.css 解析到什么文件？",
+    "options": [
+      "public/assets/style.css，磁盘上保留前缀",
+      "app 根 /assets/style.css 作为路由模式",
+      "public/style.css，因为查找前去掉挂载前缀",
+      "什么都不到；挂载静态只服务挂载路径本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "路径挂载中间件收到去掉前缀的 URL 剩余。serve-static 因此在配置根目录内查 style.css。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "mounting",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "express.static 的 extensions 选项做什么？",
+    "options": [
+      "服务时在磁盘上重命名文件",
+      "只服务 URL 中已带那些扩展名且存在的文件",
+      "给 Content-Disposition 加可下载扩展名",
+      "无确切文件匹配时追加所列扩展名，如 /page 服务 page.html"
+    ],
+    "correctIndex": 3,
+    "explanation": "extensions 为无扩展名路径提供兜底后缀。如设为 html，/page 可解析到静态根内 page.html。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "dotfiles: \"ignore\" 与 dotfiles: \"deny\" 有何不同？",
+    "options": [
+      "ignore 当文件不存在一样穿过，deny 主动以 403 拒绝",
+      "ignore 服务文件，deny 在列表隐藏它",
+      "deny 穿过而 ignore 以 403 拒绝",
+      "两个选项都从磁盘删 dotfile"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore 让 serve-static 当 dotfile 不存在一样，后续中间件可回答。deny 则直接拒绝请求。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "security",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "express.static 的 setHeaders callback 有何用？",
+    "options": [
+      "用自定义逻辑完全替换 serve-static",
+      "为每个服务文件加或调响应头",
+      "路由前设置请求头",
+      "按请求配置根目录"
+    ],
+    "correctIndex": 1,
+    "explanation": "setHeaders 逐文件以响应对象运行，应用可加 X-Content-Type-Options 等头，同时保留默认静态处理。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "etag: false 对 express.static 服务文件有何改变？",
+    "options": [
+      "完全禁用缓存头",
+      "强制用 weak 而非 strong ETag",
+      "停止生成 ETag 验证符，条件请求靠其他头或重取",
+      "去掉文件扩展名的服务"
+    ],
+    "correctIndex": 2,
+    "explanation": "etag 选项控制静态响应的验证符生成。禁用后即使文件照常服务也无 ETag 头。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "express.static 回答哪些方法，POST 请求怎样？",
+    "options": [
+      "所有方法都从磁盘服务",
+      "POST 内部转为 GET",
+      "静态服务仅 HEAD 可用",
+      "只服务 GET 和 HEAD；其他方法穿过"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static 把非 GET、非 HEAD 请求向后传，因为静态取回是读操作。栈中后来的 POST 路由仍可处理同路径上传。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "routing"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "maxAge: 0 在静态文件 Cache-Control 中产生什么？",
+    "options": [
+      "max-age=0，复用前强制再验证",
+      "永久可缓存响应",
+      "根本无 Cache-Control 头",
+      "永不过期的 immutable 响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "maxAge 转为 max-age 指令。零告诉缓存响应已立即陈旧，再次服务前必须再验证。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "目录请求的 index 选项默认什么？",
+    "options": [
+      "false，目录总是穿过",
+      "index.html，请求目标目录时服务它",
+      "目录列表页",
+      "目录中字母序首文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认 serve-static 在所请求目录内试 index.html。禁用 index 选项则这类请求改为穿过。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "为何路由前注册的静态中间件会遮蔽同路径路由？",
+    "options": [
+      "同名文件存在时路由被删",
+      "无论注册序静态总在路由后运行",
+      "文件匹配时静态结束响应，后续路由层从不运行",
+      "遮蔽只在 POST 请求发生"
+    ],
+    "correctIndex": 2,
+    "explanation": "中间件按注册序运行，静态立即发匹配文件。文件存在时后声明的同路径路由不可达。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "静态根应如何表达才不依赖工作目录？",
+    "options": [
+      "如 public 的裸相对名",
+      "如 https 开头的 URL 字符串",
+      "相对名总是从 app 文件解析",
+      "如 path.join(__dirname, \"public\") 从模块位置构建的绝对路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "相对根相对于 process.cwd() 解析，它随启动目录变化。以源文件锚定路径可让服务处处稳定。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "处理函数读取捕获的路由参数时，其 JavaScript 类型是什么？",
+    "options": [
+      "总是字符串，数值使用需显式转换",
+      "捕获文本为数字时是数字",
+      "按查询解析器设置解析",
+      "片段似标志时为布尔"
+    ],
+    "correctIndex": 0,
+    "explanation": "路径片段以文本到达，所以即使数字样 id，Express 在 req.params 里存字符串。处理函数做数值比较前用 Number 或 parseInt 转换。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "app.param(\"id\", fn) callback 的签名是什么？",
+    "options": [
+      "只有 (value)，返回转换后值",
+      "(req, res, next, value, name)，捕获值在第四位",
+      "(req, res)，无办法继续链",
+      "与四响应参数的错误处理中间件相同"
+    ],
+    "correctIndex": 1,
+    "explanation": "param callback 收到请求、响应、next，以及捕获值和参数名。调 next 继续到处理函数，响应则结束请求。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "多个命名参数在一次路由匹配中如何出现？",
+    "options": [
+      "只保留最后一个捕获参数",
+      "按声明序数组，无键",
+      "req.params 上各自键，每声明名一个",
+      "合并为单个拼接字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "每命名片段成为自己属性。如 /org/:orgId/book/:bookId 路由产生 orgId 和 bookId 两项。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "可选片段以 /user/{:id} 分组、无 id 匹配时，req.params.id 是什么？",
+    "options": [
+      "总是空字符串",
+      "null，JSON 编码 params 时为 null",
+      "字面文本 {undefined}",
+      "undefined，因为该片段未参与"
+    ],
+    "correctIndex": 3,
+    "explanation": "未参与的可选片段让参数 undefined，而不是虚构值。处理函数构响应时常用 || 兜底。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "命名通配参数从路径剩余捕获什么？",
+    "options": [
+      "整个剩余部分（含斜杠），存其名下",
+      "最后一个斜杠后的仅最后片段",
+      "除非路径以文件扩展名结尾否则什么都不捕获",
+      "每片段为单独数字键数组"
+    ],
+    "correctIndex": 0,
+    "explanation": "如 *splat 的通配符把 pathname 剩下全部当一个字符串消费。处理函数需要各片段时自行拆它。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "路由参数与重用同名的查询值（如 /user/7 上的 ?id=9）关系如何？",
+    "options": [
+      "查询值覆盖同键 params",
+      "它们在单独对象：req.params.id 为 7，req.query.id 为 9",
+      "Express 把两者合并进 req.params",
+      "同名碰撞时查询值被丢弃"
+    ],
+    "correctIndex": 1,
+    "explanation": "params 来自路径模式，query 来自查询字符串，存不同请求属性。碰撞名共存，互不覆盖。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "param callback 对实体加载路由可起什么作用？",
+    "options": [
+      "只能记日志，从不影响响应",
+      "完全取代路由处理函数",
+      "可在处理函数运行前取实体，缺失时以 404 结束",
+      "响应发送之后运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "param callback 在匹配处理函数前运行，是按 id 加载实体的天然位置。缺失实体可在那里以 404 拒绝。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "路径片段内的加号在 req.params 中如何处理？",
+    "options": [
+      "像查询字符串一样解成空格",
+      "作为非法字符拒绝",
+      "转为斜杠分隔符",
+      "保留字面加号，因为路径解码不同于表单解码"
+    ],
+    "correctIndex": 3,
+    "explanation": "加号为空格是查询和表单编码规则，不是路径规则。pathname 片段中 Express 保留捕获值里的加号。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "mergeParams 为 false 时，处理函数为何可能收不到父挂载的 req.params？",
+    "options": [
+      "收不到：无 mergeParams 时子对象只见其自身路由参数",
+      "父 params 总泄漏进子 router",
+      "mergeParams 只影响查询合并",
+      "父 params 只出现在错误处理函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认隔离每 router 层：params 是该 router 内匹配路由捕获的。开启 mergeParams 才把父值带进来。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "param callback 发送响应却不调 next() 会怎样？",
+    "options": [
+      "处理函数在响应后仍运行",
+      "链停止，路由处理函数不执行",
+      "Express 下一 tick 无论如何调处理函数",
+      "callback 重试直到调 next"
+    ],
+    "correctIndex": 1,
+    "explanation": "param callback 经 next 把关处理函数。在其中结束响应（如缺失实体答 404）会阻止处理函数运行。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "extended 设置下 Express 默认用哪个查询解析器？",
+    "options": [
+      "Node querystring，只产生扁平键",
+      "手动嵌套的 URLSearchParams",
+      "qs 库，把方括号记法解析为嵌套对象和数组",
+      "不安装单独解析器则无解析器"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认 extended 模式委托给 qs，所以如 a[b]=1 和 tags[]=x 的键建嵌套结构。simple 模式是基于 querystring 的替代。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "simple 查询解析器设置对方括号键有何改变？",
+    "options": [
+      "方括号键变为深层嵌套对象",
+      "方括号键以 400 拒绝",
+      "方括号键只转为数组",
+      "方括号键保持字面扁平名如 \"a[b]\""
+    ],
+    "correctIndex": 3,
+    "explanation": "simple 解析用 Node querystring，把整个键当一个扁平名。嵌套行为只属于基于 qs 的 extended 解析器。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "应用如何提供完全自定义查询解析器？",
+    "options": [
+      "app.set(\"query parser\", fn)，fn 接收原始查询字符串",
+      "Express 5 中 app.use(express.query(fn))",
+      "在中间件内给 req.query 赋值",
+      "根本不支持自定义解析器"
+    ],
+    "correctIndex": 0,
+    "explanation": "query parser 设置接受函数，它接收原始查询字符串并返回公开为 req.query 的对象。这是定制格式的钩子。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "处理函数为何须把查询值当字符串或数组，而非总是字符串？",
+    "options": [
+      "解析器随机把单值转为数组",
+      "重复键把其值收成数组，单键保持字符串",
+      "查询值每请求交替类型",
+      "数组只在正文解析器运行时出现"
+    ],
+    "correctIndex": 1,
+    "explanation": "同一键出现一次为标量，重复则为数组。防御处理函数假定字符串操作安全前先用 Array.isArray 归一。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "URL 无查询字符串时 req.query 是什么？",
+    "options": [
+      "undefined",
+      "空字符串",
+      "空对象 {}",
+      "须在使用前防护的 null"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 总公开解析后查询的对象，? 之后为空时为空对象。处理函数解构它无需存在性检查。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "extended 解析器下 ?tags[]=a&tags[]=b 产生什么形态？",
+    "options": [
+      "{\"tags[]\":\"b\"} 只保留最后一个值",
+      "两个独立键 tags_0 和 tags_1",
+      "逗号拼字符串 a,b",
+      "{\"tags\":[\"a\",\"b\"]} 按序收集"
+    ],
+    "correctIndex": 3,
+    "explanation": "空方括号是 qs 数组语法。两个值按提交序收进 tags 下，不同于重复普通键读法上也成数组但代码写法不同。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "数字样查询值（如 ?page=2）如何表示？",
+    "options": [
+      "字符串 \"2\"，直至处理函数转换",
+      "自动为数字 2",
+      "能干净解析时为布尔",
+      "只在 simple 解析器保留原始"
+    ],
+    "correctIndex": 0,
+    "explanation": "查询解析基于文本，从不猜类型。转数字是处理函数职责，这正是松散运算符比较常令新手意外的原因。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "extended 解析器对深度嵌套 ?a[b][c]=1 产生什么？",
+    "options": [
+      "扁平键 \"a[b][c]\"",
+      "{\"a\":{\"b\":{\"c\":\"1\"}}} 嵌套对象",
+      "因深度不支持而报错",
+      "含字符串 1 的数组"
+    ],
+    "correctIndex": 1,
+    "explanation": "qs 把每对括号解释为再一层嵌套。结果镜像括号结构，字符串值在最深叶子。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "为何信任任意嵌套查询键对 extended 解析器是警示？",
+    "options": [
+      "嵌套键在处理函数见到前总是压平",
+      "qs 把键表达式当代码执行",
+      "用户可控方括号键塑对象结构，合并进模型前需白名单",
+      "查询键可直接设 HTTP 响应头"
+    ],
+    "correctIndex": 2,
+    "explanation": "方括号记法让客户端决定对象形态。应用应挑已知字段，而非把 req.query 整体合并进对象或数据库过滤器。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "URL 也有查询字符串时，POST JSON 正文字段会出现在 req.query 吗？",
+    "options": [
+      "会，正文字段自动合并进 req.query",
+      "仅未注册正文解析器时",
+      "仅 urlencoded 正文",
+      "不会，req.query 只反映 URL 查询串；正文数据在 req.body"
+    ],
+    "correctIndex": 3,
+    "explanation": "请求来源保持分离：查询解析读 ? 之后的 URL，正文解析器读载荷。处理函数按所需数据选属性。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "body-parsers",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "为何正文解析中间件必须注册在使用 req.body 的路由之前？",
+    "options": [
+      "中间件按序运行，注册更早的路由在解析器填充正文前就响应",
+      "解析器在首路由响应后才激活",
+      "Express 重启时懒加载解析器",
+      "路由注册时复制 req.body"
+    ],
+    "correctIndex": 0,
+    "explanation": "链按注册序执行，响应路由会停止它。先注册解析器保证处理函数检查前 req.body 已填充。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "正文解析器的 inflate 选项控制什么？",
+    "options": [
+      "响应是否 gzip",
+      "压缩请求正文（如 gzip）解析前是否解压",
+      "大正文是否流式写盘",
+      "JSON 是否美化打印"
+    ],
+    "correctIndex": 1,
+    "explanation": "inflate 启用时，body-parser 查 Content-Encoding，解析前解压 gzip 或 deflate 载荷。客户端可安全发送压缩正文。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "performance"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "express.json() 的 verify 选项 callback 何时运行？",
+    "options": [
+      "路由处理函数结束后",
+      "仅解析失败时",
+      "完整原始正文读完但解析前，接收 buffer",
+      "启动时校验选项"
+    ],
+    "correctIndex": 2,
+    "explanation": "verify 在 JSON.parse 运行前接收原始 buffer 和编码。应用用它哈希载荷签名，或抛错早期拒绝正文。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "security"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "正文解析器的 type 选项可用什么形式决定解析什么？",
+    "options": [
+      "只有确切 application/json 字符串",
+      "对正文内容的正则表达式",
+      "启用或禁用解析的布尔值",
+      "字符串、类型数组，或匹配函数"
+    ],
+    "correctIndex": 3,
+    "explanation": "匹配器可为单一媒体类型、数组中多个类型，或请求函数。该灵活性覆盖供应商 JSON 类型和自定义条件。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "载荷超过限制时正文解析器产生什么错误状态？",
+    "options": [
+      "413 Payload Too Large，转发错误处理",
+      "每超大正文都 400 Bad Request",
+      "500，因为限制是服务器故障",
+      "无错误；正文被静默截断"
+    ],
+    "correctIndex": 0,
+    "explanation": "超配置限制会以 413 entity-too-large 错误中止解析。错误中间件可把该状态映射为客户端响应。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "express.json() 收到畸形 JSON 时发生什么？",
+    "options": [
+      "req.body 留空继续到路由",
+      "转发状态 400 语法错误给错误处理",
+      "自动修复常见 JSON 错误",
+      "自己发 413 响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse 失败被包装并以 400 错误向后传。无错误中间件时客户端看到内置错误响应而非路由。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "多个正文解析器如何共存处理不同内容类型？",
+    "options": [
+      "只有最早注册解析器运行",
+      "类型必须合并进一次解析器调用",
+      "每解析器跳过不匹配内容类型，允许后解析器处理其类型",
+      "Express 自动按路径路由正文"
+    ],
+    "correctIndex": 2,
+    "explanation": "匹配按 Content-Type，所以不匹配解析器不消费流调 next()。JSON 解析器和文本解析器可共服务一 app。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "express.json() 的 reviver 选项在解析时接收什么？",
+    "options": [
+      "原始请求流",
+      "格式化用响应对象",
+      "控制复苏的 HTTP 头",
+      "JSON.parse 期间每键值，可转换已解析值"
+    ],
+    "correctIndex": 3,
+    "explanation": "reviver 作为 reviver 函数转发给 JSON.parse。它在对象构建时可转日期字符串、大写字段或丢弃不要的键。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "validation"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "默认正文解析器加限制时，什么内存行为保护 app？",
+    "options": [
+      "解析器在内存缓冲全部匹配正文至限制再解析",
+      "正文不缓冲直接流到路由",
+      "正文自动存磁盘",
+      "内存用量与正文大小无关"
+    ],
+    "correctIndex": 0,
+    "explanation": "内置解析器累积载荷以便解析校验。limit 选项是限定单请求缓冲量的保障。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "无正文 GET 为何通常无错通过 express.json()？",
+    "options": [
+      "解析器为下载路由虚构空 JSON 正文",
+      "无载荷可读可解析，故不抛语法错误",
+      "GET 被解析器以 405 拒绝",
+      "解析器只在显式 POST 路由运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "正文解析器在有正文时读请求流。无正文 GET 直接继续链，而非 JSON 解析失败。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "express.json() 默认 strict 模式下接受哪些顶层 JSON 值？",
+    "options": [
+      "任何 JSON 值，包括裸数字和字符串",
+      "只对象，绝不数组",
+      "只对象和数组；原始值被拒绝",
+      "只数组，绝不对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strict 模式要求对象或数组，防原始顶层载荷。裸数字字符串须用 strict false 退出。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Content-Type application/json; charset=utf-8 是否匹配默认 express.json() 解析器？",
+    "options": [
+      "不匹配，参数使类型不合",
+      "仅供应 reviver 时匹配",
+      "仅正文超最小大小时匹配",
+      "匹配，匹配忽略 charset 参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "媒体类型匹配比较头的本质，charset 参数不阻解析。带 charset 的典型客户端仍得已解析正文。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "res.json() 收到循环对象图时会怎样？",
+    "options": [
+      "JSON.stringify 抛 TypeError，同步处理转发给错误中间件",
+      "Express 检测循环并自动打断",
+      "循环键被静默丢弃",
+      "Express 发以 200 结尾的截断正文"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.json 依赖 JSON.stringify，它无法序列化循环。处理函数内抛的 TypeError 由 Express 错误处理捕获。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "JSON 解析如何处理单对象重复成员名，如 {\"a\":1,\"a\":2}？",
+    "options": [
+      "首值胜，后者被忽略",
+      "末值胜，符合标准 JSON.parse 语义",
+      "重复键错误解析失败",
+      "两值在该键下成数组"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse 按序赋成员，重复名覆盖先值。这类载荷处理函数只见最终 2。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "JSON 正文解析器对载荷开头的字节序标记做什么？",
+    "options": [
+      "以畸形拒绝正文",
+      "把 BOM 留作首键一部分",
+      "解析前去掉 BOM，JSON 照样解析",
+      "把 BOM 转发给路由处理函数"
+    ],
+    "correctIndex": 2,
+    "explanation": "body-parser 在 JSON.parse 前从缓冲文本去掉开头 BOM。带 BOM 保存的文件因此像普通 JSON 一样解析。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "res.json() 与所发值上自定义 toJSON 方法如何交互？",
+    "options": [
+      "弃 toJSON 用自有可枚举键",
+      "toJSON 只对 Date 对象运行",
+      "有 toJSON 时 Express 抛错",
+      "JSON.stringify 尊 toJSON，序列化其返回值"
+    ],
+    "correctIndex": 3,
+    "explanation": "res.json 委托 JSON.stringify，标准 toJSON 钩子适用。对象因此能像普通 stringify 一样控制线上表示。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "除 strict 顶层规则外，express.json() 如何对待数组？",
+    "options": [
+      "数组被接受为有效顶层正文",
+      "数组像原始值一样被拒绝",
+      "数组转成数字键对象",
+      "数组改需 urlencoded 解析器"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict 模式允许两种容器形态。顶层 JSON 数组到 req.body 为真数组，处理函数可直接迭代。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "JSON 载荷首尾空白是否影响解析？",
+    "options": [
+      "空白使载荷畸形",
+      "JSON.parse 容忍周围空白，带边空白载荷正常解析",
+      "只容忍尾空白",
+      "空白被复制进首字符串值"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON 文法允许值周围不显著空白。解析器接受带边空白载荷，结果数据不变。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "JSON 解析器媒体类型匹配如何处理 Content-Type 大小写？",
+    "options": [
+      "大写类型从不匹配解析器",
+      "大小写只对供应商后缀重要",
+      "媒体类型匹配不分大小写",
+      "头值逐字节比较"
+    ],
+    "correctIndex": 2,
+    "explanation": "MIME 本质大小写不敏感，type-is 比较前归一。Application/JSON 因此像小写一样匹配 json 解析器。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "为何 JSON 正文超大整数会在处理函数丢精度？",
+    "options": [
+      "Express 对正文所有数字取整",
+      "解析器默认把数字存字符串",
+      "精度丢失只在响应发生",
+      "JSON.parse 把数字转双精度，超安全范围整数丢确切性"
+    ],
+    "correctIndex": 3,
+    "explanation": "JavaScript 数字是 IEEE 双精度，所以 2^53 以上整数不能全确切表示。需大 id 的 API 应以字符串发送。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "validation"
+    ]
+  }
+,
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "express.urlencoded() 默认解析哪种 Content-Type？",
+    "options": [
+      "application/x-www-form-urlencoded",
+      "application/json",
+      "multipart/form-data",
+      "text/plain"
+    ],
+    "correctIndex": 0,
+    "explanation": "urlencoded 解析器匹配编码为名值对的表单提交。其他媒体类型跳过，留给专用解析器处理。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "express.urlencoded() 中 extended: true 把解析委托给什么？",
+    "options": [
+      "扁平键 Node querystring",
+      "qs 库，用方括号启用嵌套对象和数组",
+      "按分号拆分的手写循环",
+      "JSON 解析器作兜底"
+    ],
+    "correctIndex": 1,
+    "explanation": "扩展模式复用 qs，即 extended 查询解析背后的同一引擎。方括号记法因此从扁平表单字段建嵌套结构。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "query"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "表单超过 express.urlencoded() 的 parameterLimit 时产生什么错误？",
+    "options": [
+      "参数过多 400 Bad Request",
+      "多余参数被静默截断",
+      "413 Payload Too Large 转发错误处理",
+      "因限制配置失误的 500"
+    ],
+    "correctIndex": 2,
+    "explanation": "超 parameterLimit 以 entity-too-large 风格错误中止解析。错误中间件通常映射为 413，让客户端知道表单被整体拒绝。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "express.urlencoded() 的 charset 选项决定什么？",
+    "options": [
+      "Express 回发的响应字符集",
+      "解析器接受的内容类型",
+      "每字段最大字符数",
+      "百分号编码字段字节如何解成字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "百分号编码字节须用字符集解码。charset 选项设该解码，默认 utf-8 适应现代表单提交。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "urlencoded 表单值中的加号如何解码？",
+    "options": [
+      "按表单编码规则解为空格",
+      "保留字面加号字符",
+      "作为非法值拒绝",
+      "转成换行"
+    ],
+    "correctIndex": 0,
+    "explanation": "urlencoded 格式把加号留给字段数据中的空格。HTML 表单提交的名称因此带着加号变回空白到达。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "如 flag&x=1 中无等号的裸表单字段得何值？",
+    "options": [
+      "undefined，键被省略",
+      "该键的空字符串值",
+      "字面文本 flag",
+      "布尔真值标志 true"
+    ],
+    "correctIndex": 1,
+    "explanation": "无等号字段名仍注册，取空字符串。所以存在性检查可行，内容检查见空值。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "extended 解析下索引键如 a[0]=x&a[1]=y 形成何形态？",
+    "options": [
+      "字面扁平键 a[0]",
+      "独立顶层键 0 和 1",
+      "a 下数组，按索引序",
+      "仅字符串数字键的嵌套对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "qs 把数字括号解释为数组索引。解析正文因此在 a 下公开可按位置迭代的真数组。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "深度方括号表单字段在扩展模式为何是隐患？",
+    "options": [
+      "方括号迫使响应序列化为 XML",
+      "qs 把括号内容当 JavaScript 代码执行",
+      "嵌套表单根本不能校验",
+      "客户端决定嵌套对象形态，处理函数信任前应白名单字段"
+    ],
+    "correctIndex": 3,
+    "explanation": "扩展解析把攻击者可控键结构变成嵌套对象。安全处理函数抽已知字段，而非把 req.body 整体合并进模型。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "security"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "extended: false 对表单正文改用什么取代 qs？",
+    "options": [
+      "Node querystring，方括号键作字面扁平名",
+      "带表单兜底的 JSON 解析器",
+      "手动嵌套的 URLSearchParams",
+      "无解析器；extended false 禁用解析"
+    ],
+    "correctIndex": 0,
+    "explanation": "非扩展模式用 querystring 解析，它从不解释括号。字段名原样到达，包括括号。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "仅扁平字段的经典 HTML 表单提交适合哪种解析器选择？",
+    "options": [
+      "express.json() 加 strict false",
+      "express.urlencoded({ extended: false }) 做扁平 querystring 解析",
+      "express.raw() 加手动拆分",
+      "表单提交不需解析器"
+    ],
+    "correctIndex": 1,
+    "explanation": "经典表单发扁平名值对，querystring 直接处理。扩展模式增加的嵌套能力那些表单不需要。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "views"
+    ]
+  }
+,
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "upload.single(\"avatar\") 在请求上填充什么？",
+    "options": [
+      "req.files 为全部文件数组",
+      "req.body.avatar 含文件字节",
+      "req.file 为 avatar 字段发的一个文件",
+      "按字段名键控对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "single 期待命名字段下恰一个文件并公开为 req.file。其他名下多余文件不在此契约内。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "文件到达时 upload.array(\"photos\", 4) 与 upload.single 有何不同？",
+    "options": [
+      "存入四个不同字段名",
+      "每请求片段建一 req.file",
+      "文件直接流到响应",
+      "把同字段至多四文件收进 req.files 数组"
+    ],
+    "correctIndex": 3,
+    "explanation": "array 把单字段重复上传收进一列表，上限可选。处理函数迭代 req.files 处理每上传文件。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "upload.fields([{ name: \"avatar\" }, { name: \"cover\", maxCount: 2 }]) 后 req.files 何形态？",
+    "options": [
+      "按字段名键控对象，每值该字段文件数组",
+      "全部文件扁平数组",
+      "仅首字段单个 req.file",
+      "名为 avatar 和 cover 的 req.body 条目"
+    ],
+    "correctIndex": 0,
+    "explanation": "fields 按声明名分组上传。比如 cover 文件以 req.files.cover 取，不混字段。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "multer upload.none() 有何用？",
+    "options": [
+      "整条路由禁用 multer",
+      "预期无文件时解析 multipart 文本字段",
+      "以 400 拒绝每 multipart 请求",
+      "处理后删上传文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "none 只对文本字段运行 multipart 解析器，填充 req.body。接受带字段无附件表单的路由用它而非通用解析器。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "diskStorage 的 destination 和 filename callback 控制什么？",
+    "options": [
+      "下载响应头",
+      "multer 所用路由",
+      "文件写入目录及每上传生成存储文件名",
+      "multipart 边界字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "diskStorage 把决策推迟给接收请求和文件的 callback。两者共同决定每上传落何处、叫何名。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "multer 中 fileFilter 如何彻底拒绝上传？",
+    "options": [
+      "路由处理函数返回 false",
+      "之后设 req.file 为 null",
+      "解析后在路由内抛错",
+      "以错误调其 callback，进入错误处理"
+    ],
+    "correctIndex": 3,
+    "explanation": "fileFilter 接收 callback：错误值向前拒绝经 Express 错误中间件，false 静默跳过文件。返回值不驱动决策。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "错误中间件如何从其他上传失败区分文件大小拒绝？",
+    "options": [
+      "查 MulterError 上如 LIMIT_FILE_SIZE 的 error.code 值",
+      "比较错误消息文本",
+      "之后查 req.file.size",
+      "不同种错误不可区分"
+    ],
+    "correctIndex": 0,
+    "explanation": "MulterError 每限制种带稳定 code。处理函数按 code 分支（如 LIMIT_FILE_SIZE），而非脆弱消息匹配。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "req.file.mimetype 对上传实际保证什么？",
+    "options": [
+      "由 multer 从文件字节嗅探",
+      "客户端声明的部件类型，可说谎，需独立校验",
+      "总等于存储文件扩展名",
+      "由 Express 从文件名生成"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multer 复制 multipart 部件头里声明的 mimetype。客户端控制该声明，安全检查须看真实 content。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "memoryStorage 用于上传的主要运维警示是什么？",
+    "options": [
+      "文件重启后自动持久",
+      "Multer 不能在内存处理图片",
+      "整文件在 RAM 缓冲，大小限制至关重要",
+      "内存存储跳过 fileFilter callback"
+    ],
+    "correctIndex": 2,
+    "explanation": "内存存储把每文件 buffer 放在进程内存供处理函数消费。无紧大小限制，大上传可耗尽 RAM。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "performance",
+      "security"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "multipart 解析器从何得拆表单部件的边界？",
+    "options": [
+      "名为 boundary 的查询参数",
+      "multer 每请求新生成",
+      "首文件字段名",
+      "请求 Content-Type 头"
+    ],
+    "correctIndex": 3,
+    "explanation": "浏览器把边界令牌放进 multipart Content-Type 头。解析器用它分隔正文流内的字段和文件。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "request",
+      "body-parsers"
+    ]
+  }
+,
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "除正文外，express-validator 链可针对哪些请求位置？",
+    "options": [
+      "通过 query()、param()、header() 的查询串、路由 params 和头",
+      "只有 cookie，因为其他位置已解析",
+      "只有响应对象",
+      "正文解析器运行后任意位置"
+    ],
+    "correctIndex": 0,
+    "explanation": "链显式选位置：body()、query()、param()、header()、cookie()。可校验路径 id 和查询过滤器。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "validationResult(req).array() 中每错误对象描述什么？",
+    "options": [
+      "只有无上下文消息字符串",
+      "失败字段路径、其值、位置和消息",
+      "处理函数堆栈",
+      "完整请求头"
+    ],
+    "correctIndex": 1,
+    "explanation": "收集错误带结构上下文：值来源、失败字段、提交什么、为何失败。客户端可按字段映射消息。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "express-validator 的 custom() 校验器如何示失败？",
+    "options": [
+      "自己调 res.status()",
+      "设 req.invalid = true",
+      "返回 false 或抛错/拒绝带消息",
+      "自定义校验器不能让链失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "自定义逻辑经返回值或抛错报告，链转成校验错误。返回 true 接受该值。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "oneOf([chainA, chainB]) 要求请求通过什么条件？",
+    "options": [
+      "两链都完全通过",
+      "恰首链必须存在",
+      "任一链都不得运行净化器",
+      "至少一备选链通过"
+    ],
+    "correctIndex": 3,
+    "explanation": "oneOf 表达二选一输入要求，如邮箱或电话联系。所有备选失败产生分组校验错误。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "checkSchema(schemaObject) 给 express-validator 用户提供什么？",
+    "options": [
+      "声明式对象描述字段及其校验器和净化器",
+      "从路由生成数据库 schema",
+      "自动 HTML 表单渲染",
+      "OpenAPI 文档生成"
+    ],
+    "correctIndex": 0,
+    "explanation": "checkSchema 从字段规则纯对象映射建链。适合把整载荷契约留在一声明式结构里可读。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "trim() 与长度校验器的链序为何重要？",
+    "options": [
+      "校验器总在净化器前，与序无关",
+      "步骤从左至右，先 trim 则校验修剪后值",
+      "净化器被收集在全部校验后应用",
+      "express-validator 序从不重要"
+    ],
+    "correctIndex": 1,
+    "explanation": "链是按声明序执行流水线。trim 放 isLength 前量已清洗字符串，反序量原始的。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "body(\"age\").isInt({ min: 18 }) 如何对待 JSON 或表单来的字符串 \"41\"？",
+    "options": [
+      "失败，因为 age 须为 JSON 数字",
+      "转换并自动存数字",
+      "通过，因为整数校验接受范围内的数字字符串",
+      "只查真整数，不查字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "Validator.js 整数检查基于字符串形态，所以 \"41\" 通过范围测试。转数字仍是单独 toInt 净化步骤。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "字段为 undefined 时 optional() 对链其余做什么？",
+    "options": [
+      "以必缺失败该字段",
+      "值替换为空字符串",
+      "停止整中间件链",
+      "跳过该字段其余校验器和净化器"
+    ],
+    "correctIndex": 3,
+    "explanation": "optional 标记字段可缺失。缺失值绕过后续步骤不产错误，现有值仍被查。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "值失败时校验链会自动响应客户端吗？",
+    "options": [
+      "不，它们记录错误须处理函数经 validationResult 查看",
+      "是，立即发含全部错误 400",
+      "仅生产模式",
+      "仅有 bail() 时"
+    ],
+    "correctIndex": 0,
+    "explanation": "链是普通中间件，把失败收在请求上。发响应留给应用代码查 validationResult(req) 后。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "处理函数校验成功后 matchedData(req) 起何作用？",
+    "options": [
+      "返回整个未过滤请求正文",
+      "只返回链覆盖字段，已净化可信任",
+      "重跑全部校验器并报告错误",
+      "为响应序列化错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "净化器运行后 matchedData 抽声明字段。处理函数可持久化该子集而不接受未校验额外属性。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  }
+,
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "从未注册 cookie-parser 中间件时 req.cookies 是什么？",
+    "options": [
+      "Express 自行解析的空对象",
+      "全部 cookie 的原始字符串",
+      "undefined，因为 Express 核心不把 Cookie 头解析成对象",
+      "默认 app.locals cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "解析 cookie 是中间件工作，不是 Express 核心行为。无 cookie-parser 时处理函数须自行经 req.get(\"cookie\") 读原始头。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "未设 path 选项时 res.cookie 给 cookie 什么默认 Path？",
+    "options": [
+      "仅当前路由路径",
+      "无 Path 属性，限于设置页文档",
+      "app.locals.path 的值",
+      "根路径 /，全站匹配路径发送"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 默认 cookie path 为 /。浏览器于是跨站请求附该 cookie，而非只在响应路由以下。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "为何 res.clearCookie 须重声明原始 path 选项才能删 cookie？",
+    "options": [
+      "浏览器按名、路径、域分键 cookie，属性不合建不同 cookie 而非删除",
+      "清除完全忽略选项",
+      "clearCookie 只在同一路由处理函数有效",
+      "Path 为删签名所需"
+    ],
+    "correctIndex": 0,
+    "explanation": "删除本身是针对特定名-路径-域三元组的过期 Set-Cookie。不同 path 错过已存 cookie，让它活着。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "浏览器何时不发 SameSite=Strict cookie？",
+    "options": [
+      "仅跨站 POST 请求时",
+      "跨站请求普遍，包括从另一站顶层导航时",
+      "仅 cookie 已签名时",
+      "从不；Strict 行为同 Lax 加额外标志"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strict (几乎)一切情境禁跨站发送，所以邮件链接经典首次到访无 cookie 到达。Lax 是允许安全顶层 GET 的变体。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "现代规则下浏览器接受 SameSite=None cookie 须伴什么？",
+    "options": [
+      "httpOnly 须为 false",
+      "签名值",
+      "Secure 属性，cookie 只走 HTTPS",
+      "Max-Age 不足一小时"
+    ],
+    "correctIndex": 2,
+    "explanation": "None 留给跨站情境如嵌入且要求 Secure。无 Secure 的 None cookie 被当前浏览器直接拒绝。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Express 如何解释 maxAge cookie 选项？",
+    "options": [
+      "以秒，像 Max-Age 头值",
+      "绝对 Unix 时间戳",
+      "除非也设 expires 否则忽略",
+      "以毫秒，转 Expires 日期和 Max-Age 秒数"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 接受以毫秒计 maxAge，为 Set-Cookie 头派生 Expires 和 Max-Age。因此 60000 意为一分钟而非小时。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "res.cookie 如何处理含空格或分号的 cookie 值？",
+    "options": [
+      "设置时百分号编码，读取时 cookie-parser 解码回来",
+      "原样发送，破坏头解析",
+      "以 TypeError 拒绝",
+      "自动拆成多个 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 为头中安全传输编码值。cookie-parser 反转编码，处理函数见原文本且空格完好。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "浏览器接受 __Host- 前缀 cookie 须满足什么条件？",
+    "options": [
+      "签名值和 Lax SameSite",
+      "设 Secure、Path=/、无 Domain 属性",
+      "httpOnly false 和短 Max-Age",
+      "子域作用域 Domain 值"
+    ],
+    "correctIndex": 1,
+    "explanation": "该前缀是浏览器强制契约：仅 HTTPS、精确 origin 主机作用域、该主机处处发送。服务器用它防伪造第一方 cookie。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "签名 cookie 如何防值篡改？",
+    "options": [
+      "用密钥加密值",
+      "服务端存值",
+      "附签名，值变校验失败；值仍可读",
+      "哈希 cookie 名"
+    ],
+    "correctIndex": 2,
+    "explanation": "签名加完整性非机密：任何人可读值，但改过副本校验失败。敏感数据仍应服务端 opaque id 后。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "res.cookie 选项中持久 cookie 与会话 cookie 区别何在？",
+    "options": [
+      "持久 cookie 总签名",
+      "会话 cookie 活在服务器内存",
+      "只有 cookie 名决定持久性",
+      "Expires 或 Max-Age 超出浏览器关闭为持久；皆无为会话 cookie"
+    ],
+    "correctIndex": 3,
+    "explanation": "无过期属性浏览器在会话结束丢 cookie。设 Max-Age 或 Expires 跨重启延长寿命。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "sessions",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "res.render(\"users/list\") 如何定位模板文件？",
+    "options": [
+      "在 views 目录内解析 users/list 并追加引擎扩展名",
+      "搜索请求路径片段",
+      "向 router 要匹配路由",
+      "从 app.locals.views 加载文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "视图名是相对于已配置 views 位置的文件路径。子目录保留，省略时追加已注册引擎扩展名。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "未设默认视图引擎且名称无扩展名时，res.render(\"index\") 产生什么错误？",
+    "options": [
+      "Express 自动以 JSON 渲染",
+      "未指定默认引擎且未提供扩展名",
+      "模板引擎 404",
+      "启动时进程退出"
+    ],
+    "correctIndex": 1,
+    "explanation": "无扩展名 Express 不能推断引擎，无 view engine 设置又无默认。渲染失败直至供应其一。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "res.render 第三参数给 callback 时有何变化？",
+    "options": [
+      "callback 取代模板引擎",
+      "在不同线程异步渲染",
+      "Express 把渲染 HTML 或错误交给 callback 而非自动发送",
+      "数据合并完全跳过"
+    ],
+    "correctIndex": 2,
+    "explanation": "callback 形式是手动模式：调用者收到标记后决定状态、头和发送。省略则恢复 res.render 自动发送。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "views 设置为数组时按何顺序搜目录？",
+    "options": [
+      "逆注册序",
+      "并行查找，新文件胜",
+      "只搜最后一个目录",
+      "数组顺序，用首个包含该视图的目录"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 按给定序试每 views 目录，用首先命中者。因此前条目遮蔽后同名模板。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "为何 res.render 视图名须来自服务端可控代码而非原始用户输入？",
+    "options": [
+      "名称解析为文件路径，../ 片段可逃出 views 区渲染非意模板",
+      "引擎总对用户输入 HTML 转义",
+      "Express 解析时拒绝全部用户视图名",
+      "渲染用户名称只影响标题"
+    ],
+    "correctIndex": 0,
+    "explanation": "视图名成为 views 目录下文件系统路径。不可信 ../ 输入可指向外面，故需白名单模板名。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "security"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Express 视图设置中谁提供布局和局部模板？",
+    "options": [
+      "Express 核心自动合并布局文件",
+      "模板引擎语法如 extends 和 include 从模板组合它们",
+      "app.locals 定义布局文件",
+      "router 提供父模板"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 只查找渲染所名模板。继承和 include 等组合功能属于模板所写引擎语言。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "view engine 设置值以何形式书写？",
+    "options": [
+      "含包名的完整模块路径",
+      "含扩展名的文件名",
+      "无前导点扩展名，如 pug",
+      "引擎文档 URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "设置只存 Express 应追加匹配的扩展名。它用该字符串为无扩展名视图找或加载引擎。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "app"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "成功 res.render 响应带什么 Content-Type？",
+    "options": [
+      "无论模板输出总 application/json",
+      "无内容类型，留客户端嗅探",
+      "模板文件扩展名作类型",
+      "标记前写的 text/html; charset=utf-8"
+    ],
+    "correctIndex": 3,
+    "explanation": "渲染视图是 HTML 文档，Express 默认响应类型 text/html 及 utf-8。处理函数覆盖它须刻意为之。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "相对路径设 views 目录时与进程工作目录关系如何？",
+    "options": [
+      "相对值像其他相对路径一样相对于 process.cwd() 解析",
+      "自动相对于 app 入口文件解析",
+      "相对于首路由文件解析",
+      "相对 views 设置被拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 相对文件系统设置锚定当前工作目录。部署因此偏好绝对 join 避 cwd 惊喜。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "渲染视图对任何 locals 层都不存在的值做什么？",
+    "options": [
+      "Express 自动注入请求和响应对象",
+      "undefined 变量按引擎不同而为错误或空输出，非 Express 供应",
+      "缺失值默认为路由参数",
+      "Express 从查询参数读它们"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 传合并 locals，不虚构其他。缺名是报错还是打印空白由模板引擎语义决定。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "locals",
+      "template-engines"
+    ]
+  }
+,
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Express 看模板引擎模块什么属性用作其渲染函数？",
+    "options": [
+      "renderFile",
+      "engine",
+      "__express",
+      "compile"
+    ],
+    "correctIndex": 2,
+    "explanation": "引擎模块公开以 __express 为文件渲染函数。Express 渲染其扩展名文件时以路径、选项、callback 调该属性。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "传给自定义引擎函数的第一参数是什么？",
+    "options": [
+      "模板源字符串",
+      "请求对象",
+      "响应对象",
+      "已解析模板的绝对文件路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 交给引擎文件系统路径而非内容。引擎自行读编译文件，再以输出调 callback。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "自定义引擎如何经 callback 报告成功渲染？",
+    "options": [
+      "渲染完调 callback(null, html)",
+      "同步返回 HTML 字符串",
+      "直接写 res",
+      "设 options.output"
+    ],
+    "correctIndex": 0,
+    "explanation": "callback 契约是 (err, renderedString)。引擎在需要时异步调它，Express 据此发送或转发结果。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "pug 包已装但未注册引擎时，渲染 .pug 文件发生什么？",
+    "options": [
+      "Express 失败直至调 app.engine",
+      "Express require 以扩展名命名的模块并用其 __express",
+      "Express 回落纯文本渲染",
+      "Express 自动从 npm 下载引擎"
+    ],
+    "correctIndex": 1,
+    "explanation": "未注册扩展以扩展名为名 require 包解析。已装引擎如 pug 或 ejs 无需显式注册即可工作。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "res.render 时模板文件名的哪部分选引擎？",
+    "options": [
+      "views 目录名",
+      "渲染它的路由",
+      "文件扩展名，回落默认视图引擎",
+      "首 locals 键"
+    ],
+    "correctIndex": 2,
+    "explanation": "引擎查找按键已解析文件扩展名。视图名中显式扩展名覆盖默认引擎设置。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Express 在引擎 options 参数内额外给引擎什么数据？",
+    "options": [
+      "只有模板 locals",
+      "请求 HTTP 头",
+      "完整中间件栈",
+      "含 views 和 view engine 的设置，加 cache 和 _locals 信息"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 调引擎前以 app 设置和渲染元数据增补 options。引擎可尊 settings.cache 决定已编译模板复用。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "consolidate.js 库为 Express 模板引擎解决什么问题？",
+    "options": [
+      "把多引擎包在统一 __express 风格接口后",
+      "取代 Express router",
+      "把路由编译成模板",
+      "服务静态 views 目录"
+    ],
+    "correctIndex": 0,
+    "explanation": "不同引擎公开不同 API。Consolidate 归一它们，让 app.engine 经统一契约注册任何支持引擎。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "做异步文件读取的引擎须如何完成工作？",
+    "options": [
+      "返回 promise，各版本 Express 都 await",
+      "读取完恰调一次 callback",
+      "写 stdout 供 Express 捕获",
+      "在请求上调 next()"
+    ],
+    "correctIndex": 1,
+    "explanation": "引擎契约基于 callback。异步工作完成时引擎调一次 callback，带错误或渲染字符串。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "生产环境 Express 如何向引擎示模板缓存期望？",
+    "options": [
+      "响应上特殊环境头",
+      "从不告知引擎缓存",
+      "视图缓存启用时经引擎 options 的 cache 标志",
+      "仅在 options 内设 NODE_ENV"
+    ],
+    "correctIndex": 2,
+    "explanation": "视图缓存开启时 Express 在 options 传该事实，引擎可复用已编译模板。远程开发通常关该标志。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "performance"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "普通 res.render 调用中传给引擎 callback 的错误落到哪？",
+    "options": [
+      "被打印，渲染以空 HTML 继续",
+      "成为状态 200 响应正文",
+      "模板部分渲染时被吞",
+      "转发错误处理而非发送响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "引擎 callback 错误中止渲染流入 Express 错误处理。客户端因此收到错误响应而非部分标记。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "error-handling"
+    ]
+  }
+,
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "res.locals 上存值的生命周期是什么？",
+    "options": [
+      "单个请求-响应周期，然后丢弃",
+      "进程生命周期，全访客共享",
+      "直至服务器重启",
+      "自动存浏览器 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "每响应为其渲染周期得新鲜 locals 对象。一访客值从不泄漏进另一访客请求。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response",
+      "views"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "请求处理函数改 app.locals 为何有风险？",
+    "options": [
+      "app.locals 启动后冻结",
+      "app.locals 全进程共享，一请求改影响后续每请求",
+      "严格模式改动抛错",
+      "app.locals 只接受字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "Application locals 活在长寿 app 对象。把每请求数据写到那里会在并发用户间竞态并污染后续渲染。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "同键存在于 app.locals、res.locals 和渲染选项时模板中何值胜？",
+    "options": [
+      "app.locals，作为最旧值",
+      "res.locals 总胜渲染选项",
+      "渲染调用选项，最后覆盖其他层",
+      "全层对象序首插入键"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 合并 app locals，再 response locals，再显式渲染选项。后层覆盖重复键先层。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "如何与每视图共享模板助手函数？",
+    "options": [
+      "助手须每模板内联",
+      "Express 只逐路由经 res.locals 公开助手",
+      "助手注册在 router 栈",
+      "把函数附到 app.locals"
+    ],
+    "correctIndex": 3,
+    "explanation": "Locals 是普通值，包括函数。把格式化函数放 app.locals 可让其在 app 生命周期全模板可调。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "认证中间件后何模式给全模板供当前用户？",
+    "options": [
+      "中间件在路由前设 res.locals.currentUser",
+      "登录时存用户进 app.locals",
+      "经查询字符串传 locals",
+      "模板内读 session"
+    ],
+    "correctIndex": 0,
+    "explanation": "认证中间件可每请求把用户复制到 res.locals 一次。此后每次渲染见 currentUser，无需逐处理函数管道。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "authentication",
+      "middleware"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "服务器开始处理请求后改 app.locals 会怎样？",
+    "options": [
+      "后续渲染不受影响，locals 启动快照",
+      "因每合并同一对象，后续渲染见新值",
+      "改动须重启注册",
+      "listen 后 app.locals 只读"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 每渲染合并时读活 app.locals 对象。改动因此无须重启在后续请求生效。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "res.locals 值会出现在普通 res.send(\"text\") 响应何处吗？",
+    "options": [
+      "会，Express 追加 locals 诊断",
+      "仅文本匹配视图名时",
+      "不会，locals 只供模板渲染合并",
+      "Locals 也序列化进 JSON 响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "Locals 存在于渲染管道。发字面字符串完全绕过模板，已存 locals 对该正文无作用。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response",
+      "views"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "一次性页面标题由一处理函数传，哪 locals 层合适？",
+    "options": [
+      "app.locals.title，逐处理改",
+      "app 上 res.render 设置",
+      "名为 title 的查询参数",
+      "该次 res.render 调用 options 参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "渲染选项限定单模板调用且优先级胜。它们是该页渲染独有值的正确载体。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "子应用经父应用渲染时 Express 如何合 app.locals？",
+    "options": [
+      "渲染 app locals 参与其视图合并默认",
+      "子应用 locals 全取代含设置父 locals",
+      "子应用内不可得父 locals",
+      "Locals 只在首请求合并"
+    ],
+    "correctIndex": 0,
+    "explanation": "渲染合并执行渲染应用的 locals。子应用供自身默认，父层仍可对齐请求域值。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "sub-apps",
+      "views"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "中间件把 res.locals 赋为如字符串非对象会怎样？",
+    "options": [
+      "Express 自动转对象",
+      "合并期待对象，模板可能失败或异常",
+      "赋值被静默忽略",
+      "它成全请求 app.locals"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.locals 建为其属性成为模板变量的对象。整体替换它破坏 Express 依赖的属性契约。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  }
+,
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "哈希静态文件名为何与超长缓存寿命相配？",
+    "options": [
+      "哈希比普通名压缩更好",
+      "哈希文件绕过静态中间件",
+      "内容变化产生新文件名，旧名缓存副本对新部署永不陈旧",
+      "只有哈希文件可带 ETag"
+    ],
+    "correctIndex": 2,
+    "explanation": "指纹让 URL 恰在内容变化时变。缓存可留资产一年，部署后不发过时字节。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "传给 express.static 的 maxAge 选项与 Cache-Control 头关系如何？",
+    "options": [
+      "原样以秒发出",
+      "只设 Expires 头日期",
+      "非零时禁用缓存",
+      "毫秒入，max-age 以秒出"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static 为 JavaScript 方便接受以毫秒计 maxAge。发出的 Cache-Control max-age 指令转成整秒。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "performance"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "ETag 和 Last-Modified 验证符对重复静态资产请求有何好处？",
+    "options": [
+      "缓存副本仍当前时廉价 304，避重下载",
+      "自动压缩文件",
+      "服务端渲染资产",
+      "浏览器永久存储"
+    ],
+    "correctIndex": 0,
+    "explanation": "验证符让缓存问副本是否新鲜。验证符匹配得无正文 304，省传输仍查新鲜度。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "未哈希样式表名用一年 Cache-Control 有何风险？",
+    "options": [
+      "浏览器拒绝超一天寿命",
+      "部署后 URL 不变用户留陈旧缓存样式表",
+      "服务器无法再记命中",
+      "Express 一年后删文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "长寿命信任 URL 版本化。无指纹时部署不能迫客户端及时重取变化文件。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "public 与 private 资产缓存指令为何应不同？",
+    "options": [
+      "私有资产不能压缩",
+      "CDN 只缓存私有响应",
+      "共享缓存可为众人存 public 响应，用户专属资产需 private 或 no-store",
+      "公共资产必须总指纹"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cache-Control 可见性告知中间方能存什么。把个性化资产标 public 经共享缓存有泄一用户资产给另一用户风险。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Cache-Control: no-cache 实际允许缓存做什么？",
+    "options": [
+      "从不存任何东西",
+      "仅跳过存图片",
+      "永久发陈旧副本",
+      "存响应但复用前再验证"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-cache 是再验证指令，不同于禁存的 no-store。已存副本经源站新鲜检查成功后仍可用。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Accept-Encoding: gzip 时 express.static 是否自动协商预压缩 .gz 兄弟？",
+    "options": [
+      "否，静态照原样发文件；压缩需其他处理",
+      "是，存在时发 filename.gz",
+      "仅 .js 文件",
+      "仅设 maxAge 时"
+    ],
+    "correctIndex": 0,
+    "explanation": "serve-static 无内容编码变体协商。预压缩兄弟须 compression 中间件或 Express 前 CDN 规则。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "static-files"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "静态文件响应给媒体寻址客户端提供何能力？",
+    "options": [
+      "仅整文件 GET 下载",
+      "Range 请求支持，206 返回部分内容",
+      "即时服务端转码",
+      "每文件自动分块流"
+    ],
+    "correctIndex": 1,
+    "explanation": "底层发送方尊 Range 头，以 Content-Range 返回字节范围。媒体播放器用它寻址，不必下整文件。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "streaming",
+      "request"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "为何把秘密和源文件放静态根目录外？",
+    "options": [
+      "静态根文件多时慢",
+      "Express 上传静态根到 npm 仓库",
+      "放在那里的东西可经 URL 猜测从互联网下载",
+      "秘密拖慢资产压缩"
+    ],
+    "correctIndex": 2,
+    "explanation": "静态根是发布边界，内容原样服务。配置和源码树应别处，永不 web 可达。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "static-files"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "如 /app.css?v=2 查询串缓存破坏与哈希文件名相比如何？",
+    "options": [
+      "相同可互换",
+      "全缓存忽略查询破坏",
+      "哈希文件不能长缓存",
+      "两者内容变化改 URL，但哈希名在路径本身传内容身份"
+    ],
+    "correctIndex": 3,
+    "explanation": "任一招都版本化 URL，但指纹把名绑字节本身，且能穿过去除查询串的代理。两者都旨在部署淘汰陈旧缓存副本。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "Express API 中认证与授权有何区别？",
+    "options": [
+      "认证验证身份；授权决定该身份能做什么",
+      "它们只是不同拼写的同义词",
+      "授权验证密码，认证分配角色",
+      "两者都不属中间件"
+    ],
+    "correctIndex": 0,
+    "explanation": "认证回答你是谁，缺失时产生如 401 状态。授权回答该身份能否行动，无权限时产生 403。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "为何 bcrypt 或 argon2 等自适应密码哈希优于 SHA-256 等快哈希？",
+    "options": [
+      "快哈希更长难存",
+      "自适应哈希可故意做贵，库泄后拖慢离线猜测",
+      "它们可逆加密以便恢复密码",
+      "它们完全免除盐的需要"
+    ],
+    "correctIndex": 1,
+    "explanation": "密码哈希成本可调，让每猜昂贵。快通用哈希让攻击者对盗库每秒测十亿候选。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "密码为何绝不能明文或可逆加密存储？",
+    "options": [
+      "明文对数据库太长",
+      "加密储存密码违法",
+      "数据库泄漏直接暴露每凭据，可立即接管账户",
+      "明文密码破坏 session"
+    ],
+    "correctIndex": 2,
+    "explanation": "泄漏不得交攻击者可用密码。单向自适应哈希意味着泄漏库只得昂贵猜测工作而非即时登录。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "密码验证例程为何避秘密的早退出字符串比较？",
+    "options": [
+      "早退出 JavaScript 里可测较慢",
+      "字符串比较改哈希值",
+      "早退出毁已存哈希",
+      "短路时序可泄秘密匹配多少，故比较用恒时操作"
+    ],
+    "correctIndex": 3,
+    "explanation": "逐字符时差可多试测量。恒时比较和库 compare 函数封该 side 通道。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "bcrypt 哈希登录验证时供密码发生什么？",
+    "options": [
+      "用已存盐参数哈希后与已存哈希比较",
+      "解密后作文本比较",
+      "存 session 供后续查",
+      "发数据库做相等匹配"
+    ],
+    "correctIndex": 0,
+    "explanation": "验证用已存哈希内嵌参数重算候选哈希。哈希相等证明知道密码，从不揭示它。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "凭据缺失或无效时路由守卫中间件应做什么？",
+    "options": [
+      "调 next() 让处理函数决定",
+      "保护处理函数运行前以 401 结束响应",
+      "每 API 客户端重定向登录页",
+      "设 cookie 并继续"
+    ],
+    "correctIndex": 1,
+    "explanation": "守卫短路未认证请求，保护代码从不执行。API 回答 401，浏览器 app 可改重定向，但处理函数仍不得运行。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "访问令牌旁配独立刷新机制为何通常短命？",
+    "options": [
+      "短令牌传输更小",
+      "刷新令牌从不需存储",
+      "折损窗口缩小；盗访问速过期，刷新受控续期",
+      "过期免除授权查"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bearer 令牌过期前像密码一样。短访问寿命限泄漏滥用，刷新流让合法用户静默续期。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "正确密码后第二因素登录流增加什么？",
+    "options": [
+      "同字段存的第二密码",
+      "自动角色提升",
+      "session cookie 加密",
+      "独立证明如验证器 app 码，单盗密码不够"
+    ],
+    "correctIndex": 3,
+    "explanation": "多因素认证结合知识与持有物或自身特征。破一因素攻击者仍被第二查挡住。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "OAuth 或 OpenID Connect 登录中身份实际在哪验证？",
+    "options": [
+      "外部身份提供者，app 信任其令牌或 callback",
+      "Express app 比本地密码",
+      "仅浏览器 cookie 无查",
+      "静态文件服务"
+    ],
+    "correctIndex": 0,
+    "explanation": "委托登录把凭据处理外包提供者。Express 收已认证断言并映射本地用户或 session。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "passport",
+      "security"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "两用户同密码为何 bcrypt 已存哈希不同？",
+    "options": [
+      "哈希自动包含用户名",
+      "Bcrypt 每哈希含唯一随机盐，同密码输出也不同",
+      "Bcrypt 输出加时间戳",
+      "输出由 Express session 随机化"
+    ],
+    "correctIndex": 1,
+    "explanation": "每密码盐破彩虹表并隐藏跨账户密码重用。两用户同密码已存无关哈希。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  }
+,
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "passport.initialize() 给 Express 请求管道增加什么？",
+    "options": [
+      "解析 session 的 cookie",
+      "自动注册全部策略",
+      "在请求安装 req.login 和 req.logout 等 Passport 方法",
+      "开始监听 OAuth callback"
+    ],
+    "correctIndex": 2,
+    "explanation": "initialize 附 Passport 请求助手和每请求认证状态。策略执行和 session 恢复是其上另建中间件步骤。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "登录后 passport.session() 每请求做什么？",
+    "options": [
+      "每回重验密码",
+      "刷新策略访问令牌",
+      "再序列化用户存储",
+      "从 session 存的序列化 id 恢复 req.user"
+    ],
+    "correctIndex": 3,
+    "explanation": "登录把紧凑用户 id 存 session。session() 中间件经已注册反序列化器把该 id 换回完整 req.user。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "Passport 策略封装什么？",
+    "options": [
+      "一种认证机制如本地密码或 OAuth 令牌",
+      "Express 路由和视图渲染",
+      "Session cookie 签名",
+      "静态文件服务"
+    ],
+    "correctIndex": 0,
+    "explanation": "每策略知如何抽凭据并为单方案验证。Passport 在 authenticate() 后统一编排策略。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "密码登录时 passport.serializeUser 何时运行？",
+    "options": [
+      "每传入请求时",
+      "登录时选存 session 的值",
+      "仅登出时",
+      "启动时对全用户"
+    ],
+    "correctIndex": 1,
+    "explanation": "序列化在 session 建立时运行一次。其输出通常用户 id，供后续请求反序列化回 req.user。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "后续请求 deserializeUser 接收什么？",
+    "options": [
+      "原始密码",
+      "完整 session cookie",
+      "此前 session 存的序列化标识符",
+      "策略访问令牌"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passport 配两函数：serialize 登录时挑存储键，deserialize 每后续请求把该键解析为用户。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "passport.authenticate(\"local\", { successRedirect, failureRedirect }) 配置什么？",
+    "options": [
+      "只有 JSON API 响应，从不重定向",
+      "登录页静态资产缓存",
+      "session 密钥值",
+      "本地登录成功失败重定向目的地"
+    ],
+    "correctIndex": 3,
+    "explanation": "选项让中间件自行完成浏览器流：成功一向，失败另一向。API 流通常省略重定向手动处理结果。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "response"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "自定义 authenticate callback 中成功失败信息对象包含什么？",
+    "options": [
+      "已认证用户或失败细节如 info 消息",
+      "只有 HTTP 头",
+      "Router 层内部",
+      "静态文件元数据"
+    ],
+    "correctIndex": 0,
+    "explanation": "自定义 callback 收到 err、user、info 参数。应用用它们造错误、审计失败或无重定向返回令牌。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "为何 passport.session() 前未注册 session 中间件就无用？",
+    "options": [
+      "策略拒绝全局运行",
+      "它从 req.session 读登录状态，只有 session 中间件提供",
+      "Cookie 解析完全取代 session",
+      "Express 生产自动挂 session"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passport 把序列化用户存 session 内。无上游 session 提供 req.session，该状态无处可活。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "middleware"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "Passport session 流中 req.logout() 做什么？",
+    "options": [
+      "删用户账户",
+      "过期全部静态资产",
+      "清除 session 中 Passport 登录状态，通常留 req.user 未设",
+      "轮换 app 密钥"
+    ],
+    "correctIndex": 2,
+    "explanation": "登出结束该 session 的已认证关联。底层 session 或可留，但 Passport 不再从它恢复用户。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "Passport OAuth 策略与本地策略验证时有何不同？",
+    "options": [
+      "验证已存密码哈希",
+      "完全跳过 callback 确认",
+      "本地存提供者密码",
+      "与提供者交换码或令牌并验返回的 profile 断言"
+    ],
+    "correctIndex": 3,
+    "explanation": "OAuth 策略把凭据证明委托提供者握手。其 verify callback 收 profile 数据而非本地已查密码。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  }
+,
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "express-session 的 resave 为 true 时做什么？",
+    "options": [
+      "强制每请求把 session 回存，即使未改",
+      "每静态资产重发 cookie",
+      "每请求重生成 session id",
+      "禁用内存 store"
+    ],
+    "correctIndex": 0,
+    "explanation": "resave true 每回重写 session 数据，可防有 TTL 的 store 过期条目。现代 store 通常偏 false 只写变化。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "middleware"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "rolling: true 对 session cookie 过期有何改变？",
+    "options": [
+      "一请求后删 cookie",
+      "每响应重置 cookie maxAge，延长活跃 session",
+      "使 session 永久",
+      "每日常轮密钥值"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rolling 在用户活跃时以新鲜过期窗口重发 cookie。闲置 session 仍失效，但忙用户不中途被切。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "req.sessionID 公开而 req.session 不公开什么？",
+    "options": [
+      "序列化 session 数据对象",
+      "store 连接细节",
+      "本请求当前 session 标识符字符串",
+      "登录用户密码哈希"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.session 是数据袋；req.sessionID 是其键。日志调试常把 id 与数据值一起打印。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "express-session cookie 默认 httpOnly 行为是什么？",
+    "options": [
+      "httpOnly false，脚本可读 id",
+      "httpOnly 在 session cookie 不支持",
+      "仅跟 SameSite",
+      "默认 httpOnly true，客户端 JavaScript 看不到 session id"
+    ],
+    "correctIndex": 3,
+    "explanation": "Session cookie 默认 HttpOnly，页面脚本不能窃标识符。页面注入脚本运行时限制暴露。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "改 session 后重定向发送前为何调 req.session.save(callback)？",
+    "options": [
+      "保证后继请求读前 store 写完",
+      "save() 加密 session 数据",
+      "save() 用第二密钥签 cookie",
+      "任何 res.send session 写前都需要"
+    ],
+    "correctIndex": 0,
+    "explanation": "Store 写异步，改后立即重定向可能与后继请求竞态。显式 save 确定关该缝。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "response",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "express-session 值 \"destroy\" 的 unset 选项控制什么？",
+    "options": [
+      "静态文件是否删除",
+      "session 变空时删数据是否删 store 条目",
+      "密钥如何轮换",
+      "Cookie 路径作用域"
+    ],
+    "correctIndex": 1,
+    "explanation": "请求代码删属性直至 session 空时，unset 定 store 记录是否直接销毁。另一选择只删已存对象键。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "express-session 密钥如何轮换而不登出众人？",
+    "options": [
+      "密钥不能安全更改",
+      "旧密钥存 cookie",
+      "传密钥数组：新 cookie 用首签，旧仍能验",
+      "部署时重生成每 session"
+    ],
+    "correctIndex": 2,
+    "explanation": "数组参数验时按序试，签名用当前密钥。该分阶段无失效活 session 轮键。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "cookies"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "登录时调 req.session.regenerate() 的安全目的何在？",
+    "options": [
+      "延长 cookie 寿命",
+      "自动复制匿名购物车数据",
+      "以新 store 签 session",
+      "发新鲜 session id，使登录前 fixation id 不能成已认证 session"
+    ],
+    "correctIndex": 3,
+    "explanation": "登录前植已知 session id 的攻击者，在 id 轮换时失去优势。特权变化值得新标识符。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "服务端 session store TTL 管 cookie 不能管的什么？",
+    "options": [
+      "已存 session 记录在服务器存活多久",
+      "浏览器留 session cookie 多久",
+      "TCP keep-alive 超时",
+      "静态资产缓存寿命"
+    ],
+    "correctIndex": 0,
+    "explanation": "Store 独立浏览器 cookie 过期记录。长命 cookie 指已过期记录只是新开空 session。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "deployment",
+      "cookies"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "HTTPS 终止代理后安全 session cookie 为何似消失？",
+    "options": [
+      "代理自动去 Secure",
+      "除非设 trust proxy，app 以为请求是 HTTP，安全 cookie 与重定向可失常",
+      "Session store 拒绝代理 id",
+      "Cookie 在代理边界过期"
+    ],
+    "correctIndex": 1,
+    "explanation": "Secure cookie 须知外部方案。无 trust proxy，Express 见明文代理套接字，安全感知逻辑盯错协议。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "proxy"
+    ]
+  }
+,
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "CORS 预检时 Access-Control-Allow-Methods 公告什么？",
+    "options": [
+      "服务器刚用过的方法",
+      "按规范只有 GET",
+      "源站允许跨源请求使用的 HTTP 方法",
+      "浏览器禁用方法"
+    ],
+    "correctIndex": 2,
+    "explanation": "预检响应列许可动词，浏览器据此知 DELETE 或 PUT 能否继续。cors 中间件由其 methods 选项默认派生列表。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Access-Control-Request-Headers 在预检协商起何作用？",
+    "options": [
+      "列要公开响应头",
+      "载页面来源 origin",
+      "为目标设 cookie",
+      "浏览器公告拟发送的非简单请求头"
+    ],
+    "correctIndex": 3,
+    "explanation": "发自定义头前浏览器在预检声明它们。服务器以 Access-Control-Allow-Headers 回答接受的。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "cors 中间件为何给响应加 Vary: Origin？",
+    "options": [
+      "缓存按 Origin 分键响应，永不把一源许可发另一源",
+      "压缩 origin 值",
+      "在代理挡 Origin 头",
+      "使预检重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "允许 origin 逐请求变化时，共享缓存必须按 Origin 分区。Vary 指令正去做，而非复用一准入给众人。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "credentials: true 对允许跨源请求增加什么？",
+    "options": [
+      "自动通配 origin",
+      "Access-Control-Allow-Credentials: true，cookie 和 auth 头可公开",
+      "Basic auth 提示",
+      "更长缓存寿命"
+    ],
+    "correctIndex": 1,
+    "explanation": "带凭据浏览器请求 origin 和 credentials 都需显式许可。配合特定允许 origin，cookie 可随跨源 fetch。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "cors 的 maxAge 选项控制什么？",
+    "options": [
+      "Session cookie 寿命",
+      "令牌过期",
+      "浏览器经 Access-Control-Max-Age 可缓存预检结果多久",
+      "静态资产缓存"
+    ],
+    "correctIndex": 2,
+    "explanation": "预检缓存减重复跨源调用往返。maxAge 以秒设该浏览器侧寿命。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "cors 如何逐请求做 origin 决策？",
+    "options": [
+      "只支持静态字符串",
+      "决策从查询参数读",
+      "逐请求逻辑需独立 app",
+      "origin 函数收请求 origin 并经 callback 决定"
+    ],
+    "correctIndex": 3,
+    "explanation": "origin 选项可为检查传入 Origin 等的函数。数据库白名单和子域模式用该钩子。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "cors 的 optionsSuccessStatus 配置什么？",
+    "options": [
+      "回答 OPTIONS 预检状态码，默认 204",
+      "成功登录路由状态",
+      "静态文件成功码",
+      "预检后重定向目标"
+    ],
+    "correctIndex": 0,
+    "explanation": "一些遗留客户端误处理 204 预检响应，状态可配。现代默认保留常规 204 No Content。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "CORS 不防什么？",
+    "options": [
+      "浏览器 JavaScript 读跨源响应",
+      "非浏览器客户端用 curl 或服务器直接发请求",
+      "公开自定义响应头",
+      "带凭据跨源 cookie 使用"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS 是浏览器读取政策非请求认证。命令行客户端忽略它，授权仍须服务端执行。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "哪些 origin 选项形式支持匹配超一确切字符串？",
+    "options": [
+      "只有布尔 true 通配",
+      "对象是唯一支持形式",
+      "字符串、正则、任一组成的数组、callback 函数",
+      "Origin 匹配不可定制"
+    ],
+    "correctIndex": 2,
+    "explanation": "cors 选项接受同决策多形态。正则与数组覆盖子域家族，callback 处理动态白名单。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "cors 的 exposedHeaders 选项解锁浏览器 JavaScript 能读什么？",
+    "options": [
+      "跨源发请求 cookie",
+      "缓存预检答案",
+      "完全绕 origin 检查",
+      "从 fetch 结果读如 X-Request-Id 自定义响应头"
+    ],
+    "correctIndex": 3,
+    "explanation": "跨源脚本除非公开只见简单响应头。exposedHeaders 把自定义头列白名单可读。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "Content-Security-Policy 头主要限制什么？",
+    "options": [
+      "何 origin 和内联形式可在页面加载脚本、样式及其他资源",
+      "静态资产文件大小",
+      "数据库查询形态",
+      "仅 TLS 证书机构"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSP 是交付浏览器资源加载的白名单。紧 script-src 政策即使标记注入发生也钝注入脚本。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "长 max-age 的 Strict-Transport-Security 在首次 HTTPS 访问后完成什么？",
+    "options": [
+      "加密响应正文",
+      "该窗口内告知浏览器只走 HTTPS 到主机",
+      "禁用 HTTP/2",
+      "自动签 cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "HSTS 把后续访问钉 TLS，破协议降级把戏。浏览器本地记该政策 max-age 秒。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "Helmet 框架保护如何防点击劫持？",
+    "options": [
+      "缩放嵌入 iframe",
+      "挡全部 POST 表单",
+      "经 X-Frame-Options 或 CSP frame-ancestors 拒绝或同源限制框架",
+      "设 cookie HttpOnly"
+    ],
+    "correctIndex": 2,
+    "explanation": "点击劫持把可信页藏欺骗框里。框架政策拒绝框架，除非显式允许。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "X-Content-Type-Options: nosniff 防何攻击形态？",
+    "options": [
+      "上传 SQL 注入",
+      "XSS 窃 cookie",
+      "DNS 重绑",
+      "浏览器二猜已声明安全类型，把上传内容当脚本执行"
+    ],
+    "correctIndex": 3,
+    "explanation": "无 nosniff 时浏览器可能把上传文本嗅成 HTML 或脚本。该头令其严尊声明类型。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "file-upload"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "Referrer-Policy 在外向导航减少何隐私泄漏？",
+    "options": [
+      "含敏感路径查询数据的完整 URL 泄给第三方 referrer",
+      "响应头公开给代理",
+      "请求 cookie 大小",
+      "证书透明日志"
+    ],
+    "correctIndex": 0,
+    "explanation": "Referrer 可把令牌和私路径带到目标站。no-referrer 等政策削浏览器披露。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "proxy"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Cross-Origin-Opener-Policy: same-origin 对服务页完成什么？",
+    "options": [
+      "允许任窗口脚本它",
+      "切断与跨源文档 window.opener 通信，启用隔离",
+      "压缩响应",
+      "设 session cookie 作用域"
+    ],
+    "correctIndex": 1,
+    "explanation": "COOP 阻止跨源文档留页面 opener 句柄。与 COEP 配可启用跨源隔离特性。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Cross-Origin-Embedder-Policy 对跨源子资源要求什么？",
+    "options": [
+      "明文 HTTP 交付",
+      "根本无 cookie",
+      "其发 CORP 或 CORS 凭据许可头",
+      "只内联渲染"
+    ],
+    "correctIndex": 2,
+    "explanation": "COEP 挡未以 CORP 或 CORS 头显式准入的 no-cors 跨源资源嵌入。它防经构造嵌入数据外泄。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "cors"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Helmet 管的 X-DNS-Prefetch-Control 头管什么？",
+    "options": [
+      "DNS 记录发布",
+      "静态资产过期",
+      "Origin 重定向规则",
+      "浏览器能否页面链接 DNS 预取，Helmet 默认关"
+    ],
+    "correctIndex": 3,
+    "explanation": "预取可在点击前向解析器泄页面活动。Helmet 可默认整特性关掉。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "为何把头包在一 helmet() 中间件调用后？",
+    "options": [
+      "经测试包在路由响应前一致设多加固头",
+      "一次调用只能设 CSP",
+      "Helmet 免除 HTTPS 需要",
+      "它取代认证中间件"
+    ],
+    "correctIndex": 0,
+    "explanation": "加固头单个易漏。Helmet 把合理默认一早期层应用，路由继承它。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "如何禁用或调单个 Helmet 保护？",
+    "options": [
+      "改 node_modules 默认",
+      "通过 helmet 选项对象，如 contentSecurityPolicy: false 或自定义指令",
+      "只能环境变量",
+      "启用后保护不可改"
+    ],
+    "correctIndex": 1,
+    "explanation": "每保护接受 false 禁用或配置选项对象。应用如此调 CSP 指令和 HSTS 窗口。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "app"
+    ]
+  }
+,
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "客户端超限后 express-rate-limit 产生什么状态与默认行为？",
+    "options": [
+      "重定向定价页",
+      "静默丢连接带定错误",
+      "429 Too Many Requests 且处理函数不运行",
+      "负载均衡层 503"
+    ],
+    "correctIndex": 2,
+    "explanation": "超限客户端在保护处理函数执行前收 429。默认消息说明请求过多。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security",
+      "middleware"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "express-rate-limit 固定窗口计数器如何重置？",
+    "options": [
+      "每命中滑动逐请求过期",
+      "仅服务器重启时",
+      "每响应成功时",
+      "该计数器键配置 windowMs 期满时"
+    ],
+    "correctIndex": 3,
+    "explanation": "每键计数器活在时间窗口内，该窗口过完清零。跨界突发可短暂双倍有效额度。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "performance"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "express-rate-limit 的 keyGenerator 选项决定什么？",
+    "options": [
+      "何值把客户端分入自有计数器，默认 IP",
+      "每客户端窗口长",
+      "429 响应正文",
+      "哪些路由跳限流"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认分桶键为客户端 IP。自定义生成器按用户 id、api key 或组合键实现更公平的每账户限额。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "skipSuccessfulRequests: true 对计数有何改变？",
+    "options": [
+      "成功响应在处理函数前完全绕限流器",
+      "2xx 响应不计入限额",
+      "成功客户端得更高限额",
+      "失败请求停记日志"
+    ],
+    "correctIndex": 1,
+    "explanation": "此选项开启时只有非成功结果耗配额。登录节流常用计失败，成功登录免费。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "skipFailedRequests: true 对计数有何改变？",
+    "options": [
+      "错误从不到处理函数",
+      "失败客户端从不限流",
+      "错误状态响应不耗配额",
+      "每错误后计数器重置"
+    ],
+    "correctIndex": 2,
+    "explanation": "镜像选项把失败排除 tally。它适合保护成功操作，服务器错误不应惩客户。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "standardHeaders: true 给限流响应加什么头？",
+    "options": [
+      "只有 Retry-After 计时器",
+      "Session 过期头",
+      "静态缓存指令",
+      "RateLimit-Limit、RateLimit-Remaining 和 RateLimit-Reset 风格字段"
+    ],
+    "correctIndex": 3,
+    "explanation": "标准头带内告知客户端预算和重置时序。守规客户端可在触 429 前退避。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "横向扩展部署为何把限流计数器移到共享 store？",
+    "options": [
+      "每进程计数器把有效限额乘实例数",
+      "内存 store 不能计请求",
+      "共享 store 压缩响应",
+      "Redis 免除限流需要"
+    ],
+    "correctIndex": 0,
+    "explanation": "每进程自有内存计数器独立执行限额。共享 store 让一预算适用于全机队。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "deployment",
+      "clustering"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "trust proxy 配置误时为何 IP 限流可被钻？",
+    "options": [
+      "IP 不能计数",
+      "过度信任时伪造 X-Forwarded-For 每请求建新桶",
+      "每客户端共一桶",
+      "代理剥限流头"
+    ],
+    "correctIndex": 1,
+    "explanation": "信任客户端供转发头让攻击者轮换表面 IP。正确代理信任把桶绑真对端。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "proxy",
+      "security"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "限流器 custom handler 选项替换什么？",
+    "options": [
+      "计数引擎",
+      "路由注册",
+      "默认 429 响应为应用形态输出",
+      "窗口计时器"
+    ],
+    "correctIndex": 2,
+    "explanation": "配额用尽时处理函数收到请求。应用用它返回本地化 JSON、审计事件或登录专属消息。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "现代 express-rate-limit 的 validate 选项防什么？",
+    "options": [
+      "慢数据库查询",
+      "大静态文件",
+      "CORS origin 错误",
+      "无效选项或不安全 trust-proxy/IPv6 配置等误配"
+    ],
+    "correctIndex": 3,
+    "explanation": "内置校验对静默削弱限流的配置警告或抛错。它在启动时暴露代理和键错误，而非攻击时。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security",
+      "proxy"
+    ]
+  }
+,
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "参数化查询在 Express 处理函数中如何防 SQL 注入？",
+    "options": [
+      "值与 SQL 文本分开发送，数据库永不当命令解析值",
+      "手动转义用户输入引号",
+      "加密整查询字符串",
+      "只限查询长"
+    ],
+    "correctIndex": 0,
+    "explanation": "占位符在协议层把代码与数据分开。注入载荷因此保持惰性值，而非成 SQL 语法。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "为何边界校验与白名单输入类型、范围、长？",
+    "options": [
+      "校验改善 JSON 格式化",
+      "边界防畸形或超大到假定正常形态逻辑",
+      "它免除数据库需要",
+      "校验器加密敏感字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数和查询在已知形态喂入时最安全。早期白名单检查把敌意意外转普通 400 响应。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "模板引擎如何助防反射和存储型 XSS？",
+    "options": [
+      "剥全部输出 HTML 标签",
+      "沙箱浏览器",
+      "自动转义编码文本插入，用户标记在 HTML 情境渲染为惰性字符",
+      "签发出的 HTML"
+    ],
+    "correctIndex": 2,
+    "explanation": "情境转义中立插值尖括号引号。攻击者脚本成可见文本而非可执行标记。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "什么使 cookie 认证状态改变路由成为诱人 CSRF 目标？",
+    "options": [
+      "Cookie 对全脚本可见",
+      "Session 无过期",
+      "表单不能发 cookie",
+      "浏览器自动附 cookie，伪造跨站 POST 可骑受害者 session"
+    ],
+    "correctIndex": 3,
+    "explanation": "伪造请求携带环境权威，攻击者无需读任何东西。SameSite 属性和 anti-CSRF 令牌打破该自动信任。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "npm audit 在保持 Express app 安全中起何作用？",
+    "options": [
+      "报告已安装包已知漏洞以便打补丁",
+      "惩大依赖",
+      "取代渗透测试",
+      "优化包大小"
+    ],
+    "correctIndex": 0,
+    "explanation": "公告库映射版本到已知缺陷。审计把依赖风险变成可执行升级清单，而非静默暴露。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "为何生产错误响应藏堆栈和内部细节？",
+    "options": [
+      "堆栈对浏览器太长",
+      "它们揭示有用文件路径、查询形态和库细节给攻击者",
+      "Node 生产自动禁用堆栈",
+      "堆栈只经 cookie 泄"
+    ],
+    "correctIndex": 1,
+    "explanation": "详细错误是侦察礼物。生产处理函数服务端记细节，回通用客户端消息。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "为何生产 Express 站强制 HTTPS 重定向或 HSTS？",
+    "options": [
+      "HTTPS 使 cookie 不必要",
+      "重定向加速静态文件",
+      "明文 HTTP 暴露 session 并允凭据降级拦截",
+      "HSTS 加密数据库流量"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTP 首访在任何保护生效前可被拦。重定向加 HSTS 把流量移上 TLS 并保持。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment",
+      "cookies"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "请求正文大小限制如何降拒绝服务风险？",
+    "options": [
+      "压缩大载荷",
+      "安全增大超时",
+      "禁用慢路由",
+      "解析贵正文前封每请求内存和工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "无界正文让单请求耗任意内存 CPU。解析器限制让超大输入快速廉价失败。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "body-parsers",
+      "performance"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Express app 最小特权数据库账户原则为何？",
+    "options": [
+      "app 账户只持查询所需权限，缩小泄漏爆炸半径",
+      "一超级用户简化运维",
+      "账户应共操作系统用户",
+      "特权授予提升查询速度"
+    ],
+    "correctIndex": 0,
+    "explanation": "被攻陷 app 不应能删表或读无关 schema。最小授权把灾变缺陷变受控事故。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "为何上传存可执行 web 根外随机生成名？",
+    "options": [
+      "随机名压缩更好",
+      "攻击者不能猜或覆盖路径，存文件永不作服务器代码执行",
+      "生成名按字母排序",
+      "multipart 需 Express 随机名"
+    ],
+    "correctIndex": 1,
+    "explanation": "可预测上传路径邀覆盖和直接执行把戏。随机不透明名加非 web 存储中立两者。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "file-upload"
+    ]
+  }
+,
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "Express 中什么是子应用？",
+    "options": [
+      "独立 Node 进程",
+      "静态文件目录",
+      "挂在父 app 内作中间件的 Express application 实例",
+      "已编译模板引擎"
+    ],
+    "correctIndex": 2,
+    "explanation": "调两次 express() 建普通 app，可递给 app.use。父然后把匹配请求分发进子 application。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "mounting"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "已挂载子应用中从未自设值的设置如何解析？",
+    "options": [
+      "子应用中总是 undefined",
+      "子应用创建时按引用复制父设置对象",
+      "只有 NODE_ENV 继承",
+      "挂载后未设值回落到父 app 设置"
+    ],
+    "correctIndex": 3,
+    "explanation": "挂载把子应用设置查找链到父。子仍可本地覆盖单值而不失父默认。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "子应用挂载时哪个 app 通常调 listen？",
+    "options": [
+      "父 app，服务分发进子应用的请求",
+      "子应用自有端口",
+      "两者须同端口 listen",
+      "都不；router 自行 listen"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂载使子应用成父服务器内中间件。生产入口在父 listen，让分发向内路由。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "子应用路由处理函数内 req.app 指什么？",
+    "options": [
+      "总是最外层父 app",
+      "处理当前路由层的子应用",
+      "router 实例",
+      "子应用内 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 把 req.app 指向其层执行的 application。子应用处理函数先读子设置，父兜底。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "子应用挂载前缀下无匹配子路由的请求会怎样？",
+    "options": [
+      "子应用立即回自身 404",
+      "父从顶重启匹配",
+      "穿过挂载到后父层",
+      "向父抛错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "子应用行为如中间件，未匹配请求调其对外 next。挂载后注册父层仍可回答。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "子应用内路由路径与挂载前缀关系如何？",
+    "options": [
+      "路由须重复全前缀",
+      "前缀成为路由参数",
+      "子应用路由完全忽略前缀",
+      "路由相对于挂载点声明，匹配时去掉前缀"
+    ],
+    "correctIndex": 3,
+    "explanation": "挂载在子应用匹配路由前去前缀。挂在 /admin 的 app 内 /panel 路由服务 /admin/panel。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "app.use(\"/admin\", adminApp) 对其内渲染时 adminApp.locals 做什么？",
+    "options": [
+      "子应用 locals 层为其渲染合并，父值作兜底上下文",
+      "父 locals 全取代子 locals",
+      "子应用禁用 locals",
+      "只有首挂载 app 可渲染"
+    ],
+    "correctIndex": 0,
+    "explanation": "每 app 保其 locals 对象，渲染用执行中 app 层。子应用值因此打头，继承设置填缝。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "子应用挂载前注册的父中间件为何对子应用请求运行？",
+    "options": [
+      "挂载重排父栈",
+      "执行按注册序，早父层在向内分发前运行",
+      "子应用重播整父栈",
+      "只有错误中间件在挂载前运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "父链线性：早中间件执行调 next，然后挂载层交接。先注册日志或认证因此包子应用流量。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "一父可否不同前缀挂多个独立子应用？",
+    "options": [
+      "不能，每父一子应用",
+      "只能根前缀",
+      "可以，每前缀分发进其子应用",
+      "可以，但须共一 router"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载是普通中间件注册。Admin、shop、blog 子应用可在父不同前缀共存。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "何事件让子应用挂入父时自适应？",
+    "options": [
+      "listening",
+      "route",
+      "finish",
+      "mount，以父 app 参数发出"
+    ],
+    "correctIndex": 3,
+    "explanation": "mount 事件在 app.use 时以父传入触发一次。子应用用它继承配置或注册父感知行为。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "mounting"
+    ]
+  }
+,
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "app.use(\"/api\", fn) 匹配哪些请求路径？",
+    "options": [
+      "/api 本身及以下任何，不包括 /apix",
+      "仅确切路径 /api",
+      "含文本 api 的任意路径",
+      "仅以 api 结尾路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂载匹配尊片段边界。前缀覆盖挂载点及其子树，共享字母的兄弟名排除。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "路径挂载中间件调 next() 回父后 req.url 怎样？",
+    "options": [
+      "永远保持去挂载前缀",
+      "完整原始路径恢复供后续父层",
+      "变为仅挂载路径",
+      "Express 丢查询字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "去前缀限定于挂载层执行。控制向外回时 Express 恢复未去前缀 URL 供父栈剩余。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "除单字符串外，app.use 还接受何挂载路径形式？",
+    "options": [
+      "只有字符串，数组无效",
+      "返回布尔函数",
+      "路径数组与正则表达式",
+      "带 path 属性对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "路径参数共享路由路径灵活性：字符串、字符串数组、RegExp 值。每形式按同一分发规则匹配层。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "无路径的 app.use(fn) 等价于挂何处？",
+    "options": [
+      "空字符串，什么都不匹配",
+      "默认 /index",
+      "固定 /all 前缀",
+      "根 /，匹配每路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "省略路径默认根挂载。这类中间件见完整未去前缀 URL，每到达请求运行。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "在路径挂错误处理函数如何限定其范围？",
+    "options": [
+      "只收该挂载前缀下分发时抛的错误",
+      "捕获 app 每路由错误",
+      "错误处理函数忽略挂载路径",
+      "只捕获静态文件错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "错误层像普通层尊挂载路径。子树外错误完全跳过路径挂错误处理函数。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "挂在 /api 的中间件对恰 /api 请求见何 URL？",
+    "options": [
+      "空字符串",
+      "单斜杠 /，去前缀剩余",
+      "/api 不变",
+      "路由匹配前 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "从精确挂载 URL 去前缀剩下根剩余。内处理函数因此见 url 为 /。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "挂载路径可捕获如 app.use(\"/org/:id\", router) 的参数吗？",
+    "options": [
+      "不能，挂载只是字面字符串",
+      "只有查询串可在挂载捕获",
+      "可以，参数片段捕获值供下游 router 合并 params 时用",
+      "挂载参数总抛错"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载路径是路由模式，命名片段像路由参数捕获。开启 mergeParams 的子 router 可读那些父捕获。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "默认挂载路径匹配如何对待大小写？",
+    "options": [
+      "挂载总大小写敏感",
+      "大小写只对正则挂载重要",
+      "大写挂载从不匹配",
+      "除非启用 case sensitive routing 否则大小写不敏感"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 路由每层默认大小写不敏感匹配。case sensitive routing 设置同样收紧挂载和路由。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "同一中间件函数可在一 app 两前缀挂载吗？",
+    "options": [
+      "可以，每挂载为其前缀独立注册它",
+      "不能，注册消耗函数",
+      "只能 router 包装时",
+      "只有子应用可挂两次"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.use 只是追加引用该函数的层。挂两次建两层，为各自子树调它。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "两个重叠挂载何者先见请求由什么决定？",
+    "options": [
+      "最长前缀胜，与序无关",
+      "注册序，受 next() 穿过约束",
+      "字母挂载序",
+      "匹配间随机分发"
+    ],
+    "correctIndex": 1,
+    "explanation": "层按注册序运行。早宽挂载可拦截或视 next() 传给后窄一。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "routing"
+    ]
+  }
+,
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "Express 4 代码须对 async 处理函数 reject 的 promise 做什么？",
+    "options": [
+      "什么都不做；Express 4 自动转发 reject",
+      "从 app.listen 返回 promise",
+      "手动捕获传 next(err)，或用 async 包装器",
+      "注册为错误中间件"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 4 不观察处理函数 promise，reject 变未处理。.catch(next) 模式或包装库把它们桥入错误链。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Express 5 对处理函数和中间件返回的 promise 做何不同？",
+    "options": [
+      "完全忽略返回 promise",
+      "把 reject 转 404 响应",
+      "仍要求显式 .catch(next)",
+      "自动把 reject 转发错误处理中间件"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 包装层调用并捕获 promise reject。异步代码直接抛或 reject，错误链接管。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "普通处理函数内同步 throw 跨 Express 4 和 5 行为如何？",
+    "options": [
+      "两版本都捕获同步 throw 并路由错误中间件",
+      "只有 Express 5 捕获",
+      "两版都不捕获 throw",
+      "两版 throw 都崩进程"
+    ],
+    "correctIndex": 0,
+    "explanation": "两主版本层调用都包 try/catch。同步 throw 到达错误处理函数从不需手动 next(err)。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "Express 5 中 async 错误处理中间件内 reject 去哪？",
+    "options": [
+      "完全被吞",
+      "继续到下一错误处理函数或默认处理函数",
+      "回原始路由处理函数",
+      "去静态文件层"
+    ],
+    "correctIndex": 1,
+    "explanation": "错误处理函数也是层，其 reject 推进错误链。兜底错误处理函数或 Express 默认结束序列。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "Express 5 处理函数内即便如此为何 await 包 try/catch？",
+    "options": [
+      "Express 5 禁处理函数 throw",
+      "Catch 使 promise 同步",
+      "把预期失败转刻意响应而非通用错误处理",
+      "它内联注册错误中间件"
+    ],
+    "correctIndex": 2,
+    "explanation": "自动转发是安全网非响应设计。本地 catch 让预期失败产生精确状态和消息。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Express 4 异步代码中 handlerPromise.catch(next) 完成什么？",
+    "options": [
+      "静默吞 reject",
+      "重试操作一次",
+      "把 promise 转 callback API",
+      "经 next(err) 把 reject 理由转发错误链"
+    ],
+    "correctIndex": 3,
+    "explanation": "附 catch(next) 是 Express 4 期待的手动桥。reject 理由成为错误处理函数收到参数。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "未捕获 async reject 在 Express 4 app 可做什么？",
+    "options": [
+      "请求挂起，Node 未处理 reject 默认或可崩",
+      "总自动产生干净 500",
+      "变 404 响应",
+      "只重启失败路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "无人观察 reject promise，该请求无响应逻辑运行。现代 Node 未处理 reject 时也可终止进程。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "处理函数中 async/await throw 与 reject promise 关系何在？",
+    "options": [
+      "全版本 await 自动把 throw 转 next(err)",
+      "async 函数 throw 使返回 promise reject，而非同步抛给调用者",
+      "async 函数不能 throw",
+      "Throw 变语法错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "async 函数总返回 promise，失败使其 reject 落定。Express 5 观察该 promise；Express 4 需手动 catch 桥。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Express 5 处理函数内 Promise.all 失败如何浮现？",
+    "options": [
+      "以部分结果和错误数组 resolve",
+      "Express 无论如何等全部 promise 成功",
+      "以失败理由 reject，转发错误处理",
+      "Promise.all 内失败被忽略"
+    ],
+    "correctIndex": 2,
+    "explanation": "任一成员 reject 时 Promise.all 立即 reject。处理函数内 await 它因此把该理由抛进 Express 5 错误路径。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "何显式技术在 Express 4 和 5 都适用异步失败？",
+    "options": [
+      "以 JSON 返回错误对象",
+      "设 res.status(500) 不结束响应",
+      "抛字符串而非 Error",
+      "catch 块中调 next(err)"
+    ],
+    "correctIndex": 3,
+    "explanation": "手动 catch 加 next(err) 是跨版本可移植错误转发。需要失败精确控制时仍用该模式。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  }
+,
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "流式用途中 Express 响应对象是何种 Node stream？",
+    "options": [
+      "接受 write() 块和 end() 完成的 writable stream",
+      "请求数据的 readable stream",
+      "仅 duplex socket 包装",
+      "既不可读也不可写"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 响应扩展 Node HTTP 出站消息 writable stream。处理函数可增量写块并以 end() 示完成。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "默认选项 readable 管道进 res 时响应何时结束？",
+    "options": [
+      "仅处理函数后显式调 end 时",
+      "源结束时，因为 pipe 默认目标 end: true",
+      "仅首块后",
+      "客户端关标签时"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认 pipe 在 readable 完成时结束 writable。常见情况下文件管道因此无须手动 res.end()。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "写任何正文块前 res.flushHeaders() 启用什么？",
+    "options": [
+      "后块压缩",
+      "更快读请求正文",
+      "早发送状态和头，SSE 与进度端点所需",
+      "无正文结束响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "刷新立即把头块提交套接字。流式端点用它在首数据事件前建立连接。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "流式响应无已知 Content-Length 用何传输编码？",
+    "options": [
+      "无，禁分块",
+      "整正文 Base64 包装",
+      "仅 HTTP/2 trailers",
+      "分块传输编码，每写一框"
+    ],
+    "correctIndex": 3,
+    "explanation": "未知长 HTTP/1.1 正文以块流直至终止块。客户端透明重组碎片。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "res.write(chunk) 返回 false 后发送方应等什么？",
+    "options": [
+      "套接字缓冲恢复的 drain 事件",
+      "下一请求",
+      "响应永远 finish",
+      "恒一秒超时"
+    ],
+    "correctIndex": 0,
+    "explanation": "返回 false 是 writable 侧背压。尊重 drain 在慢客户端下保持生产者内存有界。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "流式客户端断开时为何毁上游 readable？",
+    "options": [
+      "发最后一块",
+      "省无人读响应的磁盘 CPU 浪费",
+      "触发 Express 重试",
+      "复用套接字作 keep-alive 正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "某些配置管道不自动在客户端丢失取消源。毁 readable 释放文件句柄并中止徒劳生成工作。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Server-Sent Events 生产者每消息写何线上格式？",
+    "options": [
+      "只有 JSON lines",
+      "每消息 HTTP trailers",
+      "event/data 字段行以空行终止",
+      "Base64 blobs"
+    ],
+    "correctIndex": 2,
+    "explanation": "EventSource 解析如 data: payload 字段行，空行时分发。生产者须每帧以空分隔终止。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "为何大文件先流而非全读入内存？",
+    "options": [
+      "流在磁盘总更快",
+      "流自动压缩",
+      "客户端只能经 stream 收文件",
+      "块流过时内存近恒定，不论文件大小"
+    ],
+    "correctIndex": 3,
+    "explanation": "管道把有界块从磁盘移套接字，无需物化文件。这防巨下载耗尽进程内存。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "static-files"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "res.end() 完成后写响应抛何错误？",
+    "options": [
+      "writable stream 的 ERR_STREAM_WRITE_AFTER_END",
+      "静默追加第二正文",
+      "完成路由 404",
+      "无；写 end 幂等"
+    ],
+    "correctIndex": 0,
+    "explanation": "已完成 writable 以 stream 错误拒后续写。处理函数防护迟 callback 避免完成后写。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Node stream pipeline() 对 Express 响应手动 pipe 改进何在？",
+    "options": [
+      "发送前全缓冲",
+      "传播错误并失败时毁全涉 stream，经其 callback 报告",
+      "禁用背压处理",
+      "只适用于文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "pipeline 接管传统 pipe 缺的清理语义。任处失败拆链并经 callback 一次浮现。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "performance"
+    ]
+  }
+,
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "数字 trust proxy 设置如 1 表示什么？",
+    "options": [
+      "信任任意多代理跳",
+      "信任 1 端口代理",
+      "只信任最近单跳，之后才取转发值",
+      "完全禁用转发头"
+    ],
+    "correctIndex": 2,
+    "explanation": "数字计从套接字对端向外信任跳数。1 时 Express 信最近代理，由其转发链位置派生客户端数据。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "自定义 trust proxy 函数可用何形式？",
+    "options": [
+      "只接收响应对象",
+      "命名一域字符串",
+      "不支持自定义逻辑",
+      "address 与可选 ip 函数，返回该跳是否可信"
+    ],
+    "correctIndex": 3,
+    "explanation": "函数形式把每跳决策委托应用代码。它接收候选地址，政策只信任特定网络。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "trust proxy 可接受哪些预定义子网名？",
+    "options": [
+      "loopback、linklocal、uniquelocal",
+      "internal、public、global",
+      "localhost、intranet、extranet",
+      "Home、office、vpn"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 懂覆盖环回、链路本地和唯一本地地址的命名范围。代理活在那些私网跨度时方便。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "Express 直接面向互联网时 trust proxy true 为何不安全？",
+    "options": [
+      "拖慢转发解析",
+      "任客户端可伪造 X-Forwarded-* 头伪装任意 IP、协议或主机",
+      "它公开 session 密钥",
+      "它全局禁用 secure cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "全面信任把客户端供头当事实。攻击者利用它在日志、配额和访问检查伪造身份。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "何情形 X-Forwarded-Proto 决定 req.protocol？",
+    "options": [
+      "总是，即使无信任设置",
+      "仅 websocket 升级时",
+      "传递它的跳被 trust proxy 信任时",
+      "仅 443 端口套接字"
+    ],
+    "correctIndex": 2,
+    "explanation": "转发 proto 只在可信跳信。TLS 终止可正确报 https，而不向不可信客户端开伪造口。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "可信代理后何转发头供 req.hostname？",
+    "options": [
+      "X-Forwarded-For",
+      "X-Real-IP",
+      "Forwarded-Proto",
+      "X-Forwarded-Host"
+    ],
+    "correctIndex": 3,
+    "explanation": "host 变体载客户端用的公共权威。可信部署把它们作 hostname 公开，去掉端口。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "req.ips 中链哪端先出现？",
+    "options": [
+      "最近代理，列表向外走到客户端",
+      "原始客户端，总逆序最后",
+      "地址字母序",
+      "直接套接字对端含或不含由信任规则"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxyaddr 按最近跳向外排转发地址。req.ip 然后挑该设置仍认为可信的首项。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "正确配置 trust proxy 除 req.ip 还启用什么？",
+    "options": [
+      "仅更快静态服务",
+      "反映外部值的 req.protocol、req.secure、req.hostname",
+      "自动 CORS 批准",
+      "数据库连接池"
+    ],
+    "correctIndex": 1,
+    "explanation": "同一信任决策管转发头家族。正确跳让协议、主机和客户端 IP 都描述外部请求。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "trust proxy 要有可读东西，反向代理本身必须发什么？",
+    "options": [
+      "Express 端口号",
+      "客户端 session cookie",
+      "代理设置的 X-Forwarded-For、X-Forwarded-Proto、X-Forwarded-Host 头",
+      "头中 app 密钥"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 只可信到达数据。代理配置必须附加转发头，否则 app 只见代理对端。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "可信代理后 req.socket.remoteAddress 行为如何？",
+    "options": [
+      "像 req.ip 跟随 X-Forwarded-For",
+      "代理后变 undefined",
+      "等于 Server 头值",
+      "始终直接 TCP 对端，通常代理，不论信任"
+    ],
+    "correctIndex": 3,
+    "explanation": "信任设置影响 Express 头解释，非底层套接字。直接连接对端经套接字地址仍可见。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "Node cluster worker 如何共用 Express app 一监听端口？",
+    "options": [
+      "Workers 共主进程 server 句柄，内核分发连接",
+      "每 worker 绑不同端口主代理",
+      "只有主接受套接字转请求",
+      "Workers 轮流绑端口"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fork worker 继承监听套接字，全可在同端口接受。操作系统调度每连接交给一 worker。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "CPU 密集 Express cluster 常 fork 多少 worker？",
+    "options": [
+      "每传入连接一",
+      "大约每 CPU 核一",
+      "路由数两倍",
+      "无论硬件固定一百"
+    ],
+    "correctIndex": 1,
+    "explanation": "JavaScript 每 worker 跑一核，匹配核数利用机器不过订阅。IO 密集 app 可在该基线外调。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "每进程内存状态为何跨 cluster worker 不可靠？",
+    "options": [
+      "Worker 不能持变量",
+      "Cluster 经主序列化全状态",
+      "每 worker 独立内存，落他处请求见不同状态",
+      "状态经监听套接字共享"
+    ],
+    "correctIndex": 2,
+    "explanation": "连接分发无亲和保证。计数器、缓存和内存 session 因此分叉，除非移共享 store。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "sessions",
+      "performance"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "worker 意外退出时 cluster primary 能做什么？",
+    "options": [
+      "什么都不；端口永久关闭",
+      "重启整机",
+      "升路由处理函数为主",
+      "fork 替代 worker 恢复容量"
+    ],
+    "correctIndex": 3,
+    "explanation": "Primary 经 exit 事件监管子进程。Respawn 替代是崩 worker 的标准自愈模式。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "cluster primary 与 worker 如何通讯短消息？",
+    "options": [
+      "经 IPC process.send 与 message 事件",
+      "经共享 HTTP 路由",
+      "经磁盘静态文件",
+      "启动后经环境变量"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fork worker 得与 primary 的 IPC 通道。worker 就绪等协调消息走该通道。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "现代 Node cluster 代码何属性标识进程角色？",
+    "options": [
+      "primary 只在 worker 设",
+      "primary 中 cluster.isPrimary，worker 中 cluster.isWorker",
+      "process.role 字符串",
+      "app.isCluster 布尔"
+    ],
+    "correctIndex": 1,
+    "explanation": "现代 Node 在 cluster 模块公开 isPrimary 和 isWorker 谓词。入口点按 primary 查分支服务器启动。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "优雅 worker disconnect 在 cluster 术语做什么？",
+    "options": [
+      "立即杀进行套接字",
+      "升 worker 为 primary",
+      "停 worker 接新连接，完成当前工作",
+      "复制 worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "Disconnect 切 IPC 和新连接摄入，不中止活跃请求。监管者滚动重启和关机时用它。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "集群对单慢同步 Express 处理函数不修复什么？",
+    "options": [
+      "机队 CPU 饱和",
+      "端口共享",
+      "Worker 监管",
+      "处理该请求 worker 的阻塞事件循环"
+    ],
+    "correctIndex": 3,
+    "explanation": "他 worker 保持响应，但不幸 worker 在阻塞代码完前停滞。修同步瓶颈本地仍重要。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "PM2 cluster 模式与 Node cluster 模块关系如何？",
+    "options": [
+      "PM2 自监督跨核 fork 多 app 实例，在进程内 cluster 代码外",
+      "PM2 取代 Express 路由",
+      "PM2 只跑测试",
+      "PM2 禁用 worker 进程"
+    ],
+    "correctIndex": 0,
+    "explanation": "进程管理器可自行 fork N 份 app 脚本。无需应用代码调 cluster.fork 就达核利用。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "共套接字 cluster worker 间连接如何平衡？",
+    "options": [
+      "Express 按用户 id 轮询路由",
+      "内核跨等待 worker 接受挂起连接，无 app 级保证",
+      "Primary 手动转发每请求",
+      "Worker 按队列长竞"
+    ],
+    "correctIndex": 1,
+    "explanation": "共享套接字 accept 分发在 Express 以下发生。给定客户端亲和 vanilla 集群不保证。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "停 Express 进程时容器和编排器通常先发何信号？",
+    "options": [
+      "SIGKILL，无清理机会",
+      "总是 SIGHUP",
+      "SIGTERM，请求优雅终止",
+      "SIGPIPE"
+    ],
+    "correctIndex": 2,
+    "explanation": "SIGTERM 请进程自愿关机。宽限超时后平台才升 SIGKILL。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "server.close(callback) 对新连接有何改变？",
+    "options": [
+      "立即毁每套接字",
+      "暂停事件循环",
+      "流量重定向他端口",
+      "停接新连接，现存完时 callback"
+    ],
+    "correctIndex": 3,
+    "explanation": "close() 排水非中止：监听关，已建连接完成。Callback 示套接字全排完。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "关机时调 server.closeAllConnections() 有何风险？",
+    "options": [
+      "毁活跃连接，中止在途请求，客户端或重试",
+      "只删闲置套接字",
+      "延长宽限期",
+      "复制响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "强力毁套接字在截止期以速度换正确。排完已给机会后它是兜底，非开场。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "performance"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "排水时 server.closeIdleConnections() 关何？",
+    "options": [
+      "数据库池",
+      "请求间闲置 keep-alive 套接字，不动活跃者",
+      "他进程监听端口",
+      "静态文件句柄"
+    ],
+    "correctIndex": 1,
+    "explanation": "闲置 keep-alive 套接字否则可无限持 server.close 开。只关闲置解关机阻塞，不扰工作。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "performance"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "关机开始后就绪端点为何应立即失败？",
+    "options": [
+      "触发崩循环",
+      "删健康记录",
+      "负载均衡停送新流量，在途工作排水时",
+      "轮换 session 密钥"
+    ],
+    "correctIndex": 2,
+    "explanation": "排水在流入早停时最佳。就绪失败在监听关前移除实例旋转。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "proxy"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "SIGTERM 后关机超时起何作用？",
+    "options": [
+      "每请求变长",
+      "重试同请求",
+      "禁用信号处理",
+      "到期后剩余连接强制关或进程被杀"
+    ],
+    "correctIndex": 3,
+    "explanation": "宽限期限定排水时长。到期升强拆，部署不永久挂。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "Express 关机何序保持数据库池安全？",
+    "options": [
+      "先排 HTTP 请求，再关处理函数用池",
+      "先关池，再 HTTP",
+      "两序总等价",
+      "池从不应关"
+    ],
+    "correctIndex": 0,
+    "explanation": "在途处理函数响应完仍可查。HTTP 排水后关池避请求中途虚假查询失败。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "为何防信号处理函数跑关机两次？",
+    "options": [
+      "信号不能重复",
+      "排水时第二信号不应按策略不一致重启清理或中途退出",
+      "防护加速信号递送",
+      "Node 自动去重监听器"
+    ],
+    "correctIndex": 1,
+    "explanation": "运维和平台或重复发信号。幂等处理函数把重复变无操作或按政策立即退出，非双清理。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "Express 关机处理函数何时应显式 process.exit？",
+    "options": [
+      "信号立即，排水前",
+      "从不；事件循环总迅速空",
+      "清理完或强制超时到期后",
+      "仅终端 SIGINT 时"
+    ],
+    "correctIndex": 2,
+    "explanation": "显式退出是服务器池关后的最后步。早调挫败优雅排水目的。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "server.close() 开始后到来的全新连接会怎样？",
+    "options": [
+      "被接受无限排队",
+      "自动路由他 worker",
+      "变 websocket 升级",
+      "监听已关，新连接被拒"
+    ],
+    "correctIndex": 3,
+    "explanation": "关在套接字层停摄入。只有先存连接继续直至完或截止强制关。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "express-generator 实际用途何在？",
+    "options": [
+      "创建常规结构 Express 项目骨架的脚手架 CLI",
+      "生产运行时依赖",
+      "app.listen 的取代品",
+      "数据库迁移工具"
+    ],
+    "correctIndex": 0,
+    "explanation": "生成器一次性写启动文件，应用此后不依赖它。它编码 app 接线、路由、视图和静态资产惯例。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "生成应用中 bin/www 起何作用？",
+    "options": [
+      "渲染全部模板",
+      "创建 HTTP 服务器并开始监听的可执行入口",
+      "存上传文件",
+      "定义每路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "bin/www require app.js、归一端口、创建 http.Server 并处理 listen 错误。分开它让 app.js 无需绑端口可测。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "app",
+      "testing"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "生成 app.js 开箱通常接什么？",
+    "options": [
+      "只有带数据库模型 JSON API",
+      "默认认证和 session",
+      "按常规序视图、日志、解析器、静态文件、router、404 与错误处理函数",
+      "Cluster worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "脚手架演示服务器渲染 app 的标准中间件序。开发者随后按产品裁剪或扩展那些层。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "生成器 --view 选项选什么？",
+    "options": [
+      "生产主机名",
+      "bin/www 绑端口",
+      "CSS 预处理器",
+      "脚手架包含模板引擎依赖与启动视图"
+    ],
+    "correctIndex": 3,
+    "explanation": "如 pug 或 ejs 的视图选择装匹配引擎包并例模板。无此选项不预配模板。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "生成器 --css 选项影响哪启动接线？",
+    "options": [
+      "是否设如 Sass 的 CSS 预处理器及启动样式表",
+      "响应压缩",
+      "Cookie 加密",
+      "Session 存储"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSS 选项含所选预处理工具链和已编译样式布局。默认纯 CSS 脚手架无它亦可用。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-assets",
+      "views"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "生成 app 中启动路由如何组织？",
+    "options": [
+      "全路由在 bin/www 内",
+      "routes/ 下小 router 模块，如 index 与 users",
+      "每 HTTP 头一文件",
+      "生成 SQL 文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "routes/index.js 与 routes/users.js 展示生成器倡导的模块 router 模式。app.js 每以其前缀挂载。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "生成 npm start 脚本执行什么？",
+    "options": [
+      "监视 views 的 nodemon",
+      "再次生成器 CLI",
+      "node ./bin/www 启动脚手架服务器",
+      "生产 cluster 监管"
+    ],
+    "correctIndex": 2,
+    "explanation": "start 脚本指向生成可执行入口。跑 npm start 因此在配置端口启动 HTTP 服务器。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "已有目录用生成器 --force 有何警示？",
+    "options": [
+      "安全加速脚手架",
+      "自动删 node_modules",
+      "强制生产模式",
+      "以新鲜脚手架 content 覆盖现有文件可能"
+    ],
+    "correctIndex": 3,
+    "explanation": "Force 克服保护先前工作的存在检查。在打理项目里盲跑可覆盖手写文件。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "为何生成 app.js 与其监听代码保持分开？",
+    "options": [
+      "测试可导入 app 不绑端口，bin/www 掌启动",
+      "模板渲染更快",
+      "路由注册两次",
+      "静态文件压缩"
+    ],
+    "correctIndex": 0,
+    "explanation": "导入 app.js 对 supertest 等工具须副作用轻。监听属入口可执行，非接线模块。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "testing",
+      "app"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "生成器常往新项目放何支持文件？",
+    "options": [
+      "只有 package.json",
+      ".gitignore 随 manifest 和 views、public 资产、routes 文件夹",
+      "已编译 dist 包",
+      "生产证书"
+    ],
+    "correctIndex": 1,
+    "explanation": "脚手架含家务文件，新仓库合理启动。忽略文件把如 node_modules 本地工件挡提交外。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "测试为何应导入 Express app 不绑监听端口？",
+    "options": [
+      "端口拖慢 supertest",
+      "Supertest 不能读监听 app",
+      "导入监听服务器跨并行套件碰撞并挂测试运行",
+      "路由注册前 app 须 listen"
+    ],
+    "correctIndex": 2,
+    "explanation": "纯 app 导出让 supertest 内存驱动请求，无套接字管理。listen() 留入口点避端口冲突和未关句柄。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "supertest agent 在请求间多维护何状态？",
+    "options": [
+      "数据库连接",
+      "模板缓存",
+      "服务端 session store 内容",
+      "Cookie，像测试 session 的小浏览器罐"
+    ],
+    "correctIndex": 3,
+    "explanation": "普通 request 调用无状态，agent 记 Set-Cookie 值。依赖 cookie 登录流因此经 agent 正确测试。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "真需套接字时测试服务器为何绑 0 端口？",
+    "options": [
+      "操作系统分配免费临时端口，避并行套件碰撞",
+      "0 端口总最快",
+      "Express 忽略 0 用 lan 发现",
+      "0 端口测试启用 HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "固定端口并行套件跑时冲突。临时分配保证每服务器得自有可达地址。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "测试服务器为何 teardown 须关？",
+    "options": [
+      "关闭加速断言",
+      "未关监听和 keep-alive 套接字在断言完后保 Jest 式 runner 活",
+      "关闭自动更新路由",
+      "服务器每断言泄内存"
+    ],
+    "correctIndex": 1,
+    "explanation": "监听套接字是未关句柄，阻止进程退出。afterAll 关它让 runner 完，而非超时。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "app.locals 服务等依赖接缝在 Express 测试启用什么？",
+    "options": [
+      "更快模板渲染",
+      "自动路由发现",
+      "处理函数可对每套件注入 stub 数据库和服务运行",
+      "无 cookie 认证"
+    ],
+    "correctIndex": 2,
+    "explanation": "从可替换位置读协作者让测试把真基础设施换假件。同一处理函数随后离线确定运行。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "locals"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "一 supertest 断言流为何链多 .expect 调用？",
+    "options": [
+      "每 expect 被后者忽略而弃",
+      "Expects 注册路由",
+      "链自动关服务器",
+      "一可读请求断言验状态、头和正文全"
+    ],
+    "correctIndex": 3,
+    "explanation": "Supertest 期望在流式链累积直至 await 或 end。那把状态载荷检查留在调用点一起。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "哪些非 happy 路径值得显式 Express 路由测试？",
+    "options": [
+      "404、校验失败、认证拒绝和 500 错误处理",
+      "只有成功 GET 重要",
+      "只有静态资产",
+      "错误路径 supertest 不能测"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bug 集中在契约变错误的边界。覆盖状态和错误正文钉住用户真正依赖行为。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "await supertest 链与用 .end(callback) 有何不同？",
+    "options": [
+      "Await 只用于非 Express 服务器",
+      "链是 thenable，测试可 await 它（或传同 end callback 风格）",
+      "Await 跳断言",
+      "现代 supertest 要求 callback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Supertest 请求实现 thenable 接口供异步测试。任一样式完成请求并在断言继续前跑期望。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "supertest 路由检查代表何种测试？",
+    "options": [
+      "纯数学助手单元测试",
+      "浏览器端到端渲染测试",
+      "HTTP 级集成测试，一起练中间件、路由与处理函数",
+      "负载测试"
+    ],
+    "correctIndex": 2,
+    "explanation": "Supertest 无浏览器以 HTTP 语义驱动真 app 栈。它验层间契约非孤函数。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "测试导入 app 前为何设确定环境值？",
+    "options": [
+      "测试忽略配置文件",
+      "环境只影响部署",
+      "导入自动快照 process.env",
+      "env、密钥、视图路径设置在导入和启动时读"
+    ],
+    "correctIndex": 3,
+    "explanation": "模块常加载时捕获配置。先立测试 env 防套件继承开发机设置。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "部署 Express 配置如端口与密钥为何应来自环境变量？",
+    "options": [
+      "平台每环境注入不同值，无须重建改代码",
+      "环境变量解析更快",
+      "代码不能含超限大数字",
+      "Express 路由要求 env 读"
+    ],
+    "correctIndex": 0,
+    "explanation": "十二要素式配置把部署值与工件分开。同一构建只改环境就在笔记本、预发和生产跑。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "CI 部署 npm ci 保证 npm install 不保证何事？",
+    "options": [
+      "跳 lockfile 校验",
+      "确切装锁定树，lockfile 漂移大声失败",
+      "原生模块快两倍编译",
+      "忽略 devDependencies"
+    ],
+    "correctIndex": 1,
+    "explanation": "从 lockfile 干净安装让构建可复现。不合快速失败，而非静默部署未测依赖组合。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "滚动部署如何避 Express 实例停机？",
+    "options": [
+      "全实例同停一会儿",
+      "路由注册时流量停",
+      "新实例起接流量，旧排水退场",
+      "每版本顺序重绑端口"
+    ],
+    "correctIndex": 2,
+    "explanation": "替代实例在负载下与前任重叠。在途工作从旧进程排水，新进程已服务。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "已部署 Express app 生产密钥应存哪？",
+    "options": [
+      "app.js 常量提交中",
+      "public 静态文件内",
+      "README 示例默认值里",
+      "运行时注入的环境或秘密 store，永不在源码控制"
+    ],
+    "correctIndex": 3,
+    "explanation": "仓库泄漏并留历史。运行时注入把凭据挡提交外，无需改代码轮换。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "NODE_ENV=production 在 Express 行为内改变什么？",
+    "options": [
+      "启用视图缓存默认并藏错误堆栈细节",
+      "自动启动 clustering",
+      "禁用全部中间件",
+      "本地强制 HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "生产模式以速度安全换可调试。模板缓存开，最终处理函数输出变通用。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "express-generator",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "Express app 无状态横向扩展前必须外化什么？",
+    "options": [
+      "路由定义",
+      "进程内存所持 session、上传、缓存",
+      "package.json 脚本",
+      "仅静态模板文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "任一实例须能服务任一请求。session 和文件状态共享 store 让实例在均衡器后可互换。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "sessions",
+      "clustering"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "反向代理 TLS 终止如何改变部署 Express 套接字？",
+    "options": [
+      "Express 仍须自终止 TLS",
+      "TLS 全禁用",
+      "代理外处理 HTTPS，Express 内明文 HTTP 监听",
+      "Session 自动变不安全"
+    ],
+    "correctIndex": 2,
+    "explanation": "许多平台边缘代理终止证书。Express 然后需 trust proxy 和转发头重构外部事实。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "proxy",
+      "security"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "部署为何在 engines 或 .nvmrc 钉 Node.js 版本？",
+    "options": [
+      "新 Node 总更慢",
+      "Express 路由要求固定版本",
+      "钉版启用 clustering",
+      "CI、本地机和生产跑同一运行时语义"
+    ],
+    "correctIndex": 3,
+    "explanation": "运行时漂移造在我机可行失败。声明版本让每环境备同一 Node。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "为何 Express 生产输出记 stdout/stderr 而非本地轮转文件？",
+    "options": [
+      "平台集中收标准流，容器临时",
+      "文件不能存日志",
+      "Stdout 压缩日志",
+      "文件拖慢响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "部署实例自由替换，本地文件随其消失。交平台收集器穿透实例更替。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "logging"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "裸 200 外部署健康策略还应含什么？",
+    "options": [
+      "只有进程存在",
+      "重启决 liveness 加反映依赖与排水状态的 readiness",
+      "公开回显数据库内容",
+      "静态文件列表"
+    ],
+    "correctIndex": 1,
+    "explanation": "不同消费者需不同信号。Liveness 定重启，readiness 在启动关机定流量路由。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown",
+      "testing"
+    ]
+  }
+,
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "morgan 在 Express app 中专长何种日志？",
+    "options": [
+      "数据库查询追踪",
+      "静态资产压缩报告",
+      "HTTP 请求访问日志，每响应周期一行",
+      "仅模板编译错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "Morgan 是发出方法、路径、状态、时序行的请求日志中间件。它补充应用日志而非取代。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "morgan combined 格式比 common 多哪些字段？",
+    "options": [
+      "请求正文 JSON",
+      "Session 内容",
+      "响应 ETag",
+      "Apache combined 风格 referrer 与 user-agent 字段"
+    ],
+    "correctIndex": 3,
+    "explanation": "Combined 以 referer 和 user-agent 扩展 common 日志行。额外上下文助分析流量来源和客户端类型。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "自定义格式的 morgan token 如何声明？",
+    "options": [
+      "morgan.token(name, fn) 注册可用命名 token",
+      "app.set(\"morgan token\", fn)",
+      "Token 须改入 morgan 源码",
+      "Token 从环境变量读"
+    ],
+    "correctIndex": 0,
+    "explanation": "token 注册表是请求派生值的扩展点。命名后格式可像内置 token 一样插值它们。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "morgan stream 选项控制什么？",
+    "options": [
+      "请求正文流",
+      "行写入的可写目的地，而非 process.stdout",
+      "响应块大小",
+      "静态文件服务"
+    ],
+    "correctIndex": 1,
+    "explanation": "stream 选项把日志输出重定向文件或其他 writable 对象。部署文件访问日志由此产生。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "生产配置 morgan skip 有何用？",
+    "options": [
+      "跳路由注册",
+      "跳响应正文",
+      "压制如嘈杂健康检查的选定请求不出日志",
+      "跳认证中间件"
+    ],
+    "correctIndex": 2,
+    "explanation": "谓词可排除可预测高频探测。它让访问日志专注有意义流量。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment",
+      "testing"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "morgan immediate: true 时有何变化？",
+    "options": [
+      "请求绕他中间件",
+      "正文被日志捕获",
+      "状态 token 更早确切",
+      "行在到达时记，而非响应完成时"
+    ],
+    "correctIndex": 3,
+    "explanation": "Immediate 模式只记入时事实。影响 status 和响应时间的 token 在该早行不可得。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "大 Express 服务为何偏带级别结构化 JSON 日志？",
+    "options": [
+      "级别字段让收集器机械过滤错误并合并请求上下文",
+      "JSON 日志总更短",
+      "JSON 禁用时间戳",
+      "级别取代健康端点"
+    ],
+    "correctIndex": 0,
+    "explanation": "机读记录干净过聚合器。严重级别把值得 paging 的失败与日常访问追踪分开。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "correlation request-id 给跨 Express 日志增加什么？",
+    "options": [
+      "更快静态服务",
+      "一标识绑定单请求中间件、处理函数与下游日志行",
+      "自动重试",
+      "用户间 cookie 共享"
+    ],
+    "correctIndex": 1,
+    "explanation": "生成或传播 id 让散行可 join。多层请求调试变查表，而非时间戳考古。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "哪些请求数据绝不能写访问或应用日志？",
+    "options": [
+      "HTTP 方法与路径",
+      "状态码",
+      "密码、authorization 头、令牌和 session 密钥",
+      "响应时间"
+    ],
+    "correctIndex": 2,
+    "explanation": "日志广泛留存复制。日志行凭据材料在数据库本身外建第二泄漏面。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "请求日志为何早注册中间件栈？",
+    "options": [
+      "早日志禁用压缩",
+      "无 logger 路由不能跑",
+      "早层先收静态资产",
+      "它捕获其后注册路由的下游错误和完整响应时序"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应完成日志须包它量的处理函数。先注册 morgan 保证路由内失败仍产行。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware",
+      "error-handling"
+    ]
+  }
+,
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "compression 中间件如何决定 gzip 响应？",
+    "options": [
+      "编码前查 Accept-Encoding 与大小阈值",
+      "每响应无条件压缩",
+      "只有静态文件压缩",
+      "压缩忽略客户端支持"
+    ],
+    "correctIndex": 0,
+    "explanation": "中间件先协商编码能力，再应用经济合理大小阈值。不支持客户端收 identity 正文。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "为何跳小响应压缩？",
+    "options": [
+      "小正文不能 gzip",
+      "极小载荷头开销和 CPU 可超节省",
+      "客户端拒绝小压缩正文",
+      "阈值 HTTP 要求"
+    ],
+    "correctIndex": 1,
+    "explanation": "压缩框加字节和工作。阈值下 identity 交付比编码几字节便宜。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "压缩过滤为何通常跳图片和归档？",
+    "options": [
+      "太大不能流",
+      "浏览器禁其压缩",
+      "已压缩二进制格式收益小还浪费 CPU 试",
+      "过滤只为 JSON 存在"
+    ],
+    "correctIndex": 2,
+    "explanation": "熵编码媒体已近大小底。重 gzip 烧 CPU，收益可忽略甚至负。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "生产视图缓存重复渲染省何资源？",
+    "options": [
+      "数据库连接",
+      "TLS 握手",
+      "Cookie 解析",
+      "引擎模板文件读与编译工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "缓存引擎复用已编译模板，而非每请求重读重编译。生产模式默认启用。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "处理函数同步文件或加密工作为何害每并发用户？",
+    "options": [
+      "它阻塞单线程事件循环，他请求无一进展",
+      "用更多磁盘空间",
+      "禁用 keep-alive",
+      "强制 JSON 解析"
+    ],
+    "correctIndex": 0,
+    "explanation": "Node 处理函数每进程共一事件循环。同步长工作冻计时器、套接字和其后全请求。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "无额外核异步 IO 如何提 Express 吞吐？",
+    "options": [
+      "使磁盘驱动更快",
+      "一请求等 IO 时事件循环服务他者而非空闲",
+      "预计算响应",
+      "免除数据库需要"
+    ],
+    "correctIndex": 1,
+    "explanation": "非阻塞操作等待时放线程。并发来自重叠而非并行 CPU 执行。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers",
+      "streaming"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "数据库连接池给忙 Express app 买什么？",
+    "options": [
+      "自动重写查询",
+      "无限并发查询",
+      "复用连接避每请求重复 TCP 与认证设置",
+      "自动 schema 迁移"
+    ],
+    "correctIndex": 2,
+    "explanation": "池持有有界温连接集并借出。它削设置延迟同时限数据库压力。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "HTTP keep-alive 如何降资产与 API 延迟？",
+    "options": [
+      "压缩头",
+      "增大响应",
+      "内存缓存路由",
+      "套接字跨请求复用，跳重复 TCP TLS 设置"
+    ],
+    "correctIndex": 3,
+    "explanation": "连接复用把握手成本摊多请求。浏览器并行资产抓取收益最明显。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "request"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "禁用 ETag 有何权衡？",
+    "options": [
+      "省哈希 CPU，丢条件请求带宽节省",
+      "处处更快 TLS",
+      "仅增大静态文件",
+      "无权衡存在"
+    ],
+    "correctIndex": 0,
+    "explanation": "ETag 生成每响应哈希成本，但验证符重复省整正文传输。忙静态端点通常保留验证符。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "为何大列表端点分页而非全序列化？",
+    "options": [
+      "分页更好压缩 JSON",
+      "有界载荷封每请求序列化、内存和传输时间",
+      "客户端法律要求分page",
+      "数据库禁全选"
+    ],
+    "correctIndex": 1,
+    "explanation": "无界结果随数据线性增长惩众人。LIMIT/OFFSET 或游标页保持响应成本可预测。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "json"
+    ]
+  }
+,
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "核心 Express 请求与响应 TypeScript 接口源出何处？",
+    "options": [
+      "在 express 包运行时源码",
+      "由 tsc 从 app.listen 生成",
+      "在 @types/express-serve-static-core，经 @types/express 再导出",
+      "仅 Node.js 内置类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 交付 JavaScript，社区类型在 DefinitelyTyped。serve-static-core 包持 Request 与 Response，@types/express 在其上层叠 app API。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "近期 @types/express 中主要 Request 泛型按何序出现？",
+    "options": [
+      "Body、params、query、response",
+      "Query、body、params、locals",
+      "只有一个泛型，其余推断",
+      "Params、响应正文、请求正文、请求 query"
+    ],
+    "correctIndex": 3,
+    "explanation": "签名是 Request<P, ResBody, ReqBody, ReqQuery, LocalsObj>。多数混淆源于响应正文第二，在请求正文前。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "@types/express 中 RequestHandler 类型描述什么？",
+    "options": [
+      "在类型化 req、res、next 参数上的处理函数或中间件",
+      "仅 listen callback",
+      "静态文件服务选项",
+      "模板引擎函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "RequestHandler<P, ResBody, ReqBody, ReqQuery, Locals> 建模路由处理函数签名。用它注变量在赋值时查处理函数兼容。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "如何给 Express Request 类型加如 req.user 自定义属性？",
+    "options": [
+      "每用处 cast req 为 any",
+      "在 express-serve-static-core 的 declare module 块接口合并",
+      "扩展 Response 接口",
+      "给 app.locals 类型加字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "声明合并以新成员增补核心 Request 接口。别处代码然后见 req.user 恰当类型化而非 any。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "Response<ResBody> 如何编译时约束 res.json？",
+    "options": [
+      "全模式接受任意值",
+      "运行时转换不合正文",
+      "供应泛型时 json 参数须可赋给 ResBody",
+      "只影响状态码"
+    ],
+    "correctIndex": 2,
+    "explanation": "类型化响应把契约漂移变编译错误。供应泛型让 json() 按声明正文形态查载荷。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "express NextFunction 参数形态何在？",
+    "options": [
+      "(err?: Error)，但声明接受任意下一参数",
+      "返回下一路由路径字符串",
+      "要求响应参数",
+      "取可选错误返回 void 的可调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "NextFunction 建模传给层的续延。裸调它普通推进，传错误切换进错误处理。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "TypeScript 注解中 express() 工厂返回何类型？",
+    "options": [
+      "Application（也导出为 Express 接口别名时代）",
+      "Router",
+      "http.Server",
+      "RequestHandler"
+    ],
+    "correctIndex": 0,
+    "explanation": "app 对象类型化 Application，带 get、use、set、listen 方法。http.Server 只从 listen 调用返回值出现。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "TypeScript 声明中 express.Router() 返回什么？",
+    "options": [
+      "Application 实例",
+      "带动词与 use 方法 Router 对象，可挂为中间件",
+      "无方法普通函数",
+      "须 await 的 Promise<Router>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Router 是区别 Application 的自身接口。其动词方法注册路由，无 listen 等 app 级设置。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "router"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "默认 ParamsDictionary 中路由参数值何类型？",
+    "options": [
+      "数字片段为 number",
+      "每参数 string[]",
+      "按参数名索引 string 值",
+      "哪都需 cast 的 unknown"
+    ],
+    "correctIndex": 2,
+    "explanation": "Params 是捕获文本，由字符串索引签名镜像。处理函数需要算术时显式转换。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "装 @types/express 后现代 TypeScript 为何写 import express from \"express\"？",
+    "options": [
+      "Express 5 只交付原生 ESM 命名导出",
+      "仅类型进口替代运行时进口",
+      "类型捆绑运行时实现",
+      "CommonJS 互操作镜像 export-assigned 模块为默认进口"
+    ],
+    "correctIndex": 3,
+    "explanation": "声明用 export = express，现代模块设置合成默认绑定。运行时行为不变，只有绑定语法不同。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  }
+,
+  {
+    "id": 901,
+    "type": "practical",
+    "question": "环境中 PORT=8080 时，这段代码绑什么端口？\n\n```\napp.set(\"port\", process.env.PORT || 3000);\napp.listen(app.get(\"port\"));\n```",
+    "options": [
+      "8080，启动时从 port 设置读回",
+      "3000，因为兜底总胜",
+      "随机临时端口",
+      "失败，因为 listen 需字面数字"
+    ],
+    "correctIndex": 0,
+    "explanation": "process.env.PORT 提供 8080，存入 port 设置后由 app.get 读回供 listen，服务器因此绑 8080。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "practical",
+    "question": "这套配置下 GET /flag 发什么？\n\n```\napp.enable(\"trust proxy\");\napp.get(\"/flag\", (req, res) => res.send(String(app.enabled(\"trust proxy\"))));\n```",
+    "options": [
+      "\"undefined\"",
+      "\"true\"，因为 enable 设了布尔设置",
+      "\"false\"，因为无代理头到达",
+      "enabled() 的 500 错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "enable() 为同名设置存 true，enabled() 把该布尔报告为字符串 true。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "proxy"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "practical",
+    "question": "此子应用中 GET /admin/info 发什么？\n\n```\nconst admin = express();\nadmin.get(\"/info\", (req, res) => res.send(admin.path() || \"root\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"root\"，因为子应用报告空路径",
+      "\"/info\"，来自匹配路由",
+      "\"/admin\"，子应用挂载路径",
+      "\"/admin/info\"，完整请求路径"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载把 /admin 记录为子应用挂载路径，子处理函数内 app.path() 返回它，不论匹配内路由。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "practical",
+    "question": "此处理函数运行且 views/page.pug 不存在时发生什么？\n\n```\napp.render(\"page\", { title: \"Hi\" }, (err, html) => {\n  if (err) return res.status(500).send(\"render failed\");\n  res.send(html);\n});\n```",
+    "options": [
+      "Express 自动发 404",
+      "进程崩，因为 render 无 callback 形式",
+      "发空 200 页",
+      "callback 收 err，处理函数发 500 render failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.render 经其 callback 错误参报告模板查找失败。处理函数按 err 分支，以自身消息答 500。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "views",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "practical",
+    "question": "子应用挂在 /admin 时记什么日志？\n\n```\nadmin.on(\"mount\", (parent) => console.log(\"parent ready\", Boolean(parent)));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"parent ready true\" 一次，传入父 app",
+      "无，mount 事件仅启动发",
+      "每请求 \"parent ready false\"",
+      "报错，因为 on() 不是 app 方法"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂载在子应用上发出 mount 事件一次并传入父 application，日志行中 Boolean(parent) 为真。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "practical",
+    "question": "服务器启动后这段代码打印什么？\n\n```\nconst server = app.listen(0);\nserver.on(\"listening\", () => console.log(server.address().port > 0));\n```",
+    "options": [
+      "false，因为 0 端口意无监听",
+      "true，因为 OS 分配 0 以上具体临时端口",
+      "0，作为绑端口打印",
+      "永不打印，因为 listening 从不发"
+    ],
+    "correctIndex": 1,
+    "explanation": "0 端口向 OS 要免费临时端口。listening 发后 address().port 持分配号，大于零。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "practical",
+    "question": "此设置下 GET /data 正文如何格式化？\n\n```\napp.set(\"json spaces\", 4);\napp.get(\"/data\", (req, res) => res.json({ ok: true }));\n```",
+    "options": [
+      "紧凑，完全无空格",
+      "包进 jsonp callback",
+      "四空格缩进美化打印",
+      "状态 400 发，因为空格需头"
+    ],
+    "correctIndex": 2,
+    "explanation": "json spaces 设置控制 res.json 缩进。设 4 让载荷每级四空格美化打印。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "practical",
+    "question": "此配置下 GET /data 缺什么头？\n\n```\napp.set(\"etag\", false);\napp.get(\"/data\", (req, res) => res.send(\"hello\"));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Length",
+      "Date",
+      "ETag，因为生成被禁用"
+    ],
+    "correctIndex": 3,
+    "explanation": "设 etag false 关闭响应 ETag 生成，正文照常发也不出 ETag 头。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "practical",
+    "question": "服务器成功绑定时 ready callback 见什么？\n\n```\napp.listen(3000, \"127.0.0.1\", () => console.log(\"ready\", app.get(\"env\")));\n```",
+    "options": [
+      "监听后运行一次，打印 ready 加 env 设置",
+      "套接字绑定前运行",
+      "仅首请求后运行",
+      "永不运行，因为主机是第三参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "listen 接受可选主机名和 listening 事件时调的 callback。那时 app.get(\"env\") 仍返回已配置环境名。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "practical",
+    "question": "装此自定义生成器后条件重复请求收什么？\n\n```\napp.set(\"etag fn\", (body) => `\"v${body.length}\"`);\napp.get(\"/d\", (req, res) => res.send(\"abc\"));\n```",
+    "options": [
+      "Express 默认由字节长派生的弱 ETag",
+      "强标签 \"v3\"，自定义函数应用于正文得到",
+      "无 ETag，因为自定义函数只适用 res.json",
+      "500，因为 etag fn 期望字符串设置"
+    ],
+    "correctIndex": 1,
+    "explanation": "etag fn 设置取代默认生成器并接收正文。三字符正文返回标签 \"v3\"。",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "performance"
+    ]
+  }
+,
+  {
+    "id": 911,
+    "type": "practical",
+    "question": "此注册下 GET /two 发什么？\n\n```\napp.get([\"/one\", \"/two\"], (req, res) => res.send(\"either\"));\n```",
+    "options": [
+      "404，因为数组是无效路由路径",
+      "\"one\"，数组首条目",
+      "\"either\"，因为两路径共处理函数",
+      "重定向到 /one"
+    ],
+    "correctIndex": 2,
+    "explanation": "数组路径把同一处理函数注册到每模式下，所以 /two 像 /one 一样匹配，收 either 响应。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "practical",
+    "question": "此受约束参数下 GET /user/abc 收什么？\n\n```\napp.get(\"/user/:id(\\d+)\", (req, res) => res.send(req.params.id));\napp.use((req, res) => res.status(404).send(\"no user route\"));\n```",
+    "options": [
+      "200 正文 abc",
+      "400 参数校验错误",
+      "200 空 id",
+      "404 正文 no user route，因为数字约束失败"
+    ],
+    "correctIndex": 3,
+    "explanation": "内联 (\\d+) 表达式是匹配一部分：abc 非全数字，路由跳过，请求穿到 404 处理函数。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "practical",
+    "question": "这里 POST /book 发什么？\n\n```\napp.route(\"/book\")\n  .get((req, res) => res.send(\"show\"))\n  .post((req, res) => res.send(\"created\"));\n```",
+    "options": [
+      "\"created\"，来自同一 route 对象 post 处理函数",
+      "\"show\"，因为 get 先链",
+      "route() 助手 405",
+      "404，因为 route() 只支持 GET"
+    ],
+    "correctIndex": 0,
+    "explanation": "链式把每动词注册到 /book 共享路由。POST 请求分发到 post 处理函数发 created。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "practical",
+    "question": "客户端发 HEAD /thing 且只有此处理函数存在。见什么？\n\n```\napp.get(\"/thing\", (req, res) => res.send(\"payload\"));\n```",
+    "options": [
+      "404 无处理函数头",
+      "200 头 Content-Length 7 但无正文字节",
+      "200 完整 payload 正文",
+      "405 Method Not Allowed"
+    ],
+    "correctIndex": 1,
+    "explanation": "HEAD 回落 GET 处理函数，但 HTTP 禁 HEAD 响应正文。客户端见处理函数头和零载荷字节。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "practical",
+    "question": "这里 GET /files/a/b.txt 时 req.params.splat 是什么？\n\n```\napp.get(\"/files/*splat\", (req, res) => res.send(req.params.splat));\n```",
+    "options": [
+      "仅 \"a\"，首额外片段",
+      "\"*.txt\"，未匹配扩展名",
+      "\"a/b.txt\"，/files/ 之后全部",
+      "undefined，因为通配符不捕获"
+    ],
+    "correctIndex": 2,
+    "explanation": "命名通配符在 splat 下捕获路径整个剩余，包括斜杠。这里剩余是 a/b.txt。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "practical",
+    "question": "Express 5 此可选片段路由下 GET /users 发什么？\n\n```\napp.get(\"/users/{:id}\", (req, res) => res.send(req.params.id || \"list\"));\n```",
+    "options": [
+      "404，因为缺 id 片段",
+      "空 200 正文",
+      "花括号语法启动错误",
+      "\"list\"，因为可选组匹配空"
+    ],
+    "correctIndex": 3,
+    "explanation": "花括号在 path-to-regexp v8 使片段可选。无 id 时处理函数运行，兜底表达式发 list。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "practical",
+    "question": "两相同路由首响应时 GET /dup 发什么？\n\n```\napp.get(\"/dup\", (req, res) => res.send(\"first\"));\napp.get(\"/dup\", (req, res) => res.send(\"second\"));\n```",
+    "options": [
+      "\"first\"，因为匹配在响应处理函数停",
+      "\"second\"，因为后注册胜",
+      "\"firstsecond\"，正文拼接",
+      "启动重复路由错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由按注册序查，首处理函数结束响应。该请求永不到达相同第二路由。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "practical",
+    "question": "此 RegExp 路由下 GET /abe 发什么？\n\n```\napp.get(/^\\/ab(cd)?e$/, (req, res) => res.send(\"matched\"));\n```",
+    "options": [
+      "404，因为 RegExp 路径不能匹配",
+      "\"matched\"，因为可选组可缺席",
+      "Express 5 正则路由启动错误",
+      "响应正文 {\"0\":\"cd\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "(cd)? 组在表达式中可选，所以 /abe 仍匹配 RegExp 路由。处理函数运行发其 matched 正文。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "practical",
+    "question": "首处理函数跳下一路由时 GET /item 发什么？\n\n```\napp.get(\"/item\", (req, res, next) => next(\"route\"));\napp.get(\"/item\", (req, res) => res.send(\"fallback\"));\n```",
+    "options": [
+      "404，因为 next(\"route\") 终止匹配",
+      "错误页，因为 route 不是有效信号",
+      "\"fallback\"，来自第二相同路由",
+      "响应正文 \"route\""
+    ],
+    "correctIndex": 2,
+    "explanation": "next(\"route\") 只放弃当前 route 层剩余处理函数。匹配继续，第二 GET /item 处理函数运行发 fallback。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "practical",
+    "question": "此处理函数下 GET /thing 从 req.route 显示什么？\n\n```\napp.get(\"/thing/:id\", (req, res) => res.send(req.route.path));\n```",
+    "options": [
+      "\"/thing/42\"，具体请求路径",
+      "undefined，因为 app 无 route 属性",
+      "HTTP 方法名 GET",
+      "\"/thing/:id\"，匹配路由声明模式"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.route.path 是路由声明模式，包括占位符。它不代入 req.params 捕获具体值。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request",
+      "params"
+    ]
+  }
+,
+  {
+    "id": 921,
+    "type": "practical",
+    "question": "此挂载中间件下 GET /api/items 记什么？\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(req.baseUrl, req.url); next(); });\n```",
+    "options": [
+      "\"/api /items\"，baseUrl 留前缀 url 去前缀",
+      "\"/api/items /api/items\"",
+      "\" /api/items\"，baseUrl 空",
+      "无，因为 use() 路径须斜杠结尾"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 /api 挂载对下游层从 req.url 去该前缀。被去前缀留作 req.baseUrl，/items 是剩余。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "practical",
+    "question": "路由抛错且此三参数函数用 app.use 注册。它捕获错误吗？\n\n```\napp.use((err, req, res) => res.send(\"caught\"));\n```",
+    "options": [
+      "是，因为首参名 err",
+      "否，三参数标普通中间件，错误跳过它",
+      "是，但仅在其前抛错时",
+      "仅 NODE_ENV development 时捕获错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express 用声明元数非参数名分类层。三参数此函数是普通中间件，在错误链跳过。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "practical",
+    "question": "此工厂造中间件下 GET / 带什么头？\n\n```\nconst stamp = (value) => (req, res, next) => { res.set(\"X-Stamp\", value); next(); };\napp.use(stamp(\"v1\"));\n```",
+    "options": [
+      "无头，因为工厂不能设选项",
+      "X-Stamp: undefined，因为 value 未捕获",
+      "X-Stamp: v1，路由前返回中间件设置",
+      "头 v1: X-Stamp，名值反转"
+    ],
+    "correctIndex": 2,
+    "explanation": "工厂闭包 value 并返回中间件，每匹配请求在调 next 向路由前设该头。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "practical",
+    "question": "Express 5 中此 async 中间件 reject 时 GET /a 由何响应？\n\n```\napp.use(async (req, res, next) => { throw new Error(\"mid fail\"); });\napp.get(\"/a\", (req, res) => res.send(\"ok\"));\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "\"ok\"，因为中间件错误被忽略",
+      "无响应挂起连接",
+      "404，因为路由从未匹配",
+      "500 mid fail，转发错误中间件"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 把中间件 reject promise 转发错误链。四参数处理函数捕获并发 500 错误消息。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "practical",
+    "question": "无 token 头时 GET /admin 发什么？\n\n```\napp.use(\"/admin\", (req, res, next) => {\n  if (!req.get(\"x-token\")) return res.status(401).send(\"no token\");\n  next();\n});\napp.get(\"/admin\", (req, res) => res.send(\"secret\"));\n```",
+    "options": [
+      "401 no token，路由处理函数从不运行",
+      "\"secret\"，因为认证在路由后跑",
+      "403 forbidden，因为令牌映射权限",
+      "200 空正文"
+    ],
+    "correctIndex": 0,
+    "explanation": "守卫中间件在路由前运行，不调 next 以 401 结束响应。控制永不到 secret 处理函数。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "practical",
+    "question": "GET /x 时日志行按何序写？\n\n```\napp.use((req, res, next) => { console.log(\"a\"); next(); }, (req, res, next) => { console.log(\"b\"); next(); });\napp.get(\"/x\", (req, res) => res.send(\"done\"));\n```",
+    "options": [
+      "先 b 后 a，因为函数逆序运行",
+      "先 a 后 b，按参数注册序",
+      "只有 b，因为后函数取代先",
+      "无日志，因为发送早结束链"
+    ],
+    "correctIndex": 1,
+    "explanation": "一 use 调用多函数按序注册。首记日志调 next，后者然后记日志，路由响应前。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "practical",
+    "question": "此装饰中间件下 GET /me 发什么？\n\n```\napp.use((req, res, next) => { req.user = { name: \"Ada\" }; next(); });\napp.get(\"/me\", (req, res) => res.send(req.user.name));\n```",
+    "options": [
+      "undefined，因为 req 属性不留",
+      "TypeError，因为 req 冻结",
+      "\"Ada\"，从上游加属性读",
+      "空正文，因为 user 需 session"
+    ],
+    "correctIndex": 2,
+    "explanation": "同一请求对象穿每层，中间件加属性在处理函数可见并发送 Ada。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "practical",
+    "question": "中间件先结束响应时 GET /page 收什么？\n\n```\napp.use((req, res) => res.send(\"cached\"));\napp.get(\"/page\", (req, res) => res.send(\"fresh\"));\n```",
+    "options": [
+      "\"fresh\"，因为路由总优先",
+      "两正文拼接",
+      "500，因为中间件不能发",
+      "\"cached\"，路由处理函数不可达"
+    ],
+    "correctIndex": 3,
+    "explanation": "此中间件发响应从不调 next，后层路由完全跳过。每匹配请求收 cached。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "practical",
+    "question": "此跳过中间件下 GET /public/doc 发什么？\n\n```\napp.use((req, res, next) => {\n  if (req.path.startsWith(\"/public\")) return next();\n  res.status(401).send(\"blocked\");\n});\napp.get(\"/public/doc\", (req, res) => res.send(\"doc\"));\n```",
+    "options": [
+      "\"doc\"，因为中间件对公共路径调 next()",
+      "401 blocked，因为中间件先运行",
+      "404，因为无路由 next() 丢路径",
+      "重定向 /public"
+    ],
+    "correctIndex": 0,
+    "explanation": "公共路径中间件以 next() 委托而非结束响应。路由然后匹配发文档。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "practical",
+    "question": "此解析器下 POST text/plain 正文 hello 时 req.body 是什么？\n\n```\napp.use(express.text());\napp.post(\"/echo\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "解析为 JSON 对象",
+      "\"string:hello\"，因为 text() 留解码字符串",
+      "须 toString() 的 Buffer",
+      "undefined，因为 text() 只读 GET 正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "express.text 把匹配正文解成 req.body 上字符串。处理函数因此报告字符串类型后跟 hello 载荷。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 931,
+    "type": "practical",
+    "question": "此挂载中间件下 GET /api/items 记什么？\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(req.originalUrl, \"|\", req.url); next(); });\n```",
+    "options": [
+      "\"/items | /items\"",
+      "\"/api/items | /api/items\"",
+      "\"/api/items | /items\"，originalUrl 留前缀",
+      "\"undefined | /items\""
+    ],
+    "correctIndex": 2,
+    "explanation": "req.originalUrl 保留完整传入 URL，req.url 对下游层去 /api 挂载前缀。日志显两者。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "mounting"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "practical",
+    "question": "启用 trust proxy 且 X-Forwarded-For: 203.0.113.9, 10.0.0.1 时 GET /ips 发什么？\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ips\", (req, res) => res.send(req.ips.join(\",\")));\n```",
+    "options": [
+      "仅直接代理地址",
+      "空字符串，因为 ips 需解析器",
+      "\"10.0.0.1,203.0.113.9\"，逆序",
+      "\"203.0.113.9,10.0.0.1\"，转发链按序"
+    ],
+    "correctIndex": 3,
+    "explanation": "信任代理让 Express 把 X-Forwarded-For 解析进 ips 数组。join 它复现以原始客户端起的链。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "practical",
+    "question": "Content-Type application/json 的 POST 下此处理函数发什么？\n\n```\napp.post(\"/in\", (req, res) => res.send(req.is(\"json\") ? \"json body\" : \"other\"));\n```",
+    "options": [
+      "\"json body\"，因为 Content-Type 匹配 json",
+      "\"other\"，因为 is() 读已解析正文",
+      "400，因为 is() 对 POST 抛错",
+      "正文 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "json 简写展开为对 Content-Type 头的 application/json 比较。匹配使 req.is 为真，json body 分支运行。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "practical",
+    "question": "Accept-Language: de, fr;q=0.8 时处理函数发什么？\n\n```\napp.get(\"/lang\", (req, res) => res.send(req.acceptsLanguages([\"fr\", \"en\"]) || \"none\"));\n```",
+    "options": [
+      "\"none\"，因为 de 首选但不支持",
+      "\"fr\"，头中最佳支持匹配",
+      "\"en\"，首支持兜底",
+      "原始头 de, fr;q=0.8"
+    ],
+    "correctIndex": 1,
+    "explanation": "协商按头质量序考虑支持语言。de 不支持，所以 q 0.8 的 fr 是最佳支持匹配，胜缺席 en。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "practical",
+    "question": "客户端发 Referer: https://a.example/form 时 GET /from 发什么？\n\n```\napp.get(\"/from\", (req, res) => res.send(req.get(\"Referrer\") || \"direct\"));\n```",
+    "options": [
+      "\"direct\"，因为拼写不同",
+      "空正文",
+      "\"https://a.example/form\"，因为 Referrer 别名 Referer",
+      "头查找 500"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.get 把 Referrer 当规范 Referer 头别名。正确拼写查找因此找到浏览器实际发的值。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "practical",
+    "question": "可信 TLS 代理后带 X-Forwarded-Proto: https 时 GET /s 发什么？\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/s\", (req, res) => res.send(String(req.secure) + \":\" + req.protocol));\n```",
+    "options": [
+      "\"false:http\"，因为套接字明文 HTTP",
+      "\"false:https\"，不一致对",
+      "500，因为 secure 需证书",
+      "\"true:https\"，取自转发 proto"
+    ],
+    "correctIndex": 3,
+    "explanation": "一可信代理跳时 Express 信 X-Forwarded-Proto，有效协议 https，本请求 req.secure 报 true。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "practical",
+    "question": "Host: example.com:8443 时 GET /h 发什么？\n\n```\napp.get(\"/h\", (req, res) => res.send(req.hostname));\n```",
+    "options": [
+      "\"example.com\"，去端口",
+      "\"example.com:8443\"",
+      "\"8443\"",
+      "套接字远程地址"
+    ],
+    "correctIndex": 0,
+    "explanation": "hostname 解析 Host 头并去掉任何端口后缀。处理函数因此尽管显式 8443 端口只发 example.com。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "practical",
+    "question": "GET /a%20b?x=1 时 req.path 发什么？\n\n```\napp.get(\"/a b\", (req, res) => res.send(req.path));\n```",
+    "options": [
+      "\"/a b?x=1\"，含查询字符串",
+      "\"/a%20b\"，无查询原始 pathname",
+      "\"/a b\"，完全解码无查询",
+      "空字符串，因为路径已编码"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.path 是当前 URL pathname 部分，不含查询。百分号编码在此原始形态保留。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "practical",
+    "question": "DELETE 请求时此处理函数发什么？\n\n```\napp.delete(\"/thing\", (req, res) => res.send(req.method));\n```",
+    "options": [
+      "小写 \"delete\"",
+      "undefined，因为 method 需 app.all",
+      "\"DELETE\"，请求行方法",
+      "路由路径 /thing"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.method 公开请求原样发送的大写 HTTP 动词。DELETE 处理函数因此回 DELETE 给客户端。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "routing"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "practical",
+    "question": "客户端未供 x-token 头时 GET /hdr 发什么？\n\n```\napp.get(\"/hdr\", (req, res) => res.send(req.get(\"x-token\") || \"missing\"));\n```",
+    "options": [
+      "字符串 \"undefined\"",
+      "空 200 正文",
+      "req.get 的 500 错误",
+      "\"missing\"，因为查找返回 undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "缺头读为 undefined，假值。兜底表达式因此发字面 missing 响应。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  }
+,
+  {
+    "id": 941,
+    "type": "practical",
+    "question": "GET /o 发何种内容类型与正文？\n\n```\napp.get(\"/o\", (req, res) => res.send({ ok: true }));\n```",
+    "options": [
+      "application/json 正文 {\"ok\":true}",
+      "text/html 正文 [object Object]",
+      "application/octet-stream 原始字节",
+      "500，因为 send 需字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象参数委托 res.send 的 JSON 路径。响应带 JSON 内容类型和序列化对象作正文。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "practical",
+    "question": "此 Buffer 时 GET /bin 发什么？\n\n```\napp.get(\"/bin\", (req, res) => res.send(Buffer.from([1, 2, 3])));\n```",
+    "options": [
+      "text/html 文本 1,2,3",
+      "application/octet-stream 三原始字节",
+      "JSON [1,2,3]",
+      "空正文，因为 Buffer 是对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buffer 以默认 octet-stream 类型作二进制发。三字节原样到客户端，而非 JSON 数组。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "practical",
+    "question": "GET /j?callback=fn 收何正文？\n\n```\napp.get(\"/j\", (req, res) => res.jsonp({ ok: true }));\n```",
+    "options": [
+      "{\"ok\":true} 带 JSON 内容类型",
+      "命名 fn 的重定向 Location 头",
+      "fn({\"ok\":true}) 作 JavaScript",
+      "空正文，因为此处不知 callback"
+    ],
+    "correctIndex": 2,
+    "explanation": "jsonp 读 callback 查询参数并包载荷至其调用。正文因此 fn 后跟括号中 JSON。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json",
+      "query"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "practical",
+    "question": "此处理函数时 GET /report 带何处置头？\n\n```\napp.get(\"/report\", (req, res) => res.download(\"/data/report.csv\"));\n```",
+    "options": [
+      "inline，CSV 页内渲染",
+      "根本无处置头",
+      "重定向 /data/report.csv",
+      "attachment 带文件名 report.csv，提示保存"
+    ],
+    "correctIndex": 3,
+    "explanation": "download 设含 basename 的 Content-Disposition attachment。浏览器因此保存 CSV 而非尝试显示它。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "practical",
+    "question": "Accept: application/json 请求在此收什么？\n\n```\napp.get(\"/item\", (req, res) => {\n  res.format({\n    \"application/json\": () => res.json({ id: 1 }),\n    \"text/html\": () => res.send(\"<p>1</p>\"),\n  });\n});\n```",
+    "options": [
+      "JSON 分支正文 {\"id\":1}",
+      "HTML 分支，因为它列第二",
+      "format() 的 406 Not Acceptable",
+      "两正文拼接"
+    ],
+    "correctIndex": 0,
+    "explanation": "format() 把 Accept 头对所供键协商。application/json 匹配首 callback，它以 JSON 正文回答。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "practical",
+    "question": "同处理函数设头后 GET /t 发什么？\n\n```\napp.get(\"/t\", (req, res) => { res.set(\"X-Token\", \"abc\"); res.send(res.get(\"x-token\")); });\n```",
+    "options": [
+      "undefined，因为 get 读请求头",
+      "\"abc\"，从响应头读回",
+      "500，因为头已设",
+      "改发客户端 x-token 请求头"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.set 把值存发出响应，res.get 大小写不敏感读回。处理函数以 abc 作正文发。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "practical",
+    "question": "这两调用产生何 Vary 头？\n\n```\napp.get(\"/v\", (req, res) => { res.vary(\"Accept\"); res.vary(\"Accept-Encoding\"); res.send(\"x\"); });\n```",
+    "options": [
+      "只有 Accept-Encoding，第二调用覆盖",
+      "Accept-Encoding, Accept 逆序",
+      "Accept, Accept-Encoding，vary() 累积",
+      "重复 Accept 值"
+    ],
+    "correctIndex": 2,
+    "explanation": "每 vary() 调用把其字段加入现有 Vary 集不替换。最终头列 Accept 与 Accept-Encoding 两者。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "practical",
+    "question": "此处理函数中 GET /h 报告什么？\n\n```\napp.get(\"/h\", (req, res) => {\n  const before = res.headersSent;\n  res.send(\"body\");\n  console.log(before);\n});\n```",
+    "options": [
+      "true，因为 send 在读前已排队",
+      "undefined，因为 headersSent 仅响应",
+      "抛错，因为 headersSent 只读",
+      "false，发任何头前捕获"
+    ],
+    "correctIndex": 3,
+    "explanation": "该标志在 send() 刷新任何东西前捕获，那刻仍 false。只有头真正写出后变 true。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "practical",
+    "question": "请求带 Referer https://a.example/form 到来。res.redirect(\"back\") 做什么？\n\n```\napp.get(\"/again\", (req, res) => res.redirect(\"back\"));\n```",
+    "options": [
+      "302 重定向到 Referer URL",
+      "重定向 /，因为 back 需路由名",
+      "200 发前页正文",
+      "抛错，因为 back 不是路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "back 目标有 Referer 时经 Referer 头解析。这里 302 Location 指回 https://a.example/form。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "practical",
+    "question": "GET /gone 收何状态与正文？\n\n```\napp.get(\"/gone\", (req, res) => res.sendStatus(404));\n```",
+    "options": [
+      "404 空正文",
+      "404 文本 Not Found",
+      "200 文本 Not Found",
+      "404 JSON 错误对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "sendStatus 设状态码并以原因短语作纯文本正文。客户端因此见状态 404 和 Not Found 文本。",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  }
+,
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "一 router 挂两次时 GET /b/x 发什么？\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(\"/a\", r);\napp.use(\"/b\", r);\n```",
+    "options": [
+      "404，因为 router 被 /a 消耗",
+      "\"a/x\"，首挂载前缀",
+      "\"x\"，经第二挂载分发",
+      "重复挂载启动错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载在各前缀注册同一 router 中间件不消耗它。/b 挂载因此匹配 router 内 /x 并发 x。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "router 无匹配路由时 GET /api/other 发什么？\n\n```\nconst r = express.Router();\nr.get(\"/known\", (req, res) => res.send(\"known\"));\napp.use(\"/api\", r);\napp.use(\"/api/other\", (req, res) => res.send(\"app fallback\"));\n```",
+    "options": [
+      "Express 404，因为前缀匹配 router",
+      "\"known\"，唯一 router 路由",
+      "未匹配挂载 500",
+      "\"app fallback\"，router 穿过后"
+    ],
+    "correctIndex": 3,
+    "explanation": "无匹配 router 路由时控制回挂载后 app 栈。后 /api/other 层然后处理请求。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "此链式 router 路由下 POST /items 发什么？\n\n```\nconst r = express.Router();\nr.route(\"/items\").get((req, res) => res.send(\"list\")).post((req, res) => res.send(\"made\"));\napp.use(\"/api\", r);\n```",
+    "options": [
+      "\"made\"，来自 route 对象 post 动词",
+      "\"list\"，因为 get 先链",
+      "404，因为 route() 只支持 GET",
+      "router 405"
+    ],
+    "correctIndex": 0,
+    "explanation": "route() 为 /items 建一 Route，链式在其上注册动词。POST 因此分发到 /api 挂载后 post 处理函数。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "哪些请求触发此 router param callback？\n\n```\nconst r = express.Router();\nr.param(\"id\", (req, res, next, id) => { req.seenId = id; next(); });\nr.get(\"/users/:id\", (req, res) => res.send(req.seenId));\nr.get(\"/teams/:name\", (req, res) => res.send(\"team\"));\napp.use(r);\n```",
+    "options": [
+      "两路由，因为 param callback 注册即全局",
+      "只有 /users/:id，含 id 参数的 router 路由",
+      "都无，因为 param 需 app 非 router",
+      "仅路由注册时启动"
+    ],
+    "correctIndex": 1,
+    "explanation": "router.param 在同 router 内声明 :id 的匹配路由前发。teams 路由用 :name，callback 从不为它运行。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "params"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "无路径 router 挂载时 GET /x 发什么？\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"root x\"));\napp.use(r);\n```",
+    "options": [
+      "404，因为需要前缀",
+      "\"x\"，来自去前缀",
+      "\"root x\"，挂在根前缀",
+      "重定向 /x"
+    ],
+    "correctIndex": 2,
+    "explanation": "无路径挂载把 router 放 /，其 /x 路由匹配完整请求路径发 root x。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "router 无错误处理函数时 GET /api/boom 由何回答？\n\n```\nconst r = express.Router();\nr.get(\"/boom\", (req, res, next) => next(new Error(\"boom\")));\napp.use(\"/api\", r);\napp.use((err, req, res, next) => res.status(500).send(\"app caught\"));\n```",
+    "options": [
+      "只有默认 Express 错误页",
+      "404，因为 router 错误被吞",
+      "router boom 处理函数再运行",
+      "500 app caught，来自挂载后 app 错误中间件"
+    ],
+    "correctIndex": 3,
+    "explanation": "错误经其挂载层退出 router 进 app 栈。挂载后 app 四参数处理函数捕获并发 app caught。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "此 router 本地守卫下 GET /panel 发什么？\n\n```\nconst r = express.Router();\nr.use(\"/admin\", (req, res, next) => { req.area = \"admin\"; next(); });\nr.get(\"/admin/panel\", (req, res) => res.send(req.area));\nr.get(\"/panel\", (req, res) => res.send(req.area || \"none\"));\n```",
+    "options": [
+      "\"none\"，因为守卫只匹配 /admin 子路径",
+      "\"admin\"，因为 router 中间件适用全路由",
+      "undefined 作空正文发",
+      "守卫 401"
+    ],
+    "correctIndex": 0,
+    "explanation": "守卫挂在 router 内 /admin，所以 /panel 绕它。req.area 从不设，发兜底 none。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "大小写敏感 router 下 GET /Users 收什么？\n\n```\nconst r = express.Router({ caseSensitive: true });\nr.get(\"/users\", (req, res) => res.send(\"users\"));\napp.use(\"/api\", r);\napp.use((req, res) => res.status(404).send(\"missing\"));\n```",
+    "options": [
+      "\"users\"，因为 router 忽略大小写选项",
+      "404 missing，因为 /Users 大小写不同",
+      "301 重定向 /users",
+      "不合层 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "caseSensitive router 选项让本 router 内层匹配大小写敏感。/Users 因此错过路由穿到 404 处理函数。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "两顺序资源 router 下 GET /api/posts 发什么？\n\n```\nconst users = express.Router();\nusers.get(\"/users\", (req, res) => res.send(\"users\"));\nconst posts = express.Router();\nposts.get(\"/posts\", (req, res) => res.send(\"posts\"));\napp.use(\"/api\", users, posts);\n```",
+    "options": [
+      "404，因为前缀后只许一 router",
+      "\"users\"，来自首挂载 router",
+      "\"posts\"，穿 users router 进 posts",
+      "多 router 启动错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "两 router 按序在 /api 注册为中间件。users router 找不到 /posts 路由，把控制传 posts router，它回答。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "挂载 router 内 GET /api/x 从何发？\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(req.baseUrl + \" \" + req.url));\napp.use(\"/api\", r);\n```",
+    "options": [
+      "\"/api/x /api/x\"",
+      "\" /api/x\" baseUrl 空",
+      "\"/x /api\" 逆序",
+      "\"/api /x\"，前缀在 baseUrl，剩余在 url"
+    ],
+    "correctIndex": 3,
+    "explanation": "router 内 req.baseUrl 记录 /api 挂载前缀，req.url 去至剩余。拼接复现原始路径。",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "两链错误处理函数下 GET /x 发什么？\n\n```\napp.get(\"/x\", (req, res, next) => next(new Error(\"first fail\")));\napp.use((err, req, res, next) => next(err));\napp.use((err, req, res, next) => res.status(500).send(\"second handled\"));\n```",
+    "options": [
+      "500 second handled，首错误处理函数委托后",
+      "500 first fail，仅来自抛消息",
+      "404，因为委托丢错误",
+      "挂起，因为两错误处理函数冲突"
+    ],
+    "correctIndex": 0,
+    "explanation": "首错误处理函数调 next(err)，推进下一四参数层。第二处理函数以自身消息结束响应。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "此带码错误且无自定义处理函数时 GET /admin 发何状态？\n\n```\napp.get(\"/admin\", (req, res, next) => { const e = new Error(\"no\"); e.status = 403; next(e); });\n```",
+    "options": [
+      "500，因为只有自定义处理函数读 status",
+      "403，因为内置处理函数尊 err.status",
+      "404，因为无路由匹配错误",
+      "200 空正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "无自定义错误中间件时内置最终处理函数运行并取错误上附状态。响应因此用 403。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "首错误处理函数抛新错误时 GET /x 由何回答？\n\n```\napp.get(\"/x\", (req, res, next) => next(new Error(\"orig\")));\napp.use((err, req, res, next) => { throw new Error(\"handler fail\"); });\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "500 orig 来自首错误",
+      "只有内置堆栈页",
+      "500 handler fail 来自第二错误处理函数",
+      "失败处理函数 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "错误处理函数内抛错在该层造新错误。下一错误处理函数收 handler fail 并以其作正文发。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "中间件先抛错误时 GET /thing 发什么？\n\n```\napp.use((req, res, next) => next(Object.assign(new Error(\"blocked\"), { status: 401 })));\napp.get(\"/thing\", (req, res) => res.send(\"thing\"));\n```",
+    "options": [
+      "\"thing\"，因为路由在错误检查前跑",
+      "状态 200 \"blocked\"",
+      "404 因为路由静默跳过",
+      "401 来自用 err.status 的内置处理函数"
+    ],
+    "correctIndex": 3,
+    "explanation": "next(err) 跳普通层包括路由。无自定义错误处理函数时内置处理函数用附 401 状态。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "错误处理函数前 JSON 兜底时 GET /missing 发什么？\n\n```\napp.get(\"/here\", (req, res) => res.send(\"here\"));\napp.use((req, res, next) => next(Object.assign(new Error(\"missing\"), { status: 404 })));\napp.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.message }));\n```",
+    "options": [
+      "404 JSON {\"error\":\"missing\"}",
+      "Express HTML 404 页",
+      "500 带堆栈",
+      "\"here\"，因为兜底匹配每路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "兜底造 404 错误并转发。最终处理函数读 err.status 并序列化消息为 JSON。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "json"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "生产中此通用处理函数下 GET /db 发什么？\n\n```\napp.get(\"/db\", (req, res, next) => next(new Error(\"dsn leaked in message\")));\napp.use((err, req, res, next) => { console.error(err); res.status(500).send(\"server problem\"); });\n```",
+    "options": [
+      "500 带完整错误消息与堆栈",
+      "500 server problem，细节留服务器日志",
+      "404 server problem",
+      "200 带已记错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数服务端记详细错误，发通用客户端消息。客户端只知服务器问题发生。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "logging",
+      "security"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "router 本地错误处理函数时 GET /r/boom 发什么？\n\n```\nconst r = express.Router();\nr.get(\"/boom\", () => { throw new Error(\"router boom\"); });\nr.use((err, req, res, next) => res.status(500).send(\"router caught\"));\napp.use(\"/r\", r);\napp.use((err, req, res, next) => res.send(\"app caught\"));\n```",
+    "options": [
+      "\"app caught\"，因为 app 处理函数总胜",
+      "内置 Express 错误页",
+      "500 router caught，先在 router 内处理",
+      "404 因为抛错跳 router"
+    ],
+    "correctIndex": 2,
+    "explanation": "同步 throw 在 router 层进错误链。其本地四参数处理函数先遇并发 router caught。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "router"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "此处理函数下 GET /busy 发何状态？\n\n```\napp.get(\"/busy\", (req, res, next) => next(Object.assign(new Error(\"later\"), { status: 503 })));\napp.use((err, req, res, next) => res.set(\"Retry-After\", \"30\").status(err.status || 500).send(\"try later\"));\n```",
+    "options": [
+      "500，因为 Retry-After 覆盖状态",
+      "200 try later",
+      "404 try later",
+      "503 try later 带 Retry-After 头"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理函数链 Retry-After 头和取自 err.status 的状态。客户端见 503 try later 加重试指引。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "POST 带此解析器错误处理函数畸形 JSON 发来。由何响应？\n\n```\napp.use(express.json());\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"bad input\"));\n```",
+    "options": [
+      "400 bad input，来自到达处理函数的解析器错误",
+      "路由以空正文发 in",
+      "只有内置处理函数 500",
+      "挂起，因为解析器吞错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "畸形 JSON 使 express.json 转发带状态 400 的 SyntaxError。错误处理函数读该状态并发 bad input。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "处理函数委托前查 headersSent 时 GET /late 发什么？\n\n```\napp.get(\"/late\", (req, res, next) => next(new Error(\"late fail\")));\napp.use((err, req, res, next) => {\n  if (res.headersSent) return next(err);\n  res.status(500).send(\"handled early\");\n});\n```",
+    "options": [
+      "首响应后追加第二 500",
+      "500 handled early，因为头未发",
+      "404 handled early",
+      "空 200，因为 headersSent 短路"
+    ],
+    "correctIndex": 1,
+    "explanation": "错误处理函数运行时无头已写，所以 headersSent false。处理函数仍可设 500 正常发。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "GET /assets/app.css 服务哪个文件？\n\n```\napp.use(\"/assets\", express.static(path.join(__dirname, \"public\")));\n```",
+    "options": [
+      "public/assets/app.css",
+      "无文件，因为 static 不能挂路径",
+      "public/app.css，挂载前缀去后",
+      "项目根 app.css"
+    ],
+    "correctIndex": 2,
+    "explanation": "/assets 前缀在 serve-static 解析剩余前去掉。它因此在 public 根目录直接找 app.css。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "mounting"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "只有 page.html 存在时 GET /page 服务什么？\n\n```\napp.use(express.static(\"public\", { extensions: [\"html\"] }));\n```",
+    "options": [
+      "404，因为 /page 无扩展名",
+      "总重定向 /page.html",
+      "目录列表",
+      "经 extensions 兜底的 page.html"
+    ],
+    "correctIndex": 3,
+    "explanation": "extensions 选项以每所列后缀重试查找。/page 因此解析到静态根内 page.html。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "dotfiles 忽略且有兜底路由时 GET /.secret 由何回答？\n\n```\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\napp.get(\"/.secret\", (req, res) => res.send(\"fallback\"));\n```",
+    "options": [
+      "\"fallback\"，因为 ignore 当文件缺席行",
+      "serve-static 403",
+      "public/.secret 内容",
+      "404 无兜底咨询"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore 让静态层把请求向后传而非拒绝。后路由因此处理 /.secret 并发 fallback。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "此 setHeaders 钩子下 GET /app.js 带何头？\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"X-Static\", \"yes\") }));\n```",
+    "options": [
+      "只有 X-Static，取代全部默认",
+      "X-Static: yes 随正常静态头",
+      "无头，因为 setHeaders 取代服务",
+      "仅 POST 请求 X-Static"
+    ],
+    "correctIndex": 1,
+    "explanation": "setHeaders 每服务文件加应用头，不禁用 serve-static 默认。响应保留通常缓存头加 X-Static。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "response",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "etag 禁用时 GET /app.css 缺什么？\n\n```\napp.use(express.static(\"public\", { etag: false }));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Length",
+      "ETag 验证符头",
+      "文件正文本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "设 etag false 压制服务文件验证符生成。正文和内容头仍发，只是无 ETag。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "匹配文件存在时 POST /style.css 由何处理？\n\n```\napp.use(express.static(\"public\"));\napp.post(\"/style.css\", (req, res) => res.send(\"posted\"));\n```",
+    "options": [
+      "静态文件，因为文件每方法胜",
+      "serve-static 405",
+      "静态空响应",
+      "POST 路由，因为 static 只服务 GET HEAD"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static 忽略 POST 穿过。后同路径 POST 路由因此运行发 posted。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "routing"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "文件 public/exists 存在。GET /exists 发什么？\n\n```\napp.use(express.static(\"public\"));\napp.get(\"/exists\", (req, res) => res.send(\"route\"));\n```",
+    "options": [
+      "文件内容，因为 static 先注册并响应",
+      "\"route\"，因为显式路由胜文件",
+      "路由文件各半",
+      "404，因为文件路由碰撞"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态中间件先运行，文件匹配时结束响应。文件存在时同路径后路由被遮。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "这里 GET /app.css 带何 Cache-Control？\n\n```\napp.use(express.static(\"public\", { maxAge: 0 }));\n```",
+    "options": [
+      "max-age=31536000 immutable",
+      "max-age=0，要求再验证",
+      "无缓存头",
+      "默认覆盖 max-age=3600"
+    ],
+    "correctIndex": 1,
+    "explanation": "maxAge 选项作 max-age 发出。零标响应立即陈旧，缓存复用前须再验证。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "public/docs/index.html 存在时 GET /docs（无尾斜杠）收什么？\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "直接 200 index 文件",
+      "404，因为路径非目录请求",
+      "重定向 /docs/，后继请求 index",
+      "目录列表"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认重定向选项把无尾斜杠目录请求发斜杠形式。index 内相对链接因此正确解析。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "public 无此文件时 GET /dynamic 由何回答？\n\n```\napp.use(express.static(\"public\"));\napp.get(\"/dynamic\", (req, res) => res.send(\"dynamic\"));\n```",
+    "options": [
+      "serve-static 404，默认禁穿过",
+      "空 200 正文",
+      "public 的 index.html",
+      "\"dynamic\"，因为静态默认未命中穿过"
+    ],
+    "correctIndex": 3,
+    "explanation": "默认穿过让未匹配请求继续后层。动态路由然后匹配并发其响应。",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  }
+,
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "类型检查下 GET /user/42 发什么？\n\n```\napp.get(\"/user/:id\", (req, res) => res.send(typeof req.params.id));\n```",
+    "options": [
+      "\"string\"，因为捕获是文本",
+      "\"number\"，因为 42 似数字",
+      "\"undefined\"，因为 params 需解析",
+      "\"object\"，因为 params 是对象"
+    ],
+    "correctIndex": 0,
+    "explanation": "捕获片段不论内容都以字符串到达。typeof 检查因此对 42 捕获报 string。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "GET /a/1/b/2 发何 JSON？\n\n```\napp.get(\"/a/:x/b/:y\", (req, res) => res.json(req.params));\n```",
+    "options": [
+      "{\"x\":\"1\"} 只有首参数",
+      "{\"x\":\"1\",\"y\":\"2\"} 两命名捕获全",
+      "{\"0\":\"1\",\"1\":\"2\"} 位置式",
+      "数组 [\"1\",\"2\"]"
+    ],
+    "correctIndex": 1,
+    "explanation": "模式每命名片段成一键。处理函数序列化 x 与 y 及其捕获字符串值两者。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing",
+      "json"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "此可选片段下 GET /user 发什么？\n\n```\napp.get(\"/user/{:id}\", (req, res) => res.send(req.params.id || \"anonymous\"));\n```",
+    "options": [
+      "404 因为片段缺席",
+      "空正文",
+      "\"anonymous\"，因为可选 id undefined",
+      "字符串 \"undefined\""
+    ],
+    "correctIndex": 2,
+    "explanation": "花括号片段可全省略，留 params.id undefined。兜底表达式因此发 anonymous。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "通配符下 GET /files/x/y/z.txt 发什么？\n\n```\napp.get(\"/files/*splat\", (req, res) => res.send(req.params.splat));\n```",
+    "options": [
+      "\"z.txt\"，仅最后片段",
+      "\"*.txt\"，未匹配尾模式",
+      "undefined",
+      "\"x/y/z.txt\"，/files/ 后全剩余"
+    ],
+    "correctIndex": 3,
+    "explanation": "命名通配符捕获含斜杠整个剩余。此 URL 剩余是 x/y/z.txt。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "捕获词下 GET /q/a+b 发什么？\n\n```\napp.get(\"/q/:term\", (req, res) => res.send(req.params.term));\n```",
+    "options": [
+      "\"a+b\"，路径保留字面加号",
+      "\"a b\"，加号解空格",
+      "加号字符 400",
+      "空词"
+    ],
+    "correctIndex": 0,
+    "explanation": "加号解码适用表单和查询数据，非路径片段。捕获词因此保留加号完好。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "GET /user/7?id=99 时 params 发什么？\n\n```\napp.get(\"/user/:id\", (req, res) => res.send(req.params.id + \"/\" + req.query.id));\n```",
+    "options": [
+      "\"99/7\"，因为 query 覆盖路径",
+      "\"7/99\"，每来源自有对象",
+      "\"7/7\"，参数复制",
+      "undefined/99"
+    ],
+    "correctIndex": 1,
+    "explanation": "路径与查询值即同名也在单独请求对象。处理函数打印路径捕获 7 后跟查询值 99。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "query"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "此实体守卫 param callback 下 GET /item/404 发什么？\n\n```\nconst items = { 1: \"pen\" };\napp.param(\"id\", (req, res, next, id) => {\n  if (!items[id]) return res.status(404).send(\"no item\");\n  next();\n});\napp.get(\"/item/:id\", (req, res) => res.send(items[req.params.id]));\n```",
+    "options": [
+      "200 正文 undefined 来自处理函数",
+      "缺键 500",
+      "404 no item，处理函数从不运行",
+      "兜底查找 \"pen\""
+    ],
+    "correctIndex": 2,
+    "explanation": "param callback 调 next 前响应拒绝未知 id。该请求处理函数全跳过。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "param callback 转换后 GET /n/21 发何 JSON？\n\n```\napp.param(\"id\", (req, res, next, id) => { req.doubled = Number(id) * 2; next(); });\napp.get(\"/n/:id\", (req, res) => res.json({ doubled: req.doubled, type: typeof req.doubled }));\n```",
+    "options": [
+      "{\"doubled\":\"42\",\"type\":\"string\"}",
+      "{\"doubled\":null,\"type\":\"object\"}",
+      "500，因为 param callback 不能存数字",
+      "{\"doubled\":42,\"type\":\"number\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "callback 用 Number 转字符串捕获并把结果存 req。处理函数然后序列化数字 42 类型 number。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "json"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "子启用 mergeParams 时 GET /org/9/todos 发什么？\n\n```\nconst child = express.Router({ mergeParams: true });\nchild.get(\"/todos\", (req, res) => res.send(req.params.orgId));\napp.use(\"/org/:orgId\", child);\n```",
+    "options": [
+      "\"9\"，继承自挂载路径参数",
+      "undefined，因为父 params 从不继承",
+      "404 因为子无 orgId 路由",
+      "完整路径 /org/9/todos"
+    ],
+    "correctIndex": 0,
+    "explanation": "mergeParams true 把挂载路径捕获参数带入子 router。处理函数因此见 orgId 为 9。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "数字约束捕获下 GET /n/007 发什么？\n\n```\napp.get(\"/n/:id(\\d+)\", (req, res) => res.send(req.params.id));\n```",
+    "options": [
+      "\"7\"，数字归一",
+      "\"007\"，原样保留捕获文本",
+      "404 因为前导零无效",
+      "空正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "数字约束匹配，Express 存原始片段文本。前导零存活，因为不做数值转换。",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  }
+,
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "默认解析器下 GET /s?a[b][c]=1 发何 JSON？\n\n```\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "{\"a[b][c]\":\"1\"} 一扁平键",
+      "{} 因为深键被丢",
+      "{\"a\":{\"b\":{\"c\":\"1\"}}} 按括号嵌套",
+      "[\"1\"] 数组"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认 extended qs 解析器从方括号记法建嵌套对象。值落三层深为字符串 1。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "GET /s?tags[]=a&tags[]=b 从拼接值发什么？\n\n```\napp.get(\"/s\", (req, res) => res.send((req.query.tags || []).join(\"-\")));\n```",
+    "options": [
+      "\"a\" 只保留最后一个 tags",
+      "空字符串，因为 tags 此处扁平",
+      "TypeError，因为 join 需正文",
+      "\"a-b\" 从两括号值收集"
+    ],
+    "correctIndex": 3,
+    "explanation": "空括号把值累积进 tags 下数组。join 该数组为两提交值产生 a-b。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "自定义解析函数下 GET /s?x=9 发什么？\n\n```\napp.set(\"query parser\", () => ({ fixed: 1 }));\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "{\"fixed\":1} 自定义解析器返回",
+      "{\"x\":\"9\"} 来自真实查询串",
+      "{} 因为自定义解析器禁用 query",
+      "函数解析器启动错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "函数查询解析器完全取代内置解析，其返回值成 req.query。处理函数因此序列化固定对象。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "GET /s?page=2 从类型与值发什么？\n\n```\napp.get(\"/s\", (req, res) => res.send(typeof req.query.page + \":\" + req.query.page));\n```",
+    "options": [
+      "\"number:2\"",
+      "\"string:2\"，因为查询值是文本",
+      "\"undefined:2\"",
+      "\"object:2\""
+    ],
+    "correctIndex": 1,
+    "explanation": "解析器标量产字符串，所以文本似数字 typeof 仍报 string。处理函数然后打印 string:2。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "无查询串时 GET /s 发何 JSON？\n\n```\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "null",
+      "空字符串",
+      "{} 空对象",
+      "500 因为 query undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 在 URL 无查询串时仍公开对象。序列化它得空对象 {} 而非 null。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "严格检查下 GET /s?active=true 发什么？\n\n```\napp.get(\"/s\", (req, res) => res.send(req.query.active === true ? \"bool\" : typeof req.query.active));\n```",
+    "options": [
+      "\"bool\"，因为 true 解析为布尔",
+      "\"undefined\"，因为布尔需正文",
+      "解析器 400",
+      "\"string\"，因为值保持文本"
+    ],
+    "correctIndex": 3,
+    "explanation": "文本 true 不强制转布尔，严格比较失败。typeof 分支因此报 string 代替。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "GET /s?q=node&q=express 从数组长发什么？\n\n```\napp.get(\"/s\", (req, res) => res.send(String(req.query.q.length) + \":\" + req.query.q[1]));\n```",
+    "options": [
+      "\"2:express\"，两收集字符串值",
+      "\"5:express\"，单字符串 node 长",
+      "\"1:express\"，只保留最后",
+      "TypeError，因为 q 不可索引"
+    ],
+    "correctIndex": 0,
+    "explanation": "重复 q 把两值收成长度二数组。索引 1 是第二次提交 express。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "简单解析器下 GET /s?a=1&a=2 发什么？\n\n```\napp.set(\"query parser\", \"simple\");\napp.get(\"/s\", (req, res) => res.send(Array.isArray(req.query.a) ? req.query.a.join(\"+\") : req.query.a));\n```",
+    "options": [
+      "\"1\"，只保留首值",
+      "\"1+2\"，querystring 也把重复收成数组",
+      "嵌套对象",
+      "空正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node querystring 像 qs 一样把重复键收成数组，主要在括号嵌套不同。join 因此得 1+2。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "POST /s?q=fromurl 携 JSON 正文 {\"q\":\"frombody\"} 时此处理函数发什么？\n\n```\napp.use(express.json());\napp.post(\"/s\", (req, res) => res.send(req.query.q + \"/\" + req.body.q));\n```",
+    "options": [
+      "\"frombody/frombody\" 从正文合并",
+      "\"fromurl/fromurl\"",
+      "\"fromurl/frombody\"，query 与正文分开",
+      "undefined 值因为基础冲突"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.query 从 URL 解析，req.body 来自 JSON 解析器。拼接它们显 fromurl 先，frombody 后。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "简单解析器下 GET /s?user[name]=Ada 发什么？\n\n```\napp.set(\"query parser\", \"simple\");\napp.get(\"/s\", (req, res) => res.send(req.query[\"user[name]\"] || \"flat missing\"));\n```",
+    "options": [
+      "\"Ada\"，仅键嵌套后",
+      "\"flat missing\"，因为 simple 丢方括号",
+      "对象打印 [object Object]",
+      "\"Ada\"，保留字面扁平键 user[name]"
+    ],
+    "correctIndex": 3,
+    "explanation": "简单解析器不解释括号，完整键 user[name] 持值。读该字面键返回 Ada。",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  }
+,
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "路由在解析器前注册时 JSON POST 发什么？\n\n```\napp.post(\"/in\", (req, res) => res.send(typeof req.body));\napp.use(express.json());\n```",
+    "options": [
+      "\"undefined\"，因为路由在解析器前跑",
+      "\"object\" 带已解析 JSON 字段",
+      "400 语法错误",
+      "原始 JSON 字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由在解析器层到达前响应，req.body 从未填充。typeof 因此报 undefined。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "25 字节 JSON 正文贴到 10 字节限额时错误状态变何？\n\n```\napp.use(express.json({ limit: \"10b\" }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"too big\"));\n```",
+    "options": [
+      "200 in，截至 10 字节",
+      "413 too big，来自解析器限额错误",
+      "400 too big",
+      "500 too big 因为限额是服务器错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "解析器字节超限时中止并转发 413 错误。处理函数读 err.status 以该码答 too big。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "Content-Type application/vnd.api+json 且此解析器 POST 时 req.body.a 是什么？\n\n```\napp.use(express.json({ type: \"application/vnd.api+json\" }));\napp.post(\"/in\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined，因为只有 application/json 解析",
+      "原始正文字符串",
+      "\"1\" 供应商类型下解析为 JSON",
+      "415 Unsupported Media Type 错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "type 选项重定义 JSON 解析器接受哪种内容类型。供应商类型因此解析，body.a 读 1 的字符串形态。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "客户端贴 gzip 压缩 JSON 正文 {\"a\":5} 带 Content-Encoding gzip 时处理函数读什么？\n\n```\napp.use(express.json());\napp.post(\"/in\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined 因为 gzip 字节不是 JSON 文本",
+      "压缩字节语法错误 400",
+      "压缩长为数字",
+      "\"5\"，解析前自动胀回"
+    ],
+    "correctIndex": 3,
+    "explanation": "body-parser 默认解析前胀 gzip 载荷。处理函数因此见解压对象 a 等于 5。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "performance"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "verify 抛错时 JSON POST 由何回答？\n\n```\napp.use(express.json({ verify: () => { throw new Error(\"bad signature\"); } }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
+    "options": [
+      "错误处理函数 400 bad signature",
+      "200 in，因为 verify 错误被忽略",
+      "verify 钩子 413",
+      "待路由处理挂起"
+    ],
+    "correctIndex": 0,
+    "explanation": "verify 内异常像解析失败转发，跳路由。错误处理函数发 400 抛消息。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "此 reviver 下 {\"name\":\"ada\"} 时 req.body.name 变何？\n\n```\nconst reviver = (k, v) => (k === \"name\" ? String(v).toUpperCase() : v);\napp.use(express.json({ reviver }));\napp.post(\"/in\", (req, res) => res.send(req.body.name));\n```",
+    "options": [
+      "\"ada\" 不变",
+      "\"ADA\"，解析时 reviver 转换",
+      "undefined，因为 reviver 破解析",
+      "reviver 选项 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse 每成员调 reviver，name 分支把值大写。处理函数因此收 ADA。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "两解析器都注册时 POST text/plain 正文 hello 时 req.body 是什么？\n\n```\napp.use(express.json());\napp.use(express.text());\napp.post(\"/in\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "\"object:[object Object]\" 来自 JSON 解析器",
+      "undefined，因为首解析器消耗它",
+      "\"string:hello\" 来自 JSON 跳过后 text 解析器",
+      "415 错误因为类型冲突"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON 解析器不读流跳过 text/plain，留给 express.text。处理函数因此报 hello 文本字符串正文。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "raw 解析器下 POST 正文 abc 时此处理函数收什么？\n\n```\napp.use(express.raw({ type: \"*/*\" }));\napp.post(\"/in\", (req, res) => res.send(req.body.toString() + \":\" + req.body.length));\n```",
+    "options": [
+      "\"[object Object]:undefined\" 来自已解析对象",
+      "JSON 语法错误",
+      "undefined 因为 raw 需 multipart",
+      "\"abc:3\" 来自 Buffer 正文"
+    ],
+    "correctIndex": 3,
+    "explanation": "express.raw 把匹配正文留 Buffer。转它显 abc 载荷和三字节长。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "POST 带空格 JSON { \"a\" : 1 } 时 verify 见什么？\n\n```\nlet seen = 0;\napp.use(express.json({ verify: (req, res, buf) => { seen = buf.length; } }));\napp.post(\"/in\", (req, res) => res.send(String(seen)));\n```",
+    "options": [
+      "11，含空格原始缓冲字节数",
+      "0，因为 verify 在处理函数后跑",
+      "7，紧凑 JSON 长",
+      "字符串 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "verify 钩子解析前收未碰原始 buffer，含空格。该载荷 buffer 十一字节长。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "只有路径作用 JSON 解析器存在时 POST /form 怎样？\n\n```\napp.use(\"/api\", express.json());\napp.post(\"/form\", (req, res) => res.send(typeof req.body));\napp.post(\"/api/form\", (req, res) => res.send(typeof req.body));\n```",
+    "options": [
+      "两处理 typeof object，解析器全 app 适用",
+      "/form 处理函数无已解析正文运行，/api/form 已解析",
+      "两处理都 undefined 因为路径挂载禁用解析器",
+      "Express 未解析路由 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "解析器只挂 /api 下，该前缀外跳过它。只有 /api/form 处理函数收已填正文。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "mounting",
+      "middleware"
+    ]
+  }
+,
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "此处理函数对 JSON 数组正文 [1,2,3] 发什么？\n\n```\napp.use(express.json());\napp.post(\"/arr\", (req, res) => res.send(String(req.body[2])));\n```",
+    "options": [
+      "undefined，因为 strict 模式拒数组",
+      "400 语法错误",
+      "\"3\"，索引顶层数组正文",
+      "\"[object Object]\" 来自对象正文"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strict 模式接受数组作顶层正文。已解析数组索引 2 是数字 3，以字符串形态发。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "strict 禁用时已贴 JSON 字符串 \"hello\" 产生什么？\n\n```\napp.use(express.json({ strict: false }));\napp.post(\"/s\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "400 错误来自此处关闭的 strict 模式",
+      "包字符串的对象",
+      "undefined 因为字符串需 urlencoded",
+      "\"string:hello\" 作原始值正文"
+    ],
+    "correctIndex": 3,
+    "explanation": "设 strict false 解除只容器规则，解码字符串原始值成 req.body。处理函数报其类型与文本。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "此处理函数对正文 {\"a\":1,\"a\":2} 发什么？\n\n```\napp.use(express.json());\napp.post(\"/dup\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "\"2\"，最后重复覆盖",
+      "\"1\"，首重复胜",
+      "400 重复键错误",
+      "\"1,2\" 合并值"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON.parse 顺序赋成员，第二 a 取代第一。处理函数读存活值 2。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "POST 发 Content-Type application/json; charset=utf-8 带正文 {\"a\":7} 时 req.body.a 是什么？\n\n```\napp.use(express.json());\napp.post(\"/c\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined，因为 charset 挡匹配",
+      "\"7\"，尽管有 charset 参数仍解析",
+      "415 不支持媒体类型错误",
+      "\"application/json\" 作正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "媒体类型匹配忽略如 charset 参数。正文因此解析，a 读 7。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "处理函数发循环对象时 GET /circ 由何回答？\n\n```\napp.get(\"/circ\", (req, res) => { const o = {}; o.self = o; res.json(o); });\napp.use((err, req, res, next) => res.status(500).send(\"json failed\"));\n```",
+    "options": [
+      "200，self 键丢弃",
+      "截断循环的 JSON 正文",
+      "500 json failed，stringify 抛并作错误捕获",
+      "无响应进程崩"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON.stringify 对循环结构抛错，同步 throw 到达错误中间件。处理函数回 500 json failed。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "此带 toJSON 对象时 GET /me 发何正文？\n\n```\napp.get(\"/me\", (req, res) => res.json({ name: \"Ada\", toJSON() { return { display: this.name }; } }));\n```",
+    "options": [
+      "{\"name\":\"Ada\"} 忽略 toJSON",
+      "空对象",
+      "500 因为函数不能序列化",
+      "{\"display\":\"Ada\"} 来自自定义 toJSON 结果"
+    ],
+    "correctIndex": 3,
+    "explanation": "res.json 用 JSON.stringify，有时调 toJSON。序列化正文因此只含 display 字段。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "JSON 正文带 UTF-8 BOM 前缀到达时此处理函数发什么？\n\n```\napp.use(express.json());\napp.post(\"/bom\", (req, res) => res.send(String(req.body.ok)));\n```",
+    "options": [
+      "\"true\"，因为解析器先去 BOM",
+      "BOM 畸形 JSON 400",
+      "undefined 因为 BOM 正文跳解析",
+      "BOM 字符作正文"
+    ],
+    "correctIndex": 0,
+    "explanation": "body-parser 调 JSON.parse 前去开头 BOM。ok 字段因此正常读真值。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "空白围 JSON 正文在此产生什么？\n\n```\napp.use(express.json());\napp.post(\"/w\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "边空白 400 错误",
+      "已解析 a 值，因为 JSON 允许周围空白",
+      "undefined 因为边空白挡解析",
+      "边空白复制进字符串字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "文档周围不显著空白是合法 JSON。解析器接受带边空白正文，a 持通常值。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "此处理函数对已贴正文 {\"note\":null} 发什么？\n\n```\napp.use(express.json());\napp.post(\"/n\", (req, res) => res.send(String(req.body.note) + \":\" + (req.body.note === null)));\n```",
+    "options": [
+      "\"undefined:false\"，因为 null 成员被丢",
+      "\"object:true\" 对已解析 null",
+      "\"null:true\"，保留显式 null",
+      "400 因为 null 不是合法 JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON null 成员以 null 值存活解析。字符串转换打印 null，严格相等分支报 true。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": "json spaces 设 0 时 GET /flat 正文如何格式化？\n\n```\napp.set(\"json spaces\", 0);\napp.get(\"/flat\", (req, res) => res.json({ a: 1, b: 2 }));\n```",
+    "options": [
+      "多行美化打印",
+      "包成带边 callback 调用",
+      "每键 HTML 转义发",
+      "一行紧凑无加缩进"
+    ],
+    "correctIndex": 3,
+    "explanation": "json spaces 0 在 stringify 禁美化缩进。载荷因此一行紧凑发。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "app"
+    ]
+  }
+,
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "扁平解析下表单正文 a[b]=c 时此处理函数发什么？\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body[\"a[b]\"] || \"missing\"));\n```",
+    "options": [
+      "\"c\"，保留字面扁平键 a[b] 下",
+      "\"missing\"，因为括号从不形成键",
+      "对象打印 [object Object]",
+      "方括号键 400"
+    ],
+    "correctIndex": 0,
+    "explanation": "querystring 模式不解释括号，完整提交名即键。字面读它返回 c 值。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "扩展解析下 POST user[addr][city]=Oslo 发什么？\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(req.body.user.addr.city));\n```",
+    "options": [
+      "undefined，因为表单总扁平",
+      "\"Oslo\"，括号三层嵌套",
+      "扁平键查找结果代替",
+      "整正文序列化"
+    ],
+    "correctIndex": 1,
+    "explanation": "qs 从每对括号建嵌套对象。city 叶子因此在 body.user.addr.city 可达。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "POST a[0]=x&a[1]=y 从拼接数组发什么？\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(req.body.a.join(\"-\")));\n```",
+    "options": [
+      "\"x\" 只保留索引 0",
+      "错误，因为此处 a 是对象",
+      "\"x-y\" 来自两索引值",
+      "处理函数错误拼两扁平键"
+    ],
+    "correctIndex": 2,
+    "explanation": "数字括号在 a 下产生真数组。join 其两条目得 x-y。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "POST name=John+Doe 从解码字段发什么？\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body.name));\n```",
+    "options": [
+      "\"John+Doe\" 加号保留",
+      "\"JohnDoe\" 去加号",
+      "400 因为表单加号非法",
+      "\"John Doe\" 加号解空格"
+    ],
+    "correctIndex": 3,
+    "explanation": "表单编码用加号表空格，解析器逆它。处理函数发两部分间真空格的名称。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "默认字符集下 POST city=Z%C3%BCrich 发什么？\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body.city));\n```",
+    "options": [
+      "\"Zürich\" 解为 UTF-8 文本",
+      "\"ZC3BCrich\" 转义字面留",
+      "空，因为非 ASCII 字节被丢",
+      "百分号转义 400"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认 utf-8 字符集把百分号字节解成预期 u-变音字符。处理函数因此发 Zürich。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "表单贴三字段到 parameterLimit 2 时由何响应？\n\n```\napp.use(express.urlencoded({ extended: false, parameterLimit: 2 }));\napp.post(\"/f\", (req, res) => res.send(\"ok\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"form rejected\"));\n```",
+    "options": [
+      "200 ok，第三字段丢弃",
+      "413 form rejected，来自限额错误",
+      "400 form rejected",
+      "等更多参数挂起"
+    ],
+    "correctIndex": 1,
+    "explanation": "超 parameterLimit 以 413 类错误中止解析。错误处理函数以该状态答 form rejected。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "POST flag&x=1 从 flag 长度检查发什么？\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(String(req.body.flag.length))); \n```",
+    "options": [
+      "\"undefined\" 因为 flag 无值",
+      "TypeError 因为 flag 缺席",
+      "\"0\"，空字符串长",
+      "\"4\" 数 flag 字母"
+    ],
+    "correctIndex": 2,
+    "explanation": "无值字段解析为空字符串，长零。处理函数因此发 0 而非失败。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "只注册 urlencoded 解析器时 JSON POST 发什么？\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(String(req.body && req.body.a)));\n```",
+    "options": [
+      "JSON 已解析 a 字段",
+      "urlencoded 解析器 415",
+      "原始 JSON 字符串",
+      "\"undefined\"，因为表单解析器跳 JSON 正文"
+    ],
+    "correctIndex": 3,
+    "explanation": "urlencoded 解析器只匹配自身媒体类型，JSON 不碰。无已解析正文，防护读打印 undefined。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "扩展解析下 POST items[][id]=1&items[][id]=2 发何 JSON？\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.json(req.body.items));\n```",
+    "options": [
+      "[{\"id\":\"1\"},{\"id\":\"2\"}] 数组两对象",
+      "{\"id\":\"2\"} 只保留最后对象",
+      "[\"1\",\"2\"] ids 压平",
+      "扁平键 items[][id]"
+    ],
+    "correctIndex": 0,
+    "explanation": "qs 把 [] 读为每组新数组元素。两提交因此成顺序两单字段对象。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "只经 urlencoded 解析器时带 Content-Type application/json 的 POST a[b]=c 发什么？\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(String(req.body && req.body.a)));\n```",
+    "options": [
+      "a 下对象 {b:\"c\"}",
+      "\"undefined\"，因为媒体类型不合",
+      "顶层字符串 c",
+      "400 方括号语法错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "Content-Type 匹配在任何括号逻辑前把关解析器。JSON 型正文跳过，防护读打印 undefined。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  }
+,
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "multipart POST 发 avatar 文件 me.png 时此处理函数发什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.originalname));\n```",
+    "options": [
+      "undefined，因为 single 藏文件名",
+      "服务器生成磁盘文件名",
+      "\"me.png\"，客户端供原名",
+      "内存存储空字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "内存存储时文件元数据仍记部件头里的 originalname。处理函数把 me.png 发回客户端。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "两照片 a.jpg 与 b.jpg 贴到 photos 字段时此发什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.array(\"photos\"), (req, res) => res.send(req.files.map((f) => f.originalname).join(\",\")));\n```",
+    "options": [
+      "\"a.jpg\" 只保留首文件",
+      "对象打印 [object Object]",
+      "错误，因为 array 需 fields()",
+      "\"a.jpg,b.jpg\" 提交序"
+    ],
+    "correctIndex": 3,
+    "explanation": "array 按到达序把 photos 字段每文件收进 req.files。映射 originalname 并 join 得两名。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "fields 上传贴 cover 文件 front.png 时此发什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.fields([{ name: \"avatar\" }, { name: \"cover\" }]), (req, res) => res.send(req.files.cover[0].originalname));\n```",
+    "options": [
+      "\"front.png\" 来自 cover 组",
+      "undefined，因为 fields 返回扁平数组",
+      "avatar 文件名",
+      "混合字段名 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "fields 按字段名分组文件，每组数组。cover 条目因此索引零持 front.png。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "multipart 表单只贴文本字段 title=Hello 时此发什么？\n\n```\nconst upload = multer();\napp.post(\"/note\", upload.none(), (req, res) => res.send(req.body.title));\n```",
+    "options": [
+      "undefined，因为 none() 禁用解析",
+      "\"Hello\" 来自已解析文本字段",
+      "400 意外字段错误",
+      "原始 multipart 正文字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "none() 不预期文件运行 multipart 文本字段解析。title 字段落 req.body 发回。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "PDF 贴到报错的仅图片过滤器时由何响应？\n\n```\nconst upload = multer({ fileFilter: (req, file, cb) => cb(new Error(\"images only\")) });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(\"accepted\"));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
+    "options": [
+      "200 accepted，因为过滤器只记日志",
+      "文件静默跳过 accepted 发",
+      "错误处理函数 400 images only",
+      "过滤器错误 413"
+    ],
+    "correctIndex": 2,
+    "explanation": "以错误调 fileFilter callback 把它转发过路由。错误处理函数因此发 400 images only。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "过滤器以 cb(null, false) 跳文本文件时处理函数发什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage(), fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith(\"image/\")) });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file ? req.file.originalname : \"no file\"));\n```",
+    "options": [
+      "文本文件名，因为跳过仅建议",
+      "过滤器 400 错误",
+      "空 200 正文",
+      "\"no file\"，因为跳过上传留 req.file 未设"
+    ],
+    "correctIndex": 3,
+    "explanation": "cb(null, false) 不抛错丢文件，single 因此留 req.file undefined。处理函数回 no file 消息。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "validation"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "此 disk storage 时处理函数发何文件名？\n\n```\nconst storage = multer.diskStorage({\n  destination: \"uploads\",\n  filename: (req, file, cb) => cb(null, \"fixed.png\"),\n});\nconst upload = multer({ storage });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.filename));\n```",
+    "options": [
+      "\"fixed.png\" 由 filename callback 生成",
+      "总是客户端原名",
+      "忽略 callback 的随机 multer 名",
+      "undefined 因为磁盘名留服务端"
+    ],
+    "correctIndex": 0,
+    "explanation": "filename callback 为每上传选存名。req.file.filename 因此反映它供 fixed.png 值。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "三字节文件 abc 以内存存储上传时此发什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"doc\"), (req, res) => res.send(String(req.file.size) + \":\" + req.file.buffer.toString()));\n```",
+    "options": [
+      "\"undefined:abc\" 无大小",
+      "\"3:abc\" 来自 size 与 buffer 元数据",
+      "\"0:abc\" 因为内存后设 size",
+      "500 因为 buffer 不可用"
+    ],
+    "correctIndex": 1,
+    "explanation": "内存存储公开字节数和内容 buffer 两者。处理函数对该上传发 3:abc。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "客户端为纯文本字节部件声明 image/png 时 req.file.mimetype 报什么？\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.mimetype));\n```",
+    "options": [
+      "实际字节嗅探 text/plain",
+      "multer 归一 application/octet-stream",
+      "\"image/png\" 客户端部件头声明",
+      "声明字节不合错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multer 信声明部件 mimetype 而非嗅内容。处理函数因此收 image/png，尽管字节是文本。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "dest uploads 下存上传时此处理函数发什么？\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/u\", upload.single(\"doc\"), (req, res) => res.send(String(req.file.path.startsWith(\"uploads/\"))));\n```",
+    "options": [
+      "\"false\"，因为 dest 只适用响应",
+      "改为 OS 临时目录",
+      "500 因为 dest 需显式 diskStorage",
+      "\"true\"，存路径以 dest 目录始"
+    ],
+    "correctIndex": 3,
+    "explanation": "dest 简写配磁盘存储进该目录生成名。req.file.path 因此以 uploads/ 始。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "此处理函数下 GET /list?page=abc 发什么？\n\n```\napp.get(\"/list\", query(\"page\").isInt(), (req, res) => {\n  const errors = validationResult(req);\n  if (!errors.isEmpty()) return res.status(400).send(\"bad page\");\n  res.send(\"listed\");\n});\n```",
+    "options": [
+      "400 bad page，因为 abc 不是整数字符串",
+      "\"listed\"，因为查询值逃校验",
+      "isInt 链 500",
+      "重定向 page 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "查询校验器对非整数 page 值记失败。处理函数见非空错误答 400 bad page。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "query"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "此 param 链下 GET /u/not-a-uuid 发什么？\n\n```\napp.get(\"/u/:id\", param(\"id\").isUUID(), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"uuid ok\" : \"bad id\");\n});\n```",
+    "options": [
+      "\"uuid ok\"，因为 params 可信",
+      "\"bad id\"，因为值不是 UUID",
+      "router 404",
+      "500 因为 param 需 body()"
+    ],
+    "correctIndex": 1,
+    "explanation": "param() 针对捕获 id 片段，此处未过 UUID 检查。处理函数因此分支 bad id 响应。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "params"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "请求无 x-token 头到达时此发什么？\n\n```\napp.get(\"/h\", header(\"x-token\").notEmpty(), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"has token\" : \"no token\");\n});\n```",
+    "options": [
+      "\"has token\"，因为缺头过 notEmpty",
+      "express-validator 自身 401",
+      "\"no token\"，因为缺头为空",
+      "挂起因为 header() 需解析器"
+    ],
+    "correctIndex": 2,
+    "explanation": "header() 对请求头校验，缺失 x-token 不过 notEmpty。处理函数经错误分支报 no token。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "request"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "POST 发 {\"password\":\"secret\",\"confirm\":\"nope\"} 时此发什么？\n\n```\napp.post(\"/pw\", body(\"confirm\").custom((value, { req }) => value === req.body.password), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"match\" : \"mismatch\");\n});\n```",
+    "options": [
+      "\"match\"，因为 confirm 字段存在",
+      "custom() 自动 400",
+      "500 因为 custom 不能读同级",
+      "\"mismatch\"，因为自定义检查比 password"
+    ],
+    "correctIndex": 3,
+    "explanation": "自定义校验器收请求元数据并比 confirm 与 password 字段。不同值失败，处理函数发 mismatch。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "POST 既无 email 也无 phone 时此发什么？\n\n```\napp.post(\"/contact\", oneOf([body(\"email\").isEmail(), body(\"phone\").isMobilePhone()]), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"contact ok\" : \"need contact\");\n});\n```",
+    "options": [
+      "\"need contact\"，因为两备选都不过",
+      "\"contact ok\"，因为 oneOf 空时过",
+      "只有 email 错误作 500",
+      "重定向因为 oneOf 跳中间件"
+    ],
+    "correctIndex": 0,
+    "explanation": "oneOf 要求至少一备选链通过。两字段都缺时每备选失败，处理函数发 need contact。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "POST name \"  Ada  \"（带空格）时此发什么？\n\n```\napp.post(\"/n\", body(\"name\").trim().isLength({ min: 3 }), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? req.body.name : \"bad name\");\n});\n```",
+    "options": [
+      "\"bad name\"，因为原长含空格",
+      "\"Ada\"，校验存储前修剪",
+      "未修剪带边字符串",
+      "trim 序 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "trim 先运行链，在长度检查前清洗值并改 req.body。处理函数因此发已清洗 Ada。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "已贴 age 字符串 \"41\" 时此处理函数发什么？\n\n```\napp.post(\"/age\", body(\"age\").toInt(), (req, res) => res.send(typeof req.body.age + \":\" + req.body.age));\n```",
+    "options": [
+      "\"string:41\"，因为净化器从不转换",
+      "\"undefined:41\"",
+      "\"number:41\"，toInt 净化器转换",
+      "校验错误因为 toInt 先需 isInt"
+    ],
+    "correctIndex": 2,
+    "explanation": "toInt 是就地把字段重写数字的净化器。处理函数因此报数字类型带 41 值。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "空 JSON 正文 POST 命中此 optional 链时发什么？\n\n```\napp.post(\"/opt\", body(\"nickname\").optional().isLength({ min: 2 }), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"ok\" : \"bad nickname\");\n});\n```",
+    "options": [
+      "\"bad nickname\"，因为缺失不过 isLength",
+      "链自身 400",
+      "500 因为 nickname undefined",
+      "\"ok\"，因为 optional 对缺席字段跳链"
+    ],
+    "correctIndex": 3,
+    "explanation": "字段 undefined 时 optional 短路其余步骤。不记错误，处理函数发 ok。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "POST 发 {\"email\":\"nope\",\"age\":\"x\"} 时此发何计数？\n\n```\napp.post(\"/v\", body(\"email\").isEmail(), body(\"age\").isInt(), (req, res) => {\n  res.send(String(validationResult(req).array().length));\n});\n```",
+    "options": [
+      "\"2\"，每失败链一错误",
+      "\"1\"，首失败停",
+      "\"0\"，因为数组收成功",
+      "500 因为两链冲突"
+    ],
+    "correctIndex": 0,
+    "explanation": "除非 bail 介入每链记自身失败。两字段都无效时 errors 数组长二。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "POST 发 {\"age\":\"12\"} 对此 schema 时处理函数发什么？\n\n```\nconst schema = { age: { isInt: { options: { min: 18 } } } };\napp.post(\"/s\", checkSchema(schema), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"adult\" : \"underage\");\n});\n```",
+    "options": [
+      "\"adult\"，因为 schema 选项仅建议",
+      "\"underage\"，因为 12 违 min 18 规则",
+      "500 因为 checkSchema 需数据库",
+      "\"12\" 回显原字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "checkSchema 把声明规则编译成链，12 不过最小值。处理函数因此走 underage 分支。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  }
+,
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "无 cookie-parser 时 typeof req.cookies 下 GET /c 发什么？\n\n```\napp.get(\"/c\", (req, res) => res.send(typeof req.cookies));\n```",
+    "options": [
+      "\"object\" Express 核心解析",
+      "\"string\" 带原始头",
+      "\"undefined\"，因为无解析中间件运行",
+      "500，因为 cookie 需密钥"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 不自解析 cookie，该属性未设。只有 cookie-parser 把 req.cookies 填为对象。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "maxAge 60000 毫秒时出现何 Max-Age？\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"theme\", \"dark\", { maxAge: 60000 }); res.send(\"set\"); });\n```",
+    "options": [
+      "Max-Age=60000 当秒处理",
+      "无 Max-Age，只有 Expires",
+      "Express 拒畸形头",
+      "Max-Age=60，毫秒转来"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 以毫秒解释 maxAge，以秒发 Max-Age。六万毫秒因此成 Max-Age=60。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "登出路由对 path \"/app\" 设的 cookie 调 clearCookie(\"sid\", { path: \"/\" }) 时浏览器怎样？\n\n```\n// login earlier: res.cookie(\"sid\", \"x\", { path: \"/app\" });\napp.post(\"/logout\", (req, res) => { res.clearCookie(\"sid\", { path: \"/\" }); res.send(\"bye\"); });\n```",
+    "options": [
+      "不同根路径 cookie 过期，/app sid 存活",
+      "/app cookie 被删",
+      "两 cookie 按名删",
+      "Express 合并路径删两者"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cookie 按名加路径和域分键。清除 path / 不合已存 /app cookie，原始留在浏览器。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "此 cookie 浏览器往返后 GET /c 发什么？\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"label\", \"a b;c\"); res.send(\"set\"); });\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => res.send(req.cookies.label));\n```",
+    "options": [
+      "\"a\" 空格截",
+      "\"a b;c\" 解回原文本",
+      "百分号编码线上形态",
+      "undefined 因为分号破解析"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.cookie 为头百分号编码值，cookie-parser 回程解码。处理函数因此见原始 a b;c 文本。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "请求带 Cookie: theme=dark; lang=en 时此发什么？\n\n```\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => res.send(req.cookies.lang));\n```",
+    "options": [
+      "\"dark\"，首 cookie",
+      "undefined 因为只解析一 cookie",
+      "\"en\"，从已解析 cookies 对象读",
+      "原始头字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "cookie-parser 按 cookie 名把头拆成对象。lang 条目因此独立 theme 读 en。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "浏览器从他站链接到 GET /home 时 sid SameSite=Strict 何 cookie 到达？\n\n```\nres.cookie(\"sid\", \"x\", { sameSite: \"strict\" });\n```",
+    "options": [
+      "Strict cookie 顶层 GET 导航发",
+      "Strict 类 Lax 发它",
+      "请求在 cookie 前失败",
+      "跨站导航上 strict sid 被扣"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strict 即顶层 GET 跨站请求也扣 cookie。到达请求因此无 sid cookie。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "HTTPS 上此加固 cookie 在 Set-Cookie 中出现何标志？\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"sid\", \"x\", { httpOnly: true, secure: true, sameSite: \"lax\" }); res.send(\"set\"); });\n```",
+    "options": [
+      "HttpOnly、Secure、SameSite=Lax 属性",
+      "只有名值",
+      "Expires 因为 secure 蕴持久",
+      "Domain=.example  扩范围"
+    ],
+    "correctIndex": 0,
+    "explanation": "每选项映射 Set-Cookie 头其属性。响应因此同时带 HttpOnly、Secure、SameSite=Lax。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "security"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "下 cookie 周一设。浏览器重启后何时仍发？\n\n```\nres.cookie(\"theme\", \"dark\", { maxAge: 7 * 24 * 60 * 60 * 1000 });\n```",
+    "options": [
+      "从不；cookie 随浏览器 session 死",
+      "至多七天，作持久 cookie",
+      "仅设它的标签页保持打开时",
+      "直至服务器重启"
+    ],
+    "correctIndex": 1,
+    "explanation": "一周 maxAge 使之持久 cookie 浏览器存。它活过重启直至过期时刻过。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "明文 HTTP 响应设此 cookie 时现代浏览器做什么？\n\n```\nres.cookie(\"__Host-sid\", \"x\", { path: \"/\" });\n```",
+    "options": [
+      "存它，因为前缀只是装饰",
+      "存它但改名 sid",
+      "拒它因为 __Host- 要求 Secure",
+      "降为 session cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "__Host- 契约要求 Secure、Path=/、无 Domain。HTTP 缺 Secure 浏览器因此全拒该 cookie。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "解析器密钥已配时有效签名用户 cookie 到达后发什么？\n\n```\napp.use(cookieParser(\"s3cret\"));\napp.get(\"/me\", (req, res) => res.send(String(req.signedCookies.user)));\n```",
+    "options": [
+      "undefined 因为签名 cookie 需 session",
+      "false 因为验后签名总失败",
+      "原始签名字符串",
+      "req.signedCookies 已验用户值"
+    ],
+    "correctIndex": 3,
+    "explanation": "同密钥下 cookie-parser 验签名并在 signedCookies 公开可信值。处理函数发该用户值。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "view engine 为 pug 时此调用渲染哪个文件？\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"/srv/views\");\napp.get(\"/admin\", (req, res) => res.render(\"users/list\"));\n```",
+    "options": [
+      "/srv/views/users/list.pug 保留子目录",
+      "/srv/views/list.pug 在根",
+      "名为 users/list 路由",
+      "无文件，因为斜杠需编码"
+    ],
+    "correctIndex": 0,
+    "explanation": "视图名在 views 根下保留相对子目录。users/list 因此解析到 /srv/views/users/list.pug。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "无 view engine 设置时 res.render(\"index\") 怎样？\n\n```\napp.get(\"/\", (req, res, next) => res.render(\"index\", {}, (err) => next(err)));\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "index.json 渲染为 HTML",
+      "500 带 callback 错误无默认引擎消息",
+      "缺引擎模块 404",
+      "空 200 页"
+    ],
+    "correctIndex": 1,
+    "explanation": "无默认引擎无扩展名无法定如何渲染。callback 收该错误，处理函数转发它。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "两 views 目录都有 home.pug 时 GET / 服务哪个文件？\n\n```\napp.set(\"views\", [\"/srv/a\", \"/srv/b\"]);\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "/srv/b/home.pug，因为后目录胜",
+      "两者渲染拼接",
+      "/srv/a/home.pug，因为目录按数组序搜",
+      "重复视图名启动错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "查找沿 views 数组首条起走，首匹配停。a 目录模板因此遮 b 的。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "callback 渲染形式时 GET /card 发何状态正文？\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/card\", (req, res) => {\n  res.render(\"card\", { title: \"Hi\" }, (err, html) => res.status(201).send(html));\n});\n```",
+    "options": [
+      "200，因为 render 忽略手动状态",
+      "自动 200 加第二 201 正文",
+      "500 因为 callback 不能设状态",
+      "201 带 callback 发的已渲染 card HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "供 callback 把发送责任转应用代码。处理函数自设 201 发收到 HTML 字符串。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "callback 形式对缺模板收错误时此处理函数发什么？\n\n```\napp.get(\"/gone\", (req, res) => {\n  res.render(\"missing\", {}, (err, html) => {\n    if (err) return res.status(500).send(\"template missing\");\n    res.send(html);\n  });\n});\n```",
+    "options": [
+      "500 template missing 来自 callback 分支",
+      "空白 200 页",
+      "Express 默认错误页",
+      "render 自动 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "有 callback 时查找失败以 err 到达而非自动响应。该分支发自身 500 template missing 消息。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "布局文件 html/body 含 block content，index.pug extends 它带 p Hello 时 GET / 发什么？\n\n```\n// views/index.pug: extends layout  /  block content  /    p Hello\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "只有字面 p Hello 行无标记",
+      "布局 body block 内 Hello 的完整 HTML 页",
+      "500 因为 Express 无布局概念",
+      "只有布局文件无 block 内容"
+    ],
+    "correctIndex": 1,
+    "explanation": "继承由 Pug 引擎处理：index 填布局 block。Express 渲染 index，客户端收组合完整页。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "进程从 /srv 启动而 views 相对设为 views 时搜哪个目录？\n\n```\napp.set(\"views\", \"views\");\napp.set(\"view engine\", \"pug\");\n```",
+    "options": [
+      "入口文件目录",
+      "node_modules/views",
+      "/srv/views，相对于工作目录解析",
+      "无目录，因为相对 views 无效"
+    ],
+    "correctIndex": 2,
+    "explanation": "相对 views 值运行时从 process.cwd() 解析。/srv 启动因此搜 /srv/views 模板。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "模板 index.pug 含 h1= title 时 GET / 显什么？\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\", { title: \"Welcome\" }));\n```",
+    "options": [
+      "空标题，因为 render 丢选项",
+      "字面文本 = title",
+      "500 除非 title 也在 app.locals",
+      "渲染 locals 的 h1 内 Welcome"
+    ],
+    "correctIndex": 3,
+    "explanation": "传给 res.render 选项成模板 locals。引擎把 title 代入标题产生 Welcome。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "locals"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "客户端请求 /page?view=../secret 时此处理函数有何安全问题？\n\n```\napp.get(\"/page\", (req, res) => res.render(req.query.view));\n```",
+    "options": [
+      "穿越名解析 views 目录外，客户端可挑选非意模板",
+      "无；Express 去视图名全部点片段",
+      "查询视图总渲染 JSON 而非模板",
+      "处理函数每输入安全 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "视图名拼成路径，../ 片段爬出 views 根。接受原始查询输入让外人渲染 app 从不意公开文件。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "security",
+      "query"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "成功 GET / 时客户端见何 Content-Type？\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "application/json 带 HTML 正文",
+      "text/html; charset=utf-8 带已渲染页",
+      "无 Content-Type 头",
+      "text/plain 因为模板是标记文本"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.render 把输出当 HTML 文档设对应类型。客户端因此收 text/html; charset=utf-8。",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "注册此引擎时 GET / 渲染什么？\n\n```\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, \"tmpl:\" + opts.title));\napp.set(\"view engine\", \"tmpl\");\napp.get(\"/\", (req, res) => res.render(\"home\", { title: \"News\" }));\n```",
+    "options": [
+      "缺 tmpl 包 require 错误",
+      "未处理 home.tmpl 文件内容",
+      "\"tmpl:News\" 自定义引擎产生",
+      "空正文，因为引擎需 Express 4"
+    ],
+    "correctIndex": 2,
+    "explanation": "注册把 tmpl 扩展映射供函数。引擎收渲染 locals，其 callback 字符串成响应。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "模块导出 __express 注册于 .up 时 page.up 经何渲染？\n\n```\nconst upEngine = { __express: (file, opts, cb) => cb(null, \"UP:\" + opts.word) };\napp.engine(\"up\", upEngine.__express);\napp.set(\"view engine\", \"up\");\napp.get(\"/\", (req, res) => res.render(\"page\", { word: \"hi\" }));\n```",
+    "options": [
+      "Express 忽略 __express 属性",
+      "回落文本渲染",
+      "对象引擎启动错误",
+      "__express 函数，发 UP:hi"
+    ],
+    "correctIndex": 3,
+    "explanation": "__express 属性持可调引擎实现。为 up 扩展注册它经它路由 page.up 渲染。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "pug 包已装但从未调 app.engine 时何渲染 index.pug？\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "pug 引擎，require pug 包载入",
+      "注册前什么都不",
+      "模板源纯复制",
+      "从模板文件建 JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express 以扩展名 require 模块解析未注册引擎。已装 pug 包供渲染 __express。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "引擎读文件内容 hi 并在 callback 大写时 GET / 发什么？\n\n```\napp.engine(\"up\", (file, opts, cb) => fs.readFile(file, \"utf8\", (e, data) => cb(e, data.toUpperCase())));\napp.set(\"view engine\", \"up\");\napp.get(\"/\", (req, res) => res.render(\"note\"));\n```",
+    "options": [
+      "\"hi\" 因为引擎不能转换输出",
+      "\"HI\" 来自 callback 转换字符串",
+      "500 因为额外 callback 工作无效",
+      "空输出因为读异步"
+    ],
+    "correctIndex": 1,
+    "explanation": "引擎在 callback 前控制输出组装，包括转换。Express 以回调字符串 HI 作页正文发。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "hbs 注册 handlebars 适配器时何渲染 page.hbs？\n\n```\napp.engine(\"hbs\", hbsEngine);\napp.get(\"/\", (req, res) => res.render(\"page.hbs\", { name: \"Ada\" }));\n```",
+    "options": [
+      "若他处早配默认 pug 引擎",
+      "扩展不能显式 require 错误",
+      ".hbs 扩展选已注册 hbs 引擎",
+      "page.hbs 静态文件内容"
+    ],
+    "correctIndex": 2,
+    "explanation": "视图名显式扩展选其注册引擎。渲染因此以 Ada locals 经 hbs 适配器。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "此渲染时引擎在 options.settings 见什么？\n\n```\napp.set(\"view engine\", \"tmpl\");\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, opts.settings[\"view engine\"]));\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "undefined 因为 settings 留 app",
+      "路由路径 /",
+      "访问 settings 错误",
+      "\"tmpl\" 从注入 settings 对象读"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 把 application 设置合并进引擎 options 的 settings 下。引擎可把 view engine 读回 tmpl。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "无 xyz 包且无引擎注册时 GET / 由何回答？\n\n```\napp.get(\"/\", (req, res, next) => res.render(\"page.xyz\", {}, (err) => next(err)));\napp.use((err, req, res, next) => res.status(500).send(\"engine missing\"));\n```",
+    "options": [
+      "500 engine missing，require 失败到 callback 后",
+      "模板作纯文本渲染",
+      "200 带原始文件内容",
+      "未知扩展 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "引擎解析试 require xyz 模块失败。callback 收该错误，处理函数转发它，错误中间件回。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "引擎以 setTimeout 完工后调 callback 时客户端收什么？\n\n```\napp.engine(\"slow\", (file, opts, cb) => setTimeout(() => cb(null, \"slow done\"), 20));\napp.set(\"view engine\", \"slow\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "立即空响应",
+      "\"slow done\" callback 发时",
+      "500 因为引擎须同步",
+      "模板文件路径作正文"
+    ],
+    "correctIndex": 1,
+    "explanation": "引擎可异步完成只要最终调回。Express 等 callback 到达发 slow done。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "生产视图缓存开时此引擎收何 cache 标志？\n\n```\nprocess.env.NODE_ENV = \"production\";\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, String(opts.cache)));\napp.set(\"view engine\", \"tmpl\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"undefined\" 因为 cache 留 Express",
+      "\"false\" 直至第二请求来",
+      "\"true\"，示已编译模板可复用",
+      "500 因为 cache 需引擎 opt-in"
+    ],
+    "correctIndex": 2,
+    "explanation": "生产默认启用 Express 视图缓存，反映引擎 options。callback 因此对该渲染报 true。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "performance"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "consolidate 的 ejs 适配器注册于 .ejs 时 GET / 由何渲染？\n\n```\nimport consolidate from \"consolidate\";\napp.engine(\"ejs\", consolidate.ejs);\napp.set(\"view engine\", \"ejs\");\napp.get(\"/\", (req, res) => res.render(\"index\", { name: \"Ada\" }));\n```",
+    "options": [
+      "require 错误，因为 consolidate 不是 pug",
+      "JSON 因为 consolidate 序列化 locals",
+      "空页因为适配器须手动发",
+      "EJS 模板经整合适配器渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "Consolidate 为 EJS 供统一 __express 兼容函数。注册它让 Express 带所供 locals 渲染 index.ejs。",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  }
+,
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "模板 home.pug 含 p= site 时 GET / 显什么？\n\n```\napp.set(\"view engine\", \"pug\");\napp.locals.site = \"Docs\";\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"Docs\" 从 app.locals 合并",
+      "空段落",
+      "缺渲染选项 500",
+      "字面文本 = site"
+    ],
+    "correctIndex": 0,
+    "explanation": "Application locals 默认合并进每渲染。模板因此无处理函数参与收 site Docs。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "模板含 span= role 且请求头 x-role: editor 到达时显什么？\n\n```\napp.use((req, res, next) => { res.locals.role = req.get(\"x-role\"); next(); });\napp.get(\"/\", (req, res) => res.render(\"badge\"));\n```",
+    "options": [
+      "空，因为中间件不能设 locals",
+      "\"editor\" 路由前复制进 res.locals",
+      "原始头行",
+      "500 因为 role 非渲染选项"
+    ],
+    "correctIndex": 1,
+    "explanation": "中间件处理函数渲染前把头复制到 response locals。模板因此打印 editor。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "模板打印 title 且三层设不同值时哪个显？\n\n```\napp.locals.title = \"App\";\napp.use((req, res, next) => { res.locals.title = \"Response\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { title: \"Render\" }));\n```",
+    "options": [
+      "\"App\" 来自最低层",
+      "\"Response\" 因为中间件后跑",
+      "\"Render\" 来自显式渲染选项胜合并",
+      "三者拼接"
+    ],
+    "correctIndex": 2,
+    "explanation": "合并序渲染选项在 res.locals 上，res.locals 在 app.locals 上。显式 Render 值因此胜 title。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "模板打印 theme，中间件设 light 渲染选项设 dark 时显什么？\n\n```\napp.use((req, res, next) => { res.locals.theme = \"light\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { theme: \"dark\" }));\n```",
+    "options": [
+      "\"light\"，因为 res.locals 覆盖渲染选项",
+      "冲突空值",
+      "500 重复 local 错误",
+      "\"dark\"，因为渲染选项后合并"
+    ],
+    "correctIndex": 3,
+    "explanation": "显式渲染选项坐合并栈顶。它们的 theme 值对该渲染取代 response-local 的。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "两顺序 GET /count 请求到达时第二显什么？\n\n```\napp.use((req, res, next) => { res.locals.n = (res.locals.n || 0) + 1; next(); });\napp.get(\"/count\", (req, res) => res.send(String(res.locals.n)));\n```",
+    "options": [
+      "\"1\"，因为 res.locals 每请求重建",
+      "\"2\"，跨请求累积",
+      "第二 undefined",
+      "共享 locals 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "Response locals 请求间不留。中间件每回从新鲜对象起，计数器总算 1。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "首 GET /rename 把 site 设 New 时下一 GET / 模板显什么？\n\n```\napp.locals.site = \"Old\";\napp.get(\"/rename\", (req, res) => { app.locals.site = \"New\"; res.send(\"renamed\"); });\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"Old\" 启动冻结",
+      "\"New\" 因为 app.locals 是活共享对象",
+      "空因为改动破渲染",
+      "403 因为处理函数不能写 app.locals"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数改共享 app.locals 对象，后续渲染合并其当前内容。home 模板因此显 New。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "模板含 p= shout(word) 时 GET / 显什么？\n\n```\napp.locals.shout = (s) => s.toUpperCase();\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"yell\", { word: \"hey\" }));\n```",
+    "options": [
+      "500 因为函数不能作 locals",
+      "字面函数源文本",
+      "\"HEY\" 来自调 app.locals 助手",
+      "空段落"
+    ],
+    "correctIndex": 2,
+    "explanation": "Locals 可载函数，模板像任何值收它们。以 hey 调 shout 产生输出 HEY。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "模板打印 late 时 locals 路由后设下 GET /a 显什么？\n\n```\napp.get(\"/a\", (req, res) => res.render(\"page\"));\napp.use((req, res, next) => { res.locals.late = \"too late\"; next(); });\n```",
+    "options": [
+      "\"too late\"，因为中间件序灵活",
+      "\"page\" 作打印模板名",
+      "重定向中间件",
+      "空或引擎错，因为渲染已在中间件前发生"
+    ],
+    "correctIndex": 3,
+    "explanation": "路由渲染结束响应先于后中间件运行。其 late local 因此永不到该模板。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "中间件把 res.locals.theme 设 dark 时 GET /api 发何正文？\n\n```\napp.use((req, res, next) => { res.locals.theme = \"dark\"; next(); });\napp.get(\"/api\", (req, res) => res.send(\"plain\"));\n```",
+    "options": [
+      "仅 \"plain\"，locals 不影响 res.send 文本",
+      "自动附加 {\"theme\":\"dark\"}",
+      "theme 值代替 plain",
+      "500 因为 locals 需视图"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.send 绕模板管道 locals 为之存在。正文恰 plain 字符串，尽管 theme 已存。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "模板打印 theme 与 user，渲染选项只供 user 时还显什么？\n\n```\napp.use((req, res, next) => { res.locals.theme = \"dark\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { user: \"Ada\" }));\n```",
+    "options": [
+      "Theme 错误因为渲染选项取代全部 locals",
+      "\"dark\" 从 res.locals 继承随选项 Ada",
+      "只有 Ada，theme 被合并清空",
+      "合并 JSON 字符串原样打印"
+    ],
+    "correctIndex": 1,
+    "explanation": "层合并而非取代，response locals 在渲染选项下留存。模板见 dark theme 与 Ada user 两者。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "middleware"
+    ]
+  }
+,
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "一小时 maxAge 时 GET /app.css 带何 Cache-Control？\n\n```\napp.use(express.static(\"public\", { maxAge: 3600000 }));\n```",
+    "options": [
+      "max-age=3600000 秒",
+      "无 Cache-Control",
+      "max-age=3600 毫秒转来",
+      "max-age=60 一分钟"
+    ],
+    "correctIndex": 2,
+    "explanation": "该选项为毫秒而指令为秒。一小时因此响应中现 max-age=3600。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "performance"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "哈希包 app-9f2.js 以 setHeaders immutable 缓存服务时 Cache-Control 含什么？\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"Cache-Control\", \"public, max-age=31536000, immutable\") }));\n```",
+    "options": [
+      "max-age=0 要求再验证",
+      "no-store",
+      "只有 ETag 无指令",
+      "public, max-age=31536000, immutable"
+    ],
+    "correctIndex": 3,
+    "explanation": "钩子为指纹文件写入预期长命 immutable 政策。客户端可无再验证留该 URL 缓存包。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "重复 GET 的 If-Modified-Since 等于文件 Last-Modified 时回何状态？\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "304 Not Modified 无正文",
+      "200 再全文件",
+      "404 因为条件头需路由",
+      "412 Precondition Failed"
+    ],
+    "correctIndex": 0,
+    "explanation": "验证符合已存修改时间，证明客户端副本现行。静态回答因此返回无正文 304。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "request",
+      "performance"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "用户专属报告资产经 setHeaders private 缓存时发何指令？\n\n```\napp.use(\"/reports\", express.static(\"private-reports\", { setHeaders: (res) => res.set(\"Cache-Control\", \"private, no-cache\") }));\n```",
+    "options": [
+      "public, max-age=31536000 给共享缓存",
+      "private, no-cache，限浏览器存储加再验证",
+      "immutable 一年",
+      "无指令因为报告动态"
+    ],
+    "correctIndex": 1,
+    "explanation": "钩子把响应标 private 且可再验证。共享缓存不得为他人存该用户报告资产。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "no-cache 再验证资产政策复用时要求什么？\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"Cache-Control\", \"no-cache\") }));\n```",
+    "options": [
+      "浏览器立即删已存副本",
+      "不查永远服务副本",
+      "复用已存副本前向源站条件检查",
+      "每请求新 URL 文件名"
+    ],
+    "correctIndex": 2,
+    "explanation": "no-cache 允许存储但用前要求再验证。验证符让该检查以条件请求便宜。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "dotfiles 忽略且最终 404 路由时 GET /.env 到达由何回答？\n\n```\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\napp.use((req, res) => res.status(404).send(\"not here\"));\n```",
+    "options": [
+      "public/.env 内容",
+      "ignore 设置 403",
+      "目录列表",
+      "404 not here，因为文件当缺席处理"
+    ],
+    "correctIndex": 3,
+    "explanation": "ignore 让 serve-static 对 dotfile 穿过而非服务。兜底路由因此以其 404 回答。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "客户端发 Accept-Encoding: gzip 且 public/app.js.gz 也存在时 express.static 发什么？\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "app.js 原样，因为静态不做变体协商",
+      "app.js.gz 带 Content-Encoding gzip 自动",
+      "406 因为请求 gzip",
+      "两文件拼接"
+    ],
+    "correctIndex": 0,
+    "explanation": "serve-static 不从兄弟文件选编码变体。普通 app.js 以 identity 编码服务，除非压缩层介入。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "媒体客户端对静态文本文件发 Range: bytes=0-3 时回什么？\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "200 整文件",
+      "206 Partial Content 前四字节带 Content-Range",
+      "416 总是，因为范围需路由",
+      "重定向文件 URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "静态文件发送原生尊范围请求。客户端收 206 响应只带所请求字节切片。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "streaming",
+      "request"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "/app.css 的 HEAD 请求从静态中间件收什么？\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "404 因为 HEAD 路由未注册",
+      "全 CSS 正文像 GET",
+      "含长度头，无正文字节",
+      "重定向 GET 表示"
+    ],
+    "correctIndex": 2,
+    "explanation": "静态服务回答 HEAD 时算与 GET 同头而压载荷字节。客户端可廉价探大小和验证符。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "request"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "部署后 HTML 引 app-77.css 而非 app-11.css 时长缓存客户端取何？\n\n```\n<link rel=\"stylesheet\" href=\"/app-11.css\">\n<!-- changes at deploy to -->\n<link rel=\"stylesheet\" href=\"/app-77.css\">\n```",
+    "options": [
+      "陈旧 app-11.css 永远，因为缓存忽略 HTML",
+      "404 因为哈希 URL 立即过期",
+      "两样式表同时",
+      "无冲突缓存副本新 app-77.css URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "改文件名改缓存键。客户端全新取新哈希 URL，旧条目只未用老化。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "上游中间件未附凭据时 GET /private 发什么？\n\n```\nconst requireAuth = (req, res, next) => req.user ? next() : res.status(401).send(\"login required\");\napp.get(\"/private\", requireAuth, (req, res) => res.send(\"private data\"));\n```",
+    "options": [
+      "401 login required，处理函数从不运行",
+      "\"private data\"，守卫在处理函数后跑",
+      "403 forbidden",
+      "空正文重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "守卫在保护处理函数执行前结束未认证请求。客户端收 401 login required 而非私有数据。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "密码哈希后此检查打印什么？\n\n```\nimport bcrypt from \"bcrypt\";\nconst hash = await bcrypt.hash(\"correct horse\", 12);\nconsole.log(hash === \"correct horse\", hash.startsWith(\"$2\"));\n```",
+    "options": [
+      "true true，哈希回显输入",
+      "false true，不等明文带 bcrypt 标识前缀",
+      "false false，bcrypt 输出无前缀",
+      "抛错因为 hash 仅同步"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bcrypt 哈希产生以 $2 开头模块 crypt 字符串，永非明文。相等失败而前缀检成功。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "候选令牌长与秘密不同时此比较应做什么？\n\n```\nimport { timingSafeEqual } from \"node:crypto\";\napp.post(\"/check\", (req, res) => {\n  const ok = req.body.token.length === SECRET.length && timingSafeEqual(Buffer.from(req.body.token), Buffer.from(SECRET));\n  res.send(ok ? \"ok\" : \"no\");\n});\n```",
+    "options": [
+      "抛错因为 timingSafeEqual 接受任意长",
+      "前缀合时发 ok",
+      "恒时比较前长度守卫发 no",
+      "不合崩 worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "timingSafeEqual 要求等长 buffer，长度守卫先短路。不等候选因此答 no 不抛。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "已认证编辑命中仅管理员路由时发何状态？\n\n```\nconst requireRole = (role) => (req, res, next) => !req.user ? res.status(401).send(\"login\") : req.user.role === role ? next() : res.status(403).send(\"forbidden\");\napp.get(\"/admin\", (req, res) => res.send(\"admin panel\"));\n```",
+    "options": [
+      "200 admin panel，因为已认证意授权",
+      "401 login，因为角色检查是认证",
+      "重定向 /admin",
+      "403 forbidden，身份知但角色不足"
+    ],
+    "correctIndex": 3,
+    "explanation": "用户已认证但缺管理员角色。授权因此以 403 停请求而非运行处理函数。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "过期访问令牌到达此 API 检查时由何响应？\n\n```\napp.get(\"/data\", (req, res) => {\n  const user = verifyAccessToken(req.get(\"authorization\"));\n  if (!user) return res.status(401).send(\"token expired\");\n  res.send(\"data\");\n});\n```",
+    "options": [
+      "401 token expired，提示刷新流",
+      "200 data，因为过期仅建议",
+      "403 forbidden 对过期令牌",
+      "验证器 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "验证拒过期令牌，处理函数映 401。客户端知刷新而非重试同令牌。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "密码过但第二因素待定时此发什么？\n\n```\napp.post(\"/login\", (req, res) => {\n  req.session.mfaPending = true;\n  res.redirect(\"/verify-code\");\n});\n```",
+    "options": [
+      "立即完全认证 session",
+      "重定向码输入步，未完成登录",
+      "保护主页",
+      "500 因为 MFA 需 passport"
+    ],
+    "correctIndex": 1,
+    "explanation": "Session 记仅第一阶段完。重定向码输入保持保护访问关，直至第二因素验完。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "sessions",
+      "security"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "提供者 callback 建 req.user Ada 时此处理函数发什么？\n\n```\napp.get(\"/auth/callback\", (req, res) => res.send(\"welcome \" + req.user.name));\n```",
+    "options": [
+      "空 welcome 因为 OAuth 需密码",
+      "401 因为 callback 跳认证",
+      "\"welcome Ada\" 来自提供者填充用户",
+      "重定向环到 callback"
+    ],
+    "correctIndex": 2,
+    "explanation": "委托认证把已验提供者 profile 附请求。callback 处理函数可按名问候 Ada。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "passport",
+      "security"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "HTTPS 上 Basic 凭据解出错密码时此应答什么？\n\n```\napp.get(\"/basic\", (req, res) => {\n  const ok = checkBasic(req.get(\"authorization\"));\n  if (!ok) return res.status(401).set(\"WWW-Authenticate\", \"Basic\").send(\"auth required\");\n  res.send(\"inside\");\n});\n```",
+    "options": [
+      "200 inside 对任意供凭据",
+      "403 因为 Basic 是授权",
+      "重定向 HTTPS",
+      "401 auth required 带 WWW-Authenticate 挑战"
+    ],
+    "correctIndex": 3,
+    "explanation": "失败凭据得 401 挑战，客户端可再提示。处理函数永不到达 inside 保护响应。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "已消耗 reset token 再呈时此发什么？\n\n```\napp.post(\"/reset\", (req, res) => {\n  const used = consumeResetToken(req.body.token);\n  res.send(used ? \"password reset\" : \"invalid token\");\n});\n```",
+    "options": [
+      "\"invalid token\"，单用令牌消耗后死",
+      "再 \"password reset\"，令牌可复用",
+      "双消耗 500",
+      "登录重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reset 令牌是一次性凭据，消耗使其失效。重播同令牌因此不过检查。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "此登录处理函数中 session 标识怎样？\n\n```\napp.post(\"/login\", (req, res) => {\n  req.session.regenerate(() => { req.session.userId = 7; res.send(\"logged in\"); });\n});\n```",
+    "options": [
+      "匿名浏览固定不变",
+      "存 userId 前新鲜重生成，防 fixation",
+      "删后从不替代",
+      "成 userId 值 7"
+    ],
+    "correctIndex": 1,
+    "explanation": "重生成在特权边界发新 session id。处理函数只在新鲜 session 存在后存 userId。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "sessions",
+      "security"
+    ]
+  }
+,
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "此路由前何须运行才能有 req.login？\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\napp.use(passport.initialize());\napp.post(\"/login\", (req, res) => req.login({ id: 1 }, () => res.send(\"in\")));\n```",
+    "options": [
+      "单 passport.session()，initialize 可选",
+      "只有 express.json()，session 无关",
+      "passport.initialize()，在请求安 req.login",
+      "无；req.login 是 Express 内置"
+    ],
+    "correctIndex": 2,
+    "explanation": "initialize 以包括 login 的 Passport 方法增补请求。上游注册后处理函数可建 session 登录。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "middleware",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "有登录 session 的浏览器请求 /me 时何填充 req.user？\n\n```\napp.use(passport.initialize());\napp.use(passport.session());\napp.get(\"/me\", (req, res) => res.send(req.user ? req.user.name : \"anon\"));\n```",
+    "options": [
+      "路由处理函数自身查 session",
+      "本地策略静默重跑",
+      "express.json() 读 cookie",
+      "passport.session() 把已存 id 反序列化进 req.user"
+    ],
+    "correctIndex": 3,
+    "explanation": "session 中间件把登录存的序列化 id 解析回 user 对象。处理函数因此读恢复名。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "有效本地凭据到达此路由时客户端得什么？\n\n```\napp.post(\"/login\", passport.authenticate(\"local\", { session: false }), (req, res) => res.send(\"token for \" + req.user.id));\n```",
+    "options": [
+      "200 正文命名已认证用户 id，无 session 登录",
+      "重定向失败页",
+      "401 因为 session false 禁认证",
+      "响应新密码哈希"
+    ],
+    "correctIndex": 0,
+    "explanation": "session false 只本请求验凭据并传 req.user 向后。处理函数直接答而非建登录 session。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "密码错、verify callback done(null, false)、无失败重定向配置时由何响应？\n\n```\napp.post(\"/login\", passport.authenticate(\"local\"));\n```",
+    "options": [
+      "307 自动到 /login",
+      "Passport 默认失败处理 401 Unauthorized",
+      "200 空 user",
+      "假 user 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "无重定向选项 Passport 自完成失败 401。verify 假 user 触发该默认响应。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "response"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "成功时此自定义 callback 做什么？\n\n```\napp.post(\"/login\", (req, res, next) => {\n  passport.authenticate(\"local\", (err, user, info) => {\n    if (!user) return res.status(401).json({ error: info.message });\n    res.json({ id: user.id });\n  })(req, res, next);\n});\n```",
+    "options": [
+      "不能查失败，因为重定向强制",
+      "自动登录用户进 session",
+      "成功 user id JSON，失败 401 消息返",
+      "抛错因为 callback 需策略"
+    ],
+    "correctIndex": 2,
+    "explanation": "callback 形式把每结果控制权交应用代码。成功发 id JSON，失败发自身 401 载荷。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "json"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "此序列化器下登录时何值最终存 session？\n\n```\npassport.serializeUser((user, done) => done(null, user.id));\n```",
+    "options": [
+      "含密码哈希完整 user 对象",
+      "原始密码",
+      "无；序列化器只记日志",
+      "仅 user.id 紧凑 session 值"
+    ],
+    "correctIndex": 3,
+    "explanation": "serializeUser 挑请求间持久何。存 id 让 session 小且避敏感记录字段入 cookie 或 store。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "security"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "登出运行后 GET /me 对 req.user 见何？\n\n```\napp.post(\"/logout\", (req, res) => req.logout(() => res.send(\"out\")));\napp.get(\"/me\", (req, res) => res.send(req.user ? \"in\" : \"anon\"));\n```",
+    "options": [
+      "\"anon\"，因为登出清除 session 中 Passport 状态",
+      "浏览器关前仍 \"in\"",
+      "500 因为登出删用户",
+      "序列化 id 直接打印"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.logout 从 session 删 Passport 登录数据。passport.session() 因此下一请求无可恢复。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "API 用此注册序时有效登录产生什么？\n\n```\napp.use(passport.initialize());\napp.post(\"/login\", passport.authenticate(\"local\", { session: false }), (req, res) => res.send(\"stateless ok\"));\n```",
+    "options": [
+      "后续请求 session cookie",
+      "200 stateless ok 无登录 session 建",
+      "401 因为单 initialize 不能认证",
+      "重定向 /login"
+    ],
+    "correctIndex": 1,
+    "explanation": "session false 适合令牌 API：凭据逐请求验，不写 session 状态。initialize 仍供请求管道。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "verify callback 无匹配用户并调 done(null, false, { message: \"bad creds\" }) 时自定义 callback 可发何？\n\n```\n// inside custom authenticate callback:\nres.status(401).json({ error: info.message });\n```",
+    "options": [
+      "无；info 无消息",
+      "200 带假 user",
+      "401 带 info 对象 {\"error\":\"bad creds\"}",
+      "重定向因为 info 强制"
+    ],
+    "correctIndex": 2,
+    "explanation": "第三 verify 参数在自定义 callback 成 info。处理函数可在自身错误格式浮现其消息。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "OAuth 策略完成设 req.user 时此路由发什么？\n\n```\napp.get(\"/auth/google/callback\", passport.authenticate(\"google\", { session: false }), (req, res) => res.send(\"hello \" + req.user.displayName));\n```",
+    "options": [
+      "401 因为 OAuth 需本地密码",
+      "提供者访问令牌作正文",
+      "回 Google 重定向环",
+      "带 req.user 提供者 displayName 问候"
+    ],
+    "correctIndex": 3,
+    "explanation": "OAuth 认证成功从提供者 profile 填 req.user。处理函数以该 displayName 问候用户。",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  }
+,
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "rolling true 一小时 cookie 时每活跃响应过期怎样？\n\n```\napp.use(session({ secret: \"s\", rolling: true, cookie: { maxAge: 3600000 } }));\n```",
+    "options": [
+      "每响应从现在重启一小时窗口",
+      "过期固定自首登录不变",
+      "Cookie 成永久",
+      "每请求毁 session"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rolling 每响应重发过期倒数。活跃用户不断前推截止，闲置者失效。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "与默认 session 设置比此处首响应有何不同？\n\n```\napp.use(session({ secret: \"s\", saveUninitialized: false }));\napp.get(\"/login\", (req, res) => { req.session.userId = 5; res.send(\"in\"); });\n```",
+    "options": [
+      "登录用户从不设 cookie",
+      "现设 cookie，因为改 session 值得存",
+      "无 saveUninitialized 登录失败",
+      "session id 正文打印"
+    ],
+    "correctIndex": 1,
+    "explanation": "saveUninitialized false 只扣未碰 session。写 userId 标记已改，Express 持久它设 cookie。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "一浏览器两请求命中此计数器时第二发什么？\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(req.sessionID.slice(0, 8) + \":\" + req.session.count); });\n```",
+    "options": [
+      "每回新随机前缀和 count 1",
+      "空前缀因为 id 每请求变",
+      "同 session id 前缀 count 2",
+      "500 因为 sessionID 需 store"
+    ],
+    "correctIndex": 2,
+    "explanation": "浏览器回 session cookie，express-session 载同记录。id 前缀重复，自增计数到 2。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "request"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "同请求 destroy 完后 req.session 是什么？\n\n```\napp.get(\"/out\", (req, res) => req.session.destroy(() => res.send(typeof req.session)));\n```",
+    "options": [
+      "仍旧对象带其数据",
+      "同 id 空对象",
+      "到 store 字符串隧道",
+      "\"undefined\"，因为 destroy 从请求删 session"
+    ],
+    "correctIndex": 3,
+    "explanation": "destroy 删 store 记录并卸 req.session。callback 时处理函数对后续读报 undefined。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "改后重定向时此代码为何先调 save？\n\n```\napp.post(\"/theme\", (req, res) => {\n  req.session.theme = \"dark\";\n  req.session.save(() => res.redirect(\"/home\"));\n});\n```",
+    "options": [
+      "等 store 写完，重定向请求可靠读 dark",
+      "save() 加密 theme 值",
+      "装饰；重定向总竞态",
+      "save() 重生成 session id"
+    ],
+    "correctIndex": 0,
+    "explanation": "重定向目标导航后立即读 session。先保存保证后继请求载入前 store 持 dark。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "response",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "密钥轮到 [\"newSecret\", \"oldSecret\"] 时旧密钥签 cookie 怎样？\n\n```\napp.use(session({ secret: [\"newSecret\", \"oldSecret\"], resave: false, saveUninitialized: false }));\n```",
+    "options": [
+      "被拒用户登出",
+      "轮换期仍验，新 cookie 以 newSecret 签",
+      "客户端自动重签",
+      "每响应设两 cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "密钥数组验时试用，分阶段轮换。现有 session 活，刷新 cookie 移新密钥。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "浏览器明文 HTTP 访问用此 secure session cookie 的站时下一请求到何？\n\n```\napp.use(session({ secret: \"s\", cookie: { secure: true } }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "Count HTTP 正常增",
+      "服务器自动降 secure 明文",
+      "Secure cookie HTTP 不发，每请求新 session 自 1 起",
+      "Express 不安全 session 读抛错"
+    ],
+    "correctIndex": 2,
+    "explanation": "浏览器拒在 http origin 发 Secure cookie。无回 id 每访建新鲜 session 计数器重启。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "touch() 对此少改 session 完成何？\n\n```\napp.use(session({ secret: \"s\", resave: false }));\napp.get(\"/ping\", (req, res) => { req.session.touch(); res.send(\"pong\"); });\n```",
+    "options": [
+      "删 session 数据",
+      "轮换 session id",
+      "安全登出用户",
+      "不改数据刷新已存 session 过期"
+    ],
+    "correctIndex": 3,
+    "explanation": "touch 推现有记录 store TTL。数据不动，服务端寿命延长。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "此计数器首访发何并设何？\n\n```\napp.use(session({ secret: \"s\", saveUninitialized: false }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "正文 1 带 session cookie，因为 session 已改",
+      "正文 0 无 cookie 因为未初始化",
+      "正文 undefined 带 cookie",
+      "500 因为 count 起 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "赋 count 改新鲜 session，尽管 saveUninitialized false 它被存。响应带正文 1 与新 cookie 两者。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "session 存 Date 下请求序列化 store 读回时到何类型？\n\n```\napp.get(\"/set\", (req, res) => { req.session.when = new Date(); res.send(\"stored\"); });\napp.get(\"/get\", (req, res) => res.send(typeof req.session.when));\n```",
+    "options": [
+      "\"object\" Date 方法完好",
+      "\"string\"，因为 store JSON 序列化 Date 转文本",
+      "undefined，因为 Date 不能存",
+      "自动数字时间戳"
+    ],
+    "correctIndex": 1,
+    "explanation": "服务端 store 序列化 session 载荷，通常 JSON。Date 等类实例复活为普通字符串，除非安排自定义 reviver。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "json"
+    ]
+  }
+,
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "默认 cors() 下 Origin https://a.example 简单 GET 到达时何头回答？\n\n```\napp.use(cors());\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "简单请求无 CORS 头",
+      "Access-Control-Allow-Origin: https://a.example 反射",
+      "Access-Control-Allow-Origin: *",
+      "预检重定向"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认配置通配值许任意 origin。简单跨源 GET 响应因此带 Access-Control-Allow-Origin: *。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "一允许 origin 带凭据配置回答该 origin fetch 时出现何头？\n\n```\napp.use(cors({ origin: \"https://app.example\", credentials: true }));\n```",
+    "options": [
+      "通配 origin 加凭据浏览器禁",
+      "无 CORS 头因为凭据禁用 CORS",
+      "只有 Vary 头",
+      "Access-Control-Allow-Origin: https://app.example 与 Access-Control-Allow-Credentials: true"
+    ],
+    "correctIndex": 3,
+    "explanation": "凭据模式要求具体 origin 回显。那对头让浏览器把响应公开带凭据脚本。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "origin 函数经 callback 错误拒 https://evil.example 时浏览器见何？\n\n```\nconst corsFn = cors({ origin: (origin, cb) => origin === \"https://ok.example\" ? cb(null, true) : cb(new Error(\"denied\")) });\napp.use(corsFn);\n```",
+    "options": [
+      "无许可错误路径，浏览器挡读",
+      "Access-Control-Allow-Origin: * 兜底",
+      "供调试回显 evil origin",
+      "总 204 预检成功"
+    ],
+    "correctIndex": 0,
+    "explanation": "callback 错误跳许可头进错误处理。无匹配 allow-origin 授权，浏览器脚本不能读响应。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "此配置 X-Token 请求头预检公告时 allow-headers 由何回答？\n\n```\napp.use(cors({ allowedHeaders: [\"Content-Type\", \"X-Token\"] }));\n```",
+    "options": [
+      "只有 Content-Type，自定义头从不许",
+      "Access-Control-Allow-Headers 列 Content-Type 与 X-Token",
+      "所请求头回显无授权",
+      "根本无预检处理"
+    ],
+    "correctIndex": 1,
+    "explanation": "allowedHeaders 白名单在预检授权中返回。浏览器然后可在真跨源请求发 X-Token。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "methods 配置时 DELETE 预检到达时何授权含 DELETE？\n\n```\napp.use(cors({ methods: [\"GET\", \"DELETE\"] }));\n```",
+    "options": [
+      "只有 GET 授权",
+      "DELETE 预检规则总拒",
+      "Access-Control-Allow-Methods 含 GET 与 DELETE",
+      "Methods 从路由处理函数读"
+    ],
+    "correctIndex": 2,
+    "explanation": "methods 选项供预检答 Access-Control-Allow-Methods。真请求发前 DELETE 因此过协商。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "maxAge 600 时何预检缓存寿命适用？\n\n```\napp.use(cors({ maxAge: 600 }));\n```",
+    "options": [
+      "600 毫秒预检缓存",
+      "预检不能缓存",
+      "600 秒 session cookie 过期",
+      "Access-Control-Max-Age: 600 秒"
+    ],
+    "correctIndex": 3,
+    "explanation": "浏览器缓存该预检授权六百秒。那窗内重复调用跳 OPTIONS 往返。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "此响应设 X-Request-Id 时配置须加何让浏览器 JS 跨源读它？\n\n```\napp.use(cors({ exposedHeaders: [\"X-Request-Id\"] }));\napp.get(\"/x\", (req, res) => { res.set(\"X-Request-Id\", \"r1\"); res.send(\"x\"); });\n```",
+    "options": [
+      "exposedHeaders 授权已在，经 Access-Control-Expose-Headers 返回它",
+      "无；跨源全头可读",
+      "单独 credentials true 公开一切",
+      "重定向同源副本"
+    ],
+    "correctIndex": 0,
+    "explanation": "自定义响应头跨源藏，公开除外。此配置把 X-Request-Id 列白名单，fetch 代码可读 r1 值。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "带凭据 fetch 用通配 origin 配置时浏览器怎样？\n\n```\napp.use(cors({ origin: \"*\", credentials: true }));\n```",
+    "options": [
+      "现代浏览器通配凭据可用",
+      "浏览器拒带凭据读响应因为此处通配无效",
+      "Express 把 * 重写请求 origin",
+      "Cookie 服务端剥"
+    ],
+    "correctIndex": 1,
+    "explanation": "带凭据响应必须命名具体 origin，永非 *。浏览器因此挡脚本读该通配带凭据答。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "反射 origin 的 cors 回答请求时何 Vary 值护共享缓存？\n\n```\napp.use(cors({ origin: true, credentials: true }));\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "反射 origin 不需 Vary",
+      "Vary: Cookie 代替",
+      "cors 中间件加 Vary: Origin",
+      "cors 强制 Cache-Control private"
+    ],
+    "correctIndex": 2,
+    "explanation": "逐请求反射 origin 使响应 origin 专属。cors 加 Vary: Origin，缓存单独存每变体。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "preflightContinue true 时谁回答 OPTIONS 预检？\n\n```\napp.use(cors({ preflightContinue: true }));\napp.options(\"*splat\", (req, res) => res.status(200).send(\"custom options\"));\n```",
+    "options": [
+      "cors 中间件终止它发 204 不论",
+      "Express 404 因为 OPTIONS 不能路由",
+      "下一 GET 处理函数运行",
+      "控制向后传，自定义 OPTIONS 处理函数响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "preflightContinue 阻止 cors 终止预检。应用 OPTIONS 路由然后可造自定义预检响应。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "routing",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "默认 helmet() 下 GET / 带何头？\n\n```\napp.use(helmet());\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "默认加固头中 Content-Security-Policy",
+      "只有带 Node 版本 Server 头",
+      "无头因为 helmet 只启动行",
+      "helmet session 的 Set-Cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认 helmet 应用包包括 Content-Security-Policy 头。此后注册每路由响应带那些默认。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "frameguard deny 时 X-Frame-Options 发什么？\n\n```\napp.use(helmet({ frameguard: { action: \"deny\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "ALLOWALL",
+      "DENY，处处拒框架",
+      "不论 deny 总 SAMEORIGIN",
+      "无头因为 deny 禁框架检查"
+    ],
+    "correctIndex": 1,
+    "explanation": "deny 动作映 DENY 指令。浏览器因此拒在任何框内渲染该页。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "HTTPS 上此配置 Strict-Transport-Security 值产生何？\n\n```\napp.use(helmet({ hsts: { maxAge: 31536000, includeSubDomains: true } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "max-age=0 禁用 HSTS",
+      "只有 includeSubDomains 无年龄",
+      "max-age=31536000; includeSubDomains",
+      "重定向完全取代头"
+    ],
+    "correctIndex": 2,
+    "explanation": "数字标志原样成指令列表。浏览器一年子域含地钉 HTTPS。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "此设置发何 Referrer-Policy？\n\n```\napp.use(helmet({ referrerPolicy: { policy: \"no-referrer\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "unsafe-url 发完整 referrer",
+      "默认覆盖 origin-when-cross-origin",
+      "无头因为政策对象禁用它",
+      "no-referrer 压披露 referrer"
+    ],
+    "correctIndex": 3,
+    "explanation": "已配政策原样发出。本页导航根本不发 Referer 头。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "CSP 显式禁用时 GET / 缺什么？\n\n```\napp.use(helmet({ contentSecurityPolicy: false }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "只有 Content-Security-Policy 头，其余留",
+      "删全部 helmet 头",
+      "只有 X-Frame-Options 留",
+      "响应正文被压"
+    ],
+    "correctIndex": 0,
+    "explanation": "禁用一保护只删其头。余 Helmet 默认仍适用响应。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "此配置设何 opener 政策头？\n\n```\napp.use(helmet({ crossOriginOpenerPolicy: { policy: \"same-origin\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Cross-Origin-Opener-Policy: unsafe-none",
+      "Cross-Origin-Opener-Policy: same-origin",
+      "Access-Control-Allow-Origin: *",
+      "无 opener 头因为 Helmet 无 COOP"
+    ],
+    "correctIndex": 1,
+    "explanation": "已配政策值作 Cross-Origin-Opener-Policy 发出。跨源 opener 句柄因此对该页切断。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "此 dnsPrefetchControl 设置发什么？\n\n```\napp.use(helmet({ dnsPrefetchControl: { allow: false } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "X-DNS-Prefetch-Control: on",
+      "无头因为 false 禁 Helmet",
+      "X-DNS-Prefetch-Control: off",
+      "DNS 重定向头"
+    ],
+    "correctIndex": 2,
+    "explanation": "allow false 转 off 值。浏览器然后不对页面链接推测 DNS 查询。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "noSniff 禁用时缺何头？\n\n```\napp.use(helmet({ noSniff: false }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Security-Policy 总同消失",
+      "Date",
+      "X-Content-Type-Options"
+    ],
+    "correctIndex": 3,
+    "explanation": "设 noSniff false 只删 nosniff 头。余默认留，MIME 嗅探保护缺席。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "页面带 CSP script-src self 及内联 script 块时浏览器怎样？\n\n```\napp.use(helmet({ contentSecurityPolicy: { directives: { scriptSrc: [\"'self'\"] } } }));\napp.get(\"/\", (req, res) => res.send(\"<script>alert(1)</script>\"));\n```",
+    "options": [
+      "浏览器在政策下挡内联脚本",
+      "标记可信内联脚本运行",
+      "Express 服务端剥 script 标签",
+      "500 响应取代页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "script-src self 无 nonce 或 hash 许不准内联执行。浏览器拒运行内联块。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "views"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "helmet 先跑后路由抛错时错误响应加固头怎样？\n\n```\napp.use(helmet());\napp.get(\"/boom\", () => { throw new Error(\"boom\"); });\n```",
+    "options": [
+      "头消失因为错误跳中间件",
+      "它们已在路由前由 helmet 设，错误响应保留它们",
+      "Express 错误时重生成全部头",
+      "只有状态变，毒余者"
+    ],
+    "correctIndex": 1,
+    "explanation": "头在中间件过时写响应。到后处理函数的错误因此仍带早设 Helmet 值。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "error-handling"
+    ]
+  }
+,
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "同窗口第三请求到达 max 2 时由何响应？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "200 ok，窗口仅建议",
+      "限额耗尽 503",
+      "429 Too Many Requests 处理函数不运行",
+      "重定向稍后重试"
+    ],
+    "correctIndex": 2,
+    "explanation": "前两请求耗桶，第三处理函数前被拒。客户端见默认 429 响应。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "skipFailedRequests 下 max 2 后三失败请求时第三怎样？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, skipFailedRequests: true });\napp.get(\"/x\", limiter, (req, res) => res.status(500).send(\"broken\"));\n```",
+    "options": [
+      "429，因为失败总计",
+      "200 ok 因为限流器当成功过它",
+      "未计请求挂起",
+      "处理函数仍运行发 500，配额不因失败动"
+    ],
+    "correctIndex": 3,
+    "explanation": "此选项错误响应排除计数。第三请求因此到处理函数再回其 500。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "配额用尽自定义处理函数运行时客户端收什么？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 1, handler: (req, res) => res.status(429).json({ error: \"slow down\" }) });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "处理函数 429 JSON {\"error\":\"slow down\"}",
+      "纯文本 Too Many Requests",
+      "200 ok 带警告头",
+      "重定向 /slow"
+    ],
+    "correctIndex": 0,
+    "explanation": "处理函数取代默认拒绝正文。超限客户端收其 JSON 形态状态 429。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "两设备共 user 7 且桶键 user id 时第三合并请求撞何？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, keyGenerator: (req) => String(req.userId) });\n```",
+    "options": [
+      "无；一用户设备各预算",
+      "429 跨两设备用户账户",
+      "IP 不同新桶",
+      "只有第二设备限"
+    ],
+    "correctIndex": 1,
+    "explanation": "按 user id 键把全设备汇一预算。第三合并请求超它被拒。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "首响应剩余预算计数器带何？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 5, standardHeaders: true });\napp.get(\"/x\", limiter, (req, res) => res.send(res.get(\"RateLimit-Remaining\") || \"none\"));\n```",
+    "options": [
+      "\"none\"，因为头只在 429 到",
+      "\"5\"，失败前不动",
+      "\"4\"，五预算耗一",
+      "改为原始重置时间戳"
+    ],
+    "correctIndex": 2,
+    "explanation": "标准头在处理函数前限流运行时设。耗五中一后剩 4。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "请求间一秒窗口过期后 max-1 客户端之后怎样？\n\n```\nconst limiter = rateLimit({ windowMs: 1000, limit: 1 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "仍挡至重启",
+      "默认退避挡一分钟",
+      "每窗口限额双倍",
+      "再允许，因为计数器窗口重置"
+    ],
+    "correctIndex": 3,
+    "explanation": "固定窗口过期清计数器。一秒过后同客户端新预算起。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "失败登录以 skipSuccessfulRequests 计时 max 2 第三坏尝试怎样？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, skipSuccessfulRequests: true });\napp.post(\"/login\", limiter, (req, res) => res.status(401).send(\"bad credentials\"));\n```",
+    "options": [
+      "429，因为两失败尝试耗预算",
+      "401 再，因为成功跳过",
+      "200 ok 后忽略失败",
+      "状态代锁 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有成功豁免，每 401 失败增计数器。第三尝试凭据查前以 429 节流。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "limit 0 时首请求收什么？\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 0 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "200 ok，零意无限",
+      "429 立即，窗起预算耗尽",
+      "无效限额校验 500",
+      "零禁用路由重定向"
+    ],
+    "correctIndex": 1,
+    "explanation": "限额零窗内不额度。首请求也被 429 拒。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "更严登录限流器许每窗五尝试时第六由何答？\n\n```\nconst loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true });\napp.post(\"/login\", loginLimiter, (req, res) => res.send(\"trying\"));\n```",
+    "options": [
+      "再凭据查 200 trying",
+      "限流器插验证码挑战",
+      "登录处理函数运行前 429",
+      "延迟慢响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "逐路由更严限额紧节流凭据猜测。窗内第六尝试永不到登录逻辑。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "两实例共一 Redis store 时已用客户端第二实例见何？\n\n```\nconst limiterA = rateLimit({ store: redisStore, windowMs: 60000, limit: 1 });\nconst limiterB = rateLimit({ store: redisStore, windowMs: 60000, limit: 1 });\n```",
+    "options": [
+      "新预算因为进程不同",
+      "头合并双限额",
+      "共享 store 启动错误",
+      "共享计数器，客户端已到限额"
+    ],
+    "correctIndex": 3,
+    "explanation": "两限流器读写同 Redis 计数器。无论哪实例收请求全机队预算因此守。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "deployment",
+      "clustering"
+    ]
+  }
+,
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "处理函数拼接 req.query.id 建 SQL 时输入 \"1 OR 1=1\" 启用何攻击？\n\n```\nconst sql = \"SELECT * FROM users WHERE id = \" + req.query.id;\ndb.query(sql);\n```",
+    "options": [
+      "SQL 注入改 WHERE 子句倾全部用户",
+      "无；拼接转义值",
+      "只有更慢查询",
+      "驱动自动参数化"
+    ],
+    "correctIndex": 0,
+    "explanation": "载荷成 SQL 文法一部分而非一值。字符串拼查询把语句逻辑控制权给攻击者。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation",
+      "query"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "模板 h1= name 且用户提交 script 标签为 name 时渲染何？\n\n```\napp.get(\"/\", (req, res) => res.render(\"hello\", { name: req.query.name }));\n```",
+    "options": [
+      "页中可执行 script 元素",
+      "自动转义脚本显为惰性文本",
+      "数据尖括号 500",
+      "因 render 意信任原始 HTML"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pug 式插值默认转义 HTML 元字符。提交标记因此显为文本而非执行。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "此白名单重定向对 next=https://evil.example 做什么？\n\n```\napp.get(\"/go\", (req, res) => {\n  const next = req.query.next;\n  if (!next || !next.startsWith(\"/\") || next.startsWith(\"//\")) return res.status(400).send(\"bad next\");\n  res.redirect(next);\n});\n```",
+    "options": [
+      "总重定向 evil origin",
+      "去域后本地重定向",
+      "以 400 拒因为只本地路径过",
+      "抛错因为重定向需绝对 URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "本地路径检查重定向前拒绝对和协议相对目标。evil URL 不过白名单得 400。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "response",
+      "query"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "5 MB JSON 正文贴到 10 kb 限额解析器时由何响应？\n\n```\napp.use(express.json({ limit: \"10kb\" }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"rejected\"));\n```",
+    "options": [
+      "200 in 静默截断后",
+      "400 rejected 因大小",
+      "路由带部分对象运行",
+      "413 rejected 来自解析器限额"
+    ],
+    "correctIndex": 3,
+    "explanation": "字节限额以 413 错误早中止超大载荷。处理函数浮现该状态而非解析无界输入。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "HTTP 请求命中重定向中间件后生产 app 时发何？\n\n```\napp.use((req, res, next) => req.secure ? next() : res.redirect(301, \"https://\" + req.get(\"host\") + req.originalUrl));\n```",
+    "options": [
+      "301 到同 URL https 上",
+      "明文 HTTP 响应",
+      "500 因为 secure false",
+      "标降级 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "不安全请求弹到 TLS 并保留路径查询。只有安全流量进应用处理函数。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment",
+      "request"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "跨站伪造 POST 到达 SameSite=Strict session app 时处理函数见何？\n\n```\n// session cookie set with sameSite: \"strict\"\napp.post(\"/transfer\", (req, res) => res.send(req.session.userId ? \"moved\" : \"anonymous\"));\n```",
+    "options": [
+      "受害者 userId，启用伪造转移",
+      "无 session cookie，处理函数当匿名",
+      "自动附 CSRF 令牌",
+      "Express 核心 403"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strict cookie 跨站 POST 扣。环境权威永不到处理函数，伪造转移不能骑 session。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "npm audit 报已装依赖关键公告时安全响应为何？\n\n```\n$ npm audit\n3 vulnerabilities (1 critical, 2 moderate)\n```",
+    "options": [
+      "无网络暴露忽略公告",
+      "删 package-lock.json 藏它们",
+      "打补丁或更新受影响包并重审",
+      "重启服务器清公告"
+    ],
+    "correctIndex": 2,
+    "explanation": "生产已知脆弱代码是可补丁风险。更新被标包消除暴露，而非绕它重启。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "此参数化处理函数对 id \"1 OR 1=1\" 做什么？\n\n```\napp.get(\"/user\", async (req, res) => {\n  const rows = await db.query(\"SELECT * FROM users WHERE id = ?\", [req.query.id]);\n  res.json(rows);\n});\n```",
+    "options": [
+      "跑注入 OR 子句返回全部用户",
+      "驱动语法错误抛",
+      "双引号自动转义",
+      "整字符串当一 id 值，不合任何用户"
+    ],
+    "correctIndex": 3,
+    "explanation": "驱动把值与 SQL 文本分开绑定。恶意字符串只能当数据比较，无行合它。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "query",
+      "validation"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "此处理函数原始查询输入回显为 HTML 时风险何在？\n\n```\napp.get(\"/hi\", (req, res) => res.send(\"<h1>Hello \" + req.query.name + \"</h1>\"));\n```",
+    "options": [
+      "反射 XSS：构造 name 可注可执行脚本",
+      "无，因为 send 转字符串",
+      "仅长名大响应",
+      "Express 自动 CSP 保护"
+    ],
+    "correctIndex": 0,
+    "explanation": "未转输入拼 HTML 让攻击者跳出标题。受害者跟构造链接在 origin 执行注入脚本。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "response",
+      "query"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "响应因无人禁用而广告 X-Powered-By: Express 时泄何信息？\n\n```\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Session 密钥",
+      "攻击者针对已知问题用的框架指纹提示",
+      "数据库连接串",
+      "头中用户密码"
+    ],
+    "correctIndex": 1,
+    "explanation": "powered-by 横幅免费命名栈。删它是简单卫生，拒攻击者即时指纹。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "app",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "子应用模板打印 title，父在挂载后设它时显何？\n\n```\nconst admin = express();\nadmin.set(\"view engine\", \"pug\");\nadmin.get(\"/\", (req, res) => res.render(\"dash\"));\napp.use(\"/admin\", admin);\napp.locals.title = \"ParentTitle\";\n```",
+    "options": [
+      "空，因为子应用忽略父 locals",
+      "晚 locals 启动错误",
+      "\"ParentTitle\" 经挂载时设置链继承",
+      "改显字面 app 名"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载把子应用配置查找链到父。父后设值对子渲染可见。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "GET /admin/who 从 req.app 发什么？\n\n```\nconst admin = express();\nadmin.set(\"name\", \"admin-sub\");\napp.set(\"name\", \"parent\");\nadmin.get(\"/who\", (req, res) => res.send(req.app.get(\"name\")));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"parent\"，因为 req.app 总外层 app",
+      "undefined，因为子应用藏设置",
+      "挂载路径 /admin",
+      "\"admin-sub\"，层执行中的 app"
+    ],
+    "correctIndex": 3,
+    "explanation": "子应用路由内 req.app 指向子应用。其自身 name 设置因此胜父值。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "此子应用挂载时记什么？\n\n```\nadmin.on(\"mount\", (parent) => console.log(parent === app));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "true 一次，处理函数传入父 app",
+      "无；mount 事件只 router",
+      "每请求 false",
+      "报错因为 on() 需 server"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂载在子发出事件一次带父引用。与 app 严格相等因此记 true。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "app"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "GET /admin/unknown 子应用无匹配时由何答？\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\napp.use((req, res) => res.status(404).send(\"parent missing\"));\n```",
+    "options": [
+      "子应用内置 404 页立即",
+      "\"parent missing\"，挂载穿过后",
+      "\"panel\" 作兜底",
+      "挂起因为穿过禁用"
+    ],
+    "correctIndex": 1,
+    "explanation": "未匹配子应用请求回控制父栈。后兜底然后产生其 404 响应。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "父日志中间件挂载前注册时子应用响应带何头？\n\n```\napp.use((req, res, next) => { res.set(\"X-Parent\", \"seen\"); next(); });\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "无头，子应用跳父中间件",
+      "仅穿过响应",
+      "X-Parent: seen 向内分发前设",
+      "两 app 重复头"
+    ],
+    "correctIndex": 2,
+    "explanation": "早父中间件在挂载层交控制子应用前运行。其头留进子应用响应。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "中间件挂载后注册且子应用响应时缺何头？\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\napp.use((req, res, next) => { res.set(\"X-Late\", \"no\"); next(); });\n```",
+    "options": [
+      "X-Late 在，序从不重要",
+      "两头都出现",
+      "请求在晚中间件 404",
+      "X-Late 缺因响应在子应用内结束"
+    ],
+    "correctIndex": 3,
+    "explanation": "子应用结束响应不调对外 next，后父层从不运行。X-Late 因此缺该答。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "两子应用在 /admin 与 /shop 时 GET /shop/cart 由何答？\n\n```\nconst shop = express();\nshop.get(\"/cart\", (req, res) => res.send(\"cart\")); app.use(\"/shop\", shop);\nconst admin = express();\nadmin.get(\"/cart\", (req, res) => res.send(\"admin cart\")); app.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"cart\" 按前缀分发进 shop 子应用",
+      "\"admin cart\" 来自首注册子应用",
+      "404 因为只许一子应用挂",
+      "两 cart 合并"
+    ],
+    "correctIndex": 0,
+    "explanation": "前缀分发为 /shop/cart 选 shop app。其相对 /cart 路由然后处理去前缀剩余。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "子应用无路径挂载时 GET /home 发什么？\n\n```\nconst site = express();\nsite.get(\"/home\", (req, res) => res.send(\"home\"));\napp.use(site);\n```",
+    "options": [
+      "404，因为子应用需前缀",
+      "\"home\" 挂根分发完整路径",
+      "重定向 /site/home",
+      "改父 index 路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "无路径挂载把子应用放 /，其路由见完整请求路径。/home 因此直接匹配。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "子应用本地覆盖 title 时其模板显何？\n\n```\nconst admin = express();\nadmin.locals.title = \"Admin\";\napp.locals.title = \"Parent\";\nadmin.set(\"view engine\", \"pug\");\nadmin.get(\"/\", (req, res) => res.render(\"dash\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"Parent\"，因为父总覆盖子",
+      "空，因为 locals 不能覆盖",
+      "\"Admin\" 来自子应用本地 locals 胜",
+      "重复 title 启动错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "执行子应用为其渲染合自身 locals 层。其 Admin 值因此遮继承父默认。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "GET /admin/panel/x 从子应用内发什么？\n\n```\nconst admin = express();\nadmin.get(\"/panel/x\", (req, res) => res.send(req.baseUrl + \"|\" + req.path));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"/admin/panel/x|/admin/panel/x\"",
+      "\"|/admin/panel/x\" 无挂载记录",
+      "\"/panel/x|/admin\" 逆序",
+      "\"/admin|/panel/x\" 前缀在 baseUrl 剩余在 path"
+    ],
+    "correctIndex": 3,
+    "explanation": "子应用内 baseUrl 记挂载前缀，path 是去前缀剩余。以竖线拼接显 /admin|/panel/x。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "/api 挂载中间件对恰 GET /api 记什么？\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(JSON.stringify(req.url)); next(); });\napp.get(\"/api\", (req, res) => res.send(\"root\"));\n```",
+    "options": [
+      "\"/\" 去前缀剩余",
+      "\"\" 空字符串",
+      "\"/api\" 未去前缀",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "从精确挂载 URL 去 /api 前缀剩下单斜杠。日志因此打印带引号斜杠剩余。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "挂载中间件调 next 后父路由运行，路由见何路径？\n\n```\napp.use(\"/api\", (req, res, next) => next());\napp.get(\"/api/items\", (req, res) => res.send(req.url));\n```",
+    "options": [
+      "\"/items\" 挂载外仍去前缀",
+      "\"/api/items\" 离挂载层后恢复",
+      "只有 \"/api\"",
+      "空 url"
+    ],
+    "correctIndex": 1,
+    "explanation": "去前缀只在挂载层内适用。其后父路由匹配并再见完整原始路径。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "/api 挂载加兜底时 GET /apiary 由何答？\n\n```\napp.use(\"/api\", (req, res) => res.send(\"api zone\"));\napp.use((req, res) => res.send(\"outside\"));\n```",
+    "options": [
+      "\"api zone\" 因为前缀是文本",
+      "挂载匹配 404",
+      "\"outside\"，因为 /apiary 越片段边界",
+      "\"apiary\" 路径回显"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载匹配要求前缀后片段边界。/apiary 是兄弟名，控制穿到 outside 兜底。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "数组挂载时 GET /b/x 发什么？\n\n```\napp.use([\"/a\", \"/b\"], (req, res) => res.send(\"zone:\" + req.baseUrl));\n```",
+    "options": [
+      "404 因为数组不能挂中间件",
+      "总用首条目 \"zone:/a\"",
+      "多路径挂载错误",
+      "\"zone:/b\" 第二挂载下分发"
+    ],
+    "correctIndex": 3,
+    "explanation": "数组每条目为其前缀注册层。/b 挂载匹配并把 /b 记 baseUrl。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "嵌套挂载 /api 然后 /v1 到达处理函数时记何 baseUrl 与 url？\n\n```\nconst v1 = express.Router();\nv1.get(\"/x\", (req, res) => res.send(req.baseUrl + \"|\" + req.url));\nconst api = express.Router();\napi.use(\"/v1\", v1);\napp.use(\"/api\", api);\n```",
+    "options": [
+      "\"/api/v1|/x\" 累积前缀与剩余",
+      "\"/v1|/api/x\" 仅最内挂载",
+      "\"|/api/v1/x\" 无 baseUrl",
+      "\"/api|/v1/x\" 仅首挂载"
+    ],
+    "correctIndex": 0,
+    "explanation": "每挂载把前缀追加 baseUrl 并去其前缀自 url。最内处理函数因此见 /api/v1 与 /x。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "router",
+      "request"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "/api 路由抛错且有路径挂错误处理函数存在时由何答？\n\n```\napp.get(\"/api/boom\", () => { throw new Error(\"api\"); });\napp.use(\"/api\", (err, req, res, next) => res.send(\"api handler\"));\napp.use((err, req, res, next) => res.send(\"global handler\"));\n```",
+    "options": [
+      "\"global handler\" 因为路径挂跳错误",
+      "\"api handler\" 限定 /api 子树",
+      "内置错误页",
+      "404 not found"
+    ],
+    "correctIndex": 1,
+    "explanation": "错误在 /api 挂载下产生，其限定错误层先匹配。该处理函数发 api handler 响应。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "此参数化挂载下 GET /org/42/members 发什么？\n\n```\nconst child = express.Router({ mergeParams: true });\nchild.get(\"/members\", (req, res) => res.send(req.params.orgId));\napp.use(\"/org/:orgId\", child);\n```",
+    "options": [
+      "undefined 因为挂载不能捕获",
+      "404 因为子路由缺 id",
+      "\"42\" mergeParams 带进来",
+      "完整路径字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载模式捕获 orgId，mergeParams 向子公开父捕获。处理函数因此发 42。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "两挂载共 /api 首调 next 时 GET /api/x 发何？\n\n```\napp.use(\"/api\", (req, res, next) => next());\napp.use(\"/api\", (req, res) => res.send(\"second mount\"));\n```",
+    "options": [
+      "404，因为重复挂载冲突",
+      "\"first mount\" 来自 next() 调用正文",
+      "两合响应",
+      "\"second mount\" 穿过到达"
+    ],
+    "correctIndex": 3,
+    "explanation": "注册序运行首挂载，它向后委托。第二 /api 层然后匹配发其响应。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "默认设置适用时 /API 挂载下 GET /api/x 由何答？\n\n```\napp.use(\"/API\", (req, res) => res.send(\"zone\"));\napp.use((req, res) => res.send(\"outside\"));\n```",
+    "options": [
+      "\"zone\" 因为默认匹配忽略大小写",
+      "\"outside\" 因为挂载大小写须合",
+      "301 到 /API/x",
+      "不合层 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "除非启用该设置，否则层大小写不敏感匹配。小写请求因此进大写挂载。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "挂载声明带尾斜杠时 GET /api/x 由何答？\n\n```\napp.use(\"/api/\", (req, res) => res.send(\"zone:\" + req.url));\n```",
+    "options": [
+      "404 因为尾斜杠使挂载无效",
+      "\"zone:/x\"，像 /api 挂载去剩余般处理",
+      "\"zone:/api/x\" 斜杠未去",
+      "重定向 /api/x"
+    ],
+    "correctIndex": 1,
+    "explanation": "尾斜杠挂载匹配时像普通前缀归一。/api 下请求向内分发以 /x 为剩余。",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "Express 5 中此 async 路由处理函数 reject 时由何答？\n\n```\napp.get(\"/down\", async (req, res) => { throw Object.assign(new Error(\"upstream down\"), { status: 503 }); });\napp.use((err, req, res, next) => res.status(err.status || 500).send(err.message));\n```",
+    "options": [
+      "挂起连接",
+      "200 空正文",
+      "错误处理函数 503 upstream down",
+      "404 因为 async 路由跳匹配"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 5 捕获 reject promise 并转发。错误处理函数读附 503 状态与消息。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "Express 4 中 async 处理函数 reject 无 catch 附着时请求怎样？\n\n```\napp.get(\"/x\", async (req, res) => { await Promise.reject(new Error(\"nope\")); });\n```",
+    "options": [
+      "Express 4 发内置 500 错误页",
+      "Express 5 转发追溯适用",
+      "处理函数自动重试",
+      "Express 不驱动响应，留未处理 reject"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 4 从不观察返回 promise，无东西把该 reject 转响应。请求停滞，Node 报未处理 rejection。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "链式 catch 转发此失败时由何答？\n\n```\napp.get(\"/feed\", (req, res, next) => {\n  loadFeed().then((data) => res.json(data)).catch(next);\n});\napp.use((err, req, res, next) => res.status(502).send(\"feed failed\"));\n```",
+    "options": [
+      "错误处理函数 502 feed failed",
+      "200 undefined JSON",
+      "等 loadFeed 永远挂起请求",
+      "404 因为 then 链跳路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "catch(next) 把 reject 理由传错误链。处理函数因此答 502 feed failed。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "此刻意 catch 内 awaited 数据库调 reject 时发何？\n\n```\napp.get(\"/items\", async (req, res) => {\n  try { res.json(await db.all()); }\n  catch { res.status(503).send(\"db unavailable\"); }\n});\n```",
+    "options": [
+      "Express 5 转发 reject 页",
+      "503 db unavailable 本地处理",
+      "200 空列表",
+      "未捕获 await 崩"
+    ],
+    "correctIndex": 1,
+    "explanation": "本地 catch 在 Express 转发要紧前截 reject。处理函数刻意答 503 db unavailable。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "第二 loader 失败时 Promise.all reject 时 Express 5 发何？\n\n```\napp.get(\"/both\", async (req, res) => {\n  const [a, b] = await Promise.all([loadA(), Promise.reject(new Error(\"b failed\"))]);\n  res.json({ a, b });\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "200 只载 a",
+      "部分 JSON 响应",
+      "500 b failed，来自 reject Promise.all 转发",
+      "404 因为一 loader 缺"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.all 以失败理由 reject，await 抛它。Express 5 把该 reject 转错误处理函数。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "此 Express 5 处理函数 await 成功 resolve 时发何？\n\n```\napp.get(\"/slow\", async (req, res) => { const v = await pause(10).then(() => 42); res.send(String(v)); });\n```",
+    "options": [
+      "await 前立即空 200",
+      "500 因为 async 处理函数不能发",
+      "next() 穿到 404",
+      "\"42\" awaited 值 resolve 后"
+    ],
+    "correctIndex": 3,
+    "explanation": "await 只暂停处理逻辑，不暂停响应生命周期。值 resolve 后处理函数正常发 42。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "response"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "此 async 函数内普通 throw 在 Express 5 成何？\n\n```\napp.get(\"/t\", async (req, res) => { throw new Error(\"async throw\"); });\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "reject promise 转错误处理函数发 async throw",
+      "同步启动崩",
+      "错误被吞挂请求",
+      "抛错路由 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "async 函数内 throw 使其 promise reject。Express 5 观察该 reject，错误处理函数发消息。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "catch 显式转发映射错误时由何响应？\n\n```\napp.get(\"/pay\", async (req, res, next) => {\n  try { await charge(); res.send(\"charged\"); }\n  catch (e) { next(Object.assign(new Error(\"payment failed\"), { status: 402 })); }\n});\napp.use((err, req, res, next) => res.status(err.status || 500).send(err.message));\n```",
+    "options": [
+      "200 charged 尽管失败",
+      "映射错误处理函数 402 payment failed",
+      "原始 charge 错误 500",
+      "挂起因为 next 来自 catch"
+    ],
+    "correctIndex": 1,
+    "explanation": "catch 把失败转带状态 402 领域错误。next(err) 递给处理函数，它发该码与消息。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "第二顺序 await 抛错时 Express 5 由何答？\n\n```\napp.get(\"/seq\", async (req, res) => {\n  const a = await stepOne();\n  const b = await stepTwo(a);\n  res.send(b);\n});\napp.use((err, req, res, next) => res.status(500).send(\"step failed\"));\n```",
+    "options": [
+      "首步结果总照发",
+      "200 空正文",
+      "500 step failed，来自转发的 reject",
+      "重定向因为 await 重启路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "任一 await throw 在该点 reject 处理函数 promise。Express 5 转发它，错误处理函数发 step failed。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "awaited 查询 rows resolve 时 GET /rows 发何正文？\n\n```\napp.get(\"/rows\", async (req, res) => { const rows = await db.query(\"SELECT 1\"); res.json(rows); });\n```",
+    "options": [
+      "pending promise 序列化 {}",
+      "500 因为 JSON 需 callback",
+      "回显查询串",
+      "resolve rows 作 JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "await 在 res.json 运行前产真 rows 值。响应因此带序列化 JSON 的查询结果。",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "response",
+      "json"
+    ]
+  }
+,
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "文件 note.txt 含 head 时 GET /f 发何正文？\n\n```\napp.get(\"/f\", (req, res) => {\n  fs.createReadStream(\"note.txt\").pipe(res, { end: false });\n  res.end(\"-tail\");\n});\n```",
+    "options": [
+      "流后手动 end 追加的 \"head-tail\"",
+      "\"head\" 仅，因为 pipe 结束响应",
+      "空正文",
+      "write-after-end 错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "end: false 在文件排完后保持响应开。后续 res.end 追加 -tail，产生 head-tail。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "这些写组装何正文？\n\n```\napp.get(\"/w\", (req, res) => { res.write(\"one-\"); res.write(\"two\"); res.end(); });\n```",
+    "options": [
+      "\"two\" 只保留最后写",
+      "\"one-two\" 块载荷拼接",
+      "数组打印 one-,two",
+      "500 因为 write 需 pipe"
+    ],
+    "correctIndex": 1,
+    "explanation": "每 write 按序向外流追加一块。客户端收 one-two 作完整正文。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "此处理函数 end 后写时浮现什么？\n\n```\napp.get(\"/late\", (req, res) => { res.end(\"done\"); res.write(\"late\"); });\napp.use((err, req, res, next) => console.log(err.code));\n```",
+    "options": [
+      "\"donelate\" 一正文",
+      "第二 200 响应",
+      "完成 writable 记的 ERR_STREAM_WRITE_AFTER_END",
+      "无，迟写静默丢"
+    ],
+    "correctIndex": 2,
+    "explanation": "迟写尝试时 writable 已完成。Node 同步把 write-after-end stream 错误抛入处理。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "延迟写前 flushHeaders 运行时客户端先见何？\n\n```\napp.get(\"/events\", async (req, res) => {\n  res.flushHeaders();\n  await pause(50);\n  res.write(\"data: ready\\n\\n\");\n  res.end();\n});\n```",
+    "options": [
+      "头只在 50 ms 正文写后",
+      "头需正文超时",
+      "分块编码错",
+      "状态头立即，然后数据帧"
+    ],
+    "correctIndex": 3,
+    "explanation": "flushHeaders 在任何正文存在前提交头块。客户端立即建立流，50 ms 后收帧。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "EventSource 连此端点时到何消息数据？\n\n```\napp.get(\"/sse\", (req, res) => {\n  res.set(\"Content-Type\", \"text/event-stream\");\n  res.write(\"data: hello\\n\\n\");\n});\n```",
+    "options": [
+      "data hello 的 message 事件",
+      "无，因为 res.write 缺 JSON",
+      "HTTP 错误帧",
+      "字面文本 data: hello 作页面 HTML"
+    ],
+    "correctIndex": 0,
+    "explanation": "data 字段加空行是一 SSE 帧。EventSource 因此分发 data 为 hello 的消息。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "背压下这些日志行按何序打印？\n\n```\napp.get(\"/bp\", (req, res) => {\n  if (!res.write(\"chunk\")) res.once(\"drain\", () => { console.log(\"drained\"); res.end(); });\n  console.log(\"after write\");\n});\n```",
+    "options": [
+      "总 drained 先于 after write",
+      "先 after write，buffer 空时才 drained",
+      "无行因为 write 失败",
+      "drain 处理代错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "同步日志在 write 返回 false 后立即运行。drain 监听器套接字空间恢复时稍后发。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "客户端流中途断开时此清理完成何？\n\n```\nconst src = fs.createReadStream(\"big.bin\");\nreq.on(\"close\", () => src.destroy());\nsrc.pipe(res);\n```",
+    "options": [
+      "永向死套接字尝试写",
+      "自动重启下载",
+      "毁文件流，停无用磁盘读",
+      "响转重定向"
+    ],
+    "correctIndex": 2,
+    "explanation": "close 监听器消费者消失时拆生产者。文件读停而非在死响应烧资源。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "源发任何字节前出错且处理函数监听它时由何答？\n\n```\napp.get(\"/f\", (req, res) => {\n  const s = makeFailingStream();\n  s.on(\"error\", () => res.status(500).send(\"stream failed\"));\n  s.pipe(res);\n});\n```",
+    "options": [
+      "200 空正文",
+      "挂起因为 pipe 藏错误",
+      "静态穿过 404",
+      "源错误监听器 500 stream failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "pipe 不转发源错误，显式监听器重要。无字节写时它仍可干净答 500。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "未设 Content-Length 两写出时客户端重组何？\n\n```\napp.get(\"/c\", (req, res) => { res.write(\"ab\"); res.end(\"cd\"); });\n```",
+    "options": [
+      "分块传输解码 \"abcd\"",
+      "\"ab\" 截断正文",
+      "JSON {\"0\":\"ab\"} framing",
+      "错因为需长"
+    ],
+    "correctIndex": 0,
+    "explanation": "未知长响应使用分块编码。客户端透明把 ab 与 cd 拼 abcd。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "transform 大写管块时输入 a 后 b 时 GET /up 发何正文？\n\n```\nimport { Transform } from \"node:stream\";\nconst up = new Transform({ transform(c, e, cb) { cb(null, c.toString().toUpperCase()); } });\napp.get(\"/up\", (req, res) => Readable.from([\"a\", \"b\"]).pipe(up).pipe(res));\n```",
+    "options": [
+      "\"ab\" transform 不变",
+      "\"AB\" transform stream 每块大写后",
+      "只首块 \"A\"",
+      "500 因为 pipe 链无效"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stream 经 transform 管进 res 组合。每块交付前大写，得 AB。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "直接对端是代理且 X-Forwarded-For 列 203.0.113.9, 10.0.0.1 时 trust proxy 2 下 req.ip 是何？\n\n```\napp.set(\"trust proxy\", 2);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "10.0.0.1，只信最近跳",
+      "直接对端套接字地址",
+      "203.0.113.9，向外信两转发跳至客户端",
+      "空值因为 2 超链"
+    ],
+    "correctIndex": 2,
+    "explanation": "信两跳走过转发两条目到原始客户端。req.ip 因此解析 203.0.113.9。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "自定义 trust 只接受 10.0.0.5 直接对端时他对端发 X-Forwarded-For 使 req.ip 何？\n\n```\napp.set(\"trust proxy\", (addr) => addr === \"10.0.0.5\");\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "转发客户端地址总照",
+      "undefined",
+      "X-Forwarded-Host 值",
+      "直接对端地址，因为跳不可信"
+    ],
+    "correctIndex": 3,
+    "explanation": "函数拒该对端，转发数据被忽略。req.ip 回落实际套接字对端地址。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "一可信 HTTPS 代理后此发什么？\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/p\", (req, res) => res.send(req.protocol + \":\" + req.secure));\n```",
+    "options": [
+      "\"https:true\" 来自 X-Forwarded-Proto",
+      "\"http:false\" 来自本地套接字",
+      "\"https:false\" 头套接混",
+      "500 因为 protocol 需本地 TLS"
+    ],
+    "correctIndex": 0,
+    "explanation": "一可信跳让转发 proto 权威。protocol 与 secure 都描述外部 HTTPS 请求。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "代理不设 X-Forwarded-For 时 trust proxy 启用下 req.ip 报何？\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "cookie 猜末用户地址",
+      "代理套接字对端，此部署 10.0.0.1",
+      "空字符串",
+      "服务器主机名"
+    ],
+    "correctIndex": 1,
+    "explanation": "信任不能虚构缺头。无转发链时直接代理对端是 Express 唯一客户端地址。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "直接互联网客户端伪造 X-Forwarded-For 198.51.100.7 且 trust proxy true 时 req.ip 是何？\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "真套接字对端，防伪",
+      "TLS 证链最后代理",
+      "198.51.100.7，全面信任信伪造值",
+      "undefined 因为直接客户端不能设它"
+    ],
+    "correctIndex": 2,
+    "explanation": "全面信任原样接受客户端供转发头。这正是直接暴露 true 让客户端伪造表面地址原因。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "可信代理转发两地址时 join req.ips 产生何？\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ips\", (req, res) => res.send(req.ips.join(\",\")));\n```",
+    "options": [
+      "只有 req.ip 重复两次",
+      "含 Express 服务器套接字对端",
+      "字母排序列表",
+      "代理所发最近优先转发链"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.ips 按代理序公开已解析转发链。join 它复现近 app 跳优先。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "trust 函数记其 addr 参数时首跳收何？\n\n```\napp.set(\"trust proxy\", (addr, hop) => { console.log(addr, hop); return hop === 0; });\n```",
+    "options": [
+      "hop 0 直接套接字对端地址",
+      "Host 头值",
+      "最左 XFF 条目原始客户端",
+      "服务器监听地址"
+    ],
+    "correctIndex": 0,
+    "explanation": "求值从套接字对端起向外走。hop 零因此函数决定直接连接地址。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "可信终止代理后建外部 https URL 时出现何 scheme？\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/link\", (req, res) => res.send(req.protocol + \"://\" + req.get(\"host\") + \"/done\"));\n```",
+    "options": [
+      "代理到 app 套接字 http",
+      "转发 proto https",
+      "ftp 因为代理终止 HTTP 动词",
+      "冒号前空 scheme"
+    ],
+    "correctIndex": 1,
+    "explanation": "可信转发 proto 即使本地跳明文也驱动 req.protocol。生成链接因此用公共 https scheme。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "req.ip 显可信代理后客户端时套接字对端报何？\n\n```\napp.get(\"/both\", (req, res) => res.send(req.socket.remoteAddress + \"/\" + req.ip));\n```",
+    "options": [
+      "斜杠两侧都是客户端",
+      "服务器地址首，代理次",
+      "代理对端首，转发客户端次",
+      "代理后两者皆 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "套接字总命名连接者，req.ip 应用信任呈现客户端。那对因此读代理/客户端。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "X-Forwarded-For 带空格到达：\" 203.0.113.9 , 10.0.0.1 \" 全信时 req.ip 是何？\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "\" 203.0.113.9 \" 保空格",
+      "10.0.0.1 因为空格反信任",
+      "undefined 因为头畸形",
+      "\"203.0.113.9\" 链头修剪"
+    ],
+    "correctIndex": 3,
+    "explanation": "转发解析修剪逗号分隔条目周围空白。客户端地址因此干净出现 203.0.113.9。",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  }
+,
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "此 cluster 入口何分支启动 app？\n\n```\nimport cluster from \"node:cluster\";\nif (cluster.isPrimary) { cluster.fork(); } else { startServer(); }\n```",
+    "options": [
+      "Workers 跑 startServer，primary 只 fork",
+      "每进程两分支都跑服务器启动",
+      "Primary 服务请求 workers fork",
+      "无运行因为 cluster 需 PM2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Primary 独占 fork 子进程，每 worker 走 else 分支。startServer 因此只在 workers 内跑。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "机器报 4 CPU 时此 fork 循环建多少 worker？\n\n```\nimport os from \"node:os\";\nfor (let i = 0; i < os.cpus().length; i++) cluster.fork();\n```",
+    "options": [
+      "一 worker 共",
+      "四 workers，每报 CPU 一",
+      "循环界八 workers",
+      "无 workers 因为 cpus 需标志"
+    ],
+    "correctIndex": 1,
+    "explanation": "循环界是 OS 报 CPU 数。4 核报时 fork 四 worker 进程。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "无亲和内存计数器跨 cluster worker 每请求增时何不可靠？\n\n```\nlet count = 0;\napp.get(\"/n\", (req, res) => res.send(String(++count)));\n```",
+    "options": [
+      "计数跨全请求单调升",
+      "Express 共享数字抛错",
+      "连续响应可重复低数因为独立 worker 持独立计数器",
+      "Primary 自动合计数"
+    ],
+    "correctIndex": 2,
+    "explanation": "每 worker 自有 count 变量，内核或把连续请求交不同 worker。单调总量需共享 store。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "worker 监听后发 ready IPC 消息时 primary 记何？\n\n```\n// worker: process.send({ ready: true });\n// primary:\ncluster.on(\"message\", (worker, msg) => console.log(\"worker\", worker.id, msg.ready));\n```",
+    "options": [
+      "无，IPC 需 HTTP",
+      "fork 错误因为 send 只 worker",
+      "最后客户端请求路径",
+      "worker id 与其 ready 消息 true"
+    ],
+    "correctIndex": 3,
+    "explanation": "process.send 经 IPC 通道把对象递 primary message 监听器。日志打印 worker id 带 true 就绪。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "Workers 都监听 3000 时重复 GET /pid 响应可显何？\n\n```\napp.get(\"/pid\", (req, res) => res.send(String(process.pid)));\n```",
+    "options": [
+      "随时间不同 worker pids，内核分发连接",
+      "总是 primary pid",
+      "409 因为只许一 pid 绑",
+      "共享套接字空正文"
+    ],
+    "correctIndex": 0,
+    "explanation": "全 workers 从共享套接字接受，连续连接或落不同进程。pid 因此在 worker id 间变化。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "pm2 start app.js -i 4 跑什么？\n\n```\n$ pm2 start app.js -i 4\n```",
+    "options": [
+      "一进程四 watcher",
+      "app.js 四集群实例",
+      "四顺序重启后退出",
+      "四套件测试跑"
+    ],
+    "correctIndex": 1,
+    "explanation": "-i 标志在 cluster 模式设实例数。PM2 因此 fork Express 入口脚本四受监管副本。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "worker 以码 1 退出时此 primary 处理函数做什么？\n\n```\ncluster.on(\"exit\", (worker, code) => { if (code !== 0) cluster.fork(); });\n```",
+    "options": [
+      "忽略缩小容量",
+      "重启 Express 路由表",
+      "崩容量 fork 替代 worker",
+      "立即退出 primary"
+    ],
+    "correctIndex": 2,
+    "explanation": "非零退出示值得替代崩溃。处理函数 fork 新 worker 恢复机队规模。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "Sessions 活于全 workers 共 Redis 时计数器跨 workers 怎样？\n\n```\napp.get(\"/n\", async (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "worker 变时重置",
+      "每 worker 双倍",
+      "抛错因为 session 不能集群",
+      "一致增，因为 session 状态来自共享 store"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redis 支持 store 把 session 记录集中 worker 内存外。任一载 session 的 worker 继续同计数。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "sessions",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "一 worker 跑长同步循环时他 workers 怎样？\n\n```\napp.get(\"/burn\", (req, res) => { const end = Date.now() + 5000; while (Date.now() < end) {} res.send(\"burned\"); });\n```",
+    "options": [
+      "只有烧的 worker 停，他者续接请求",
+      "全 workers 同冻",
+      "Primary 自动杀循环",
+      "请求 primary 内存排队"
+    ],
+    "correctIndex": 0,
+    "explanation": "每 worker 自有事件循环，阻塞工作饱和一进程核。同级 workers 在其核续服务。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "fork worker 进程内此打印何？\n\n```\nimport cluster from \"node:cluster\";\nconsole.log(cluster.isWorker, cluster.isPrimary);\n```",
+    "options": [
+      "true true",
+      "true false 对 isWorker 与 isPrimary",
+      "false true 仅 workers",
+      "workers 中 undefined 值"
+    ],
+    "correctIndex": 1,
+    "explanation": "Workers 报 isWorker true isPrimary false。Primary 反那对。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  }
+,
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "慢请求活跃时 SIGTERM 到达此处理函数让何发生？\n\n```\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n});\n```",
+    "options": [
+      "慢请求立即中止",
+      "进程在 close callback 记账前退出",
+      "新连接停，活跃请求完后退出",
+      "无因为 SIGTERM 需标志"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.close() 排已建连接然后退出。在途慢请求完成而非被切。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "就绪在关机开始时翻转后 GET /ready 发何？\n\n```\nlet draining = false;\nprocess.on(\"SIGTERM\", () => { draining = true; server.close(); });\napp.get(\"/ready\", (req, res) => res.status(draining ? 503 : 200).send(draining ? \"draining\" : \"ready\"));\n```",
+    "options": [
+      "200 ready 永至进程死",
+      "404 因为就绪路由在信号消失",
+      "重定向 /health",
+      "503 draining，均衡器停往此处路由"
+    ],
+    "correctIndex": 3,
+    "explanation": "该标志在监听关前翻就绪。负载均衡器因此停发新工作，排水进行。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "proxy"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "两 SIGTERM 快速到达此防护完成何？\n\n```\nlet shuttingDown = false;\nprocess.on(\"SIGTERM\", () => {\n  if (shuttingDown) return;\n  shuttingDown = true;\n  server.close(() => process.exit(0));\n});\n```",
+    "options": [
+      "清理运行一次；重复信号成无操作",
+      "它在 OS 层挡第二信号",
+      "无论如何两 close 竞安全跑",
+      "它把第二信号转 SIGKILL"
+    ],
+    "correctIndex": 0,
+    "explanation": "布尔让关机幂等。重复信号不能启动第二竞争 close 序。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "此设置排水超五秒后接下来怎样？\n\n```\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n  setTimeout(() => { server.closeAllConnections(); process.exit(1); }, 5000);\n});\n```",
+    "options": [
+      "close 自动取消计时器",
+      "剩余连接毁进程退 1",
+      "关机无限延长",
+      "慢请求他处重试"
+    ],
+    "correctIndex": 1,
+    "explanation": "截止期在优雅排水停滞时强制拆。活跃套接字毁，退出码 1 报强制路径。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "终端 Ctrl-C 给此 app 发 SIGINT 时跑何？\n\n```\nprocess.on(\"SIGINT\", () => server.close(() => process.exit(0)));\n```",
+    "options": [
+      "无，终端默认 kill -9",
+      "新鲜路由 Express 重启",
+      "同 SIGTERM 处理优雅关序",
+      "静态文件刷客户端"
+    ],
+    "correctIndex": 2,
+    "explanation": "SIGINT 触发注册处理函数。服务器排水然后退 0，就像编排关机。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "在途响应待发时 close 开始其客户端收何？\n\n```\n// handler will res.send(\"done\") after its async work\nserver.close(() => console.log(\"drained\"));\n```",
+    "options": [
+      "无字节重置连接",
+      "进程退后追加 done",
+      "close 自行生成 503",
+      "完整 done 响应，然后 drained 日志"
+    ],
+    "correctIndex": 3,
+    "explanation": "排水时允许现有连接完成。callback 只在该响应发后记日志。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "response"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "callback 关池时关机日志行按何序出现？\n\n```\nserver.close(async () => { await pool.end(); console.log(\"pool closed\"); process.exit(0); });\nconsole.log(\"closing http\");\n```",
+    "options": [
+      "先 closing http，pool closed 排水完后",
+      "先 pool closed 后 closing http",
+      "同时两者",
+      "无因为 pool.end 挡退出"
+    ],
+    "correctIndex": 0,
+    "explanation": "同步日志在 close 开始时跑，callback 等连接。之后才关池退进程。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "排水时 liveness 保持 ready 失败时探针见何？\n\n```\napp.get(\"/live\", (req, res) => res.send(\"alive\"));\napp.get(\"/ready\", (req, res) => res.status(draining ? 503 : 200).send(\"state\"));\n```",
+    "options": [
+      "两者失败致立即重启杀",
+      "Live 回 200 alive ready 回 503",
+      "两者回 200 至退出",
+      "Ready 回 200 live 失败"
+    ],
+    "correctIndex": 1,
+    "explanation": "Liveness 答仍动进程健康，readiness 把关流量。分开它们防编排者过早杀排水实例。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "server.close() 开始后新客户端连接时怎样？\n\n```\nserver.close();\n```",
+    "options": [
+      "当新鲜 keep-alive 接受",
+      "backlog 中永远等",
+      "已关监听器拒新连接",
+      "升 worker 套接字"
+    ],
+    "correctIndex": 2,
+    "explanation": "close() 立即关监听套接字。新连接尝试因此被拒，旧连接排水。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "清理完此行运行时平台观察何退出状态？\n\n```\nserver.close(() => process.exit(0));\n```",
+    "options": [
+      "1 因为关机是错误",
+      "无显式码，信号随机",
+      "143 来自 SIGTERM 传播",
+      "0 完成刻意关机"
+    ],
+    "correctIndex": 3,
+    "explanation": "成功清理后显式 exit(0) 报成功。平台以该状态区分计划排水与崩溃。",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "--view=ejs 跑生成器 myapp 后出现何？\n\n```\n$ npx express-generator --view=ejs myapp\n```",
+    "options": [
+      "myapp 文件夹含 bin/www、app.js、routes 与 EJS 视图",
+      "只有 server.js 带原始 http",
+      "错误，因为 npx 不能取生成器",
+      "Docker 镜像定义"
+    ],
+    "correctIndex": 0,
+    "explanation": "CLI 建带常规布局和 EJS 启动视图的项目目录。可执行入口和接线文件是那脚手架一部分。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "新鲜生成 app 运行中 GET /stylesheets/style.css 回何？\n\n```\n// scaffolded with the default CSS option\n```",
+    "options": [
+      "404，生成 app 无样式表交付",
+      "200 带 public/stylesheets 启动样式表",
+      "500 因为 CSS 需预处理器",
+      "Pug 模板渲染为 CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "脚手架含 public 下默认样式表。静态中间件开箱在 stylesheets 路径服务它。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "pug 脚手架主页渲染其标题时 GET / 显何？\n\n```\n// routes/index.js passes title: \"Express\" to res.render(\"index\")\n```",
+    "options": [
+      "字面模板源",
+      "JSON {\"title\":\"Express\"}",
+      "Express 作启动视图页面标题",
+      "500 因为 pug 需手动 app.engine 接线"
+    ],
+    "correctIndex": 2,
+    "explanation": "生成器预接 Pug 引擎和 index 路由。启动模板打印其收到 Express 标题。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "--css=sass 生成完后项目含何额外启动？\n\n```\n$ npx express-generator --css=sass styled\n```",
+    "options": [
+      "只有改名普通 CSS 文件",
+      "样式数据库 schema",
+      "Express 核心注入内联样式",
+      "样式管道 Sass 工具链与启动 .scss 源"
+    ],
+    "correctIndex": 3,
+    "explanation": "css 选项装与选择匹配预处理器支持。Sass 源与依赖随脚手架来。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "生成器在已有 app.js 且文件冲突目录跑无 --force 时何护工作？\n\n```\n$ npx express-generator existing-app\n```",
+    "options": [
+      "生成拒绝或跳冲突文件除非强制",
+      "冲突总静默覆盖",
+      "Express 自动合文件",
+      "目录先删"
+    ],
+    "correctIndex": 0,
+    "explanation": "存在检查默认防护非空目标。手写文件活，除非操作者刻意传 --force。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "生成 app 启用 DEBUG namespace 输出时 npm start 显何？\n\n```\n$ DEBUG=myapp:* npm start\n```",
+    "options": [
+      "只有未捕获异常",
+      "bin/www 与 app.js 接线 myapp namespace 调试行",
+      "生产压缩报告",
+      "生成器帮助文本"
+    ],
+    "correctIndex": 1,
+    "explanation": "脚手架用带 namespace logger 的 debug 包。启用项目 namespace 浮现其启动与 HTTP 调试行。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "npm install 后生成项目首 git status 时何把 node_modules 挡外？\n\n```\n$ git status --short\n```",
+    "options": [
+      "无，Express 提交 node_modules",
+      "Git 默认忽略全文件夹",
+      "生成 .gitignore 排除 node_modules",
+      "package-lock.json 藏已装树"
+    ],
+    "correctIndex": 2,
+    "explanation": "脚手架交付已装依赖忽略规则。node_modules 因此新鲜仓库未追踪。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "生成 routes/users.js 挂 /users 时新鲜脚手架中 GET /users/ 发何？\n\n```\n// routes/users.js starter handler\n```",
+    "options": [
+      "数据库支持用户列表",
+      "404 因为 users 路由先需认证",
+      "改 index 页",
+      "users router 启动响应文本"
+    ],
+    "correctIndex": 3,
+    "explanation": "启动 users router 以占位文本答其挂载路径。它演示挂载直至开发者换真处理函数。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "新鲜生成 app 请求未知路径回何？\n\n```\n// app.js registers routes, then a 404 handler, then error handlers\n```",
+    "options": [
+      "生成 404 错误响应",
+      "主页",
+      "挂起因为未知路径跳中间件",
+      "静态目录列表"
+    ],
+    "correctIndex": 0,
+    "explanation": "脚手架在 router 后放兜底 404 层。未知路径因此收生成错误页。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "给生成器 CLI 传 --help 时打印何？\n\n```\n$ npx express-generator --help\n```",
+    "options": [
+      "生成 app 运行中",
+      "用法选项如 --view、--css、--force",
+      "静默新项目",
+      "Node 版本细节只有"
+    ],
+    "correctIndex": 1,
+    "explanation": "帮助短路生成并列 CLI 面。开发者脚手架前确认引擎和预处理器选择。",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "登录设 session cookie 然后经 agent 调 /me 时怎样？\n\n```\nconst agent = request.agent(app);\nawait agent.post(\"/login\").send({ user: \"ada\" });\nconst res = await agent.get(\"/me\");\n```",
+    "options": [
+      "401，因为 agents 丢 cookie",
+      "强制新匿名 session",
+      "/me 处理函数见 session cookie 回用户",
+      "登录请求隐式重复"
+    ],
+    "correctIndex": 2,
+    "explanation": "agent 存登录 Set-Cookie 并在后调用重播。/me 因此对 ada 已认证运行。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "此期望对未知路由验何？\n\n```\nawait request(app).get(\"/missing\").expect(404);\n```",
+    "options": [
+      "supertest 自身回 404 状态对象",
+      "无，expect 只查正文",
+      "/missing 注册了路由",
+      "app 回其默认 404 处理"
+    ],
+    "correctIndex": 3,
+    "explanation": "await 链跑请求并查状态码。app 对未知路径答 404 时测试过。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "测试服务器 listen(0) 绑时测试如何知其地址？\n\n```\nconst server = app.listen(0);\nconst base = \"http://127.0.0.1:\" + server.address().port;\n```",
+    "options": [
+      "从 server.address() 读 OS 分配临时端口",
+      "猜 3000 端口",
+      "后解析请求 URL",
+      "0 端口意测试不能连"
+    ],
+    "correctIndex": 0,
+    "explanation": "临时绑定仍经 address() 报所选端口。测试从该具体号建 base URL。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "套件从不关其 listen(0) 服务器时运行结束现何症状？\n\n```\n// afterAll omitted: server stays listening\n```",
+    "options": [
+      "测试仍立即退",
+      "runner 挂或警告未关句柄直至强制退",
+      "断言重跑",
+      "端口静默留给下套件"
+    ],
+    "correctIndex": 1,
+    "explanation": "未关监听器断言完后扎根事件循环。runner 投诉或挂直至句柄关闭。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "此 supertest 调用处理函数读何头？\n\n```\nawait request(app).get(\"/me\").set(\"Authorization\", \"Bearer tok\").expect(200);\n```",
+    "options": [
+      "无，set() 只影响响应",
+      "名 token 查询参数",
+      "Bearer tok 经 req.get(\"authorization\")",
+      "改 res.locals token"
+    ],
+    "correctIndex": 2,
+    "explanation": "set() 像客户端一样加请求头。处理函数因此可从 authorization 头读 bearer 令牌。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "request"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "supertest .send 发 JSON 对象时处理函数收何？\n\n```\nawait request(app).post(\"/items\").send({ name: \"pen\" }).expect(201);\n```",
+    "options": [
+      "名 pen 查询串",
+      "空正文除非表单编码",
+      "res.locals 对象",
+      "req.body 解析 { name: \"pen\" } 带 JSON 内容类型"
+    ],
+    "correctIndex": 3,
+    "explanation": "对象 send() 序列化 JSON 并设内容类型。app 正解析器为处理函数重构同对象。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "此处理函数观察何查询值？\n\n```\nawait request(app).get(\"/s\").query({ q: \"node\" }).expect(200);\n// handler reads req.query.q\n```",
+    "options": [
+      "\"node\" 来自构造查询串",
+      "undefined，query() 设头",
+      "正文字段代替 query",
+      "路由路径 /s?query"
+    ],
+    "correctIndex": 0,
+    "explanation": "query() 给测试请求附加编码查询串。handler 中 req.query.q 因此读 node。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "query"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "两链 expects 查状态正文时两者须满足何测试才过？\n\n```\nawait request(app).get(\"/data\").expect(200).expect({ ok: true });\n```",
+    "options": [
+      "只有最后期望运行",
+      "状态 200 与正文深等 { ok: true }",
+      "任一期望过够",
+      "首 expect 注册路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "链式期望是同一响应累积断言。状态或正文任一失败都败 awaited 测试。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "导入路由前 stub 服务放 app.locals 时处理函数用何？\n\n```\napp.locals.db = { all: async () => [{ id: 1 }] };\nawait request(app).get(\"/rows\").expect(200);\n```",
+    "options": [
+      "总真生产数据库",
+      "错误因为 locals 不能持服务",
+      "经 app.locals 注入 stubbed db",
+      "supertest 建第二 app 实例"
+    ],
+    "correctIndex": 2,
+    "explanation": "从 locals 读协作者的处理函数收测试替身。套件因此无真数据库连接运行。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "locals",
+      "app"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "此 callback 式测试对响应文本断言时查何？\n\n```\nrequest(app).get(\"/hi\").end((err, res) => {\n  expect(res.text).toContain(\"hello\");\n});\n```",
+    "options": [
+      "只有无网络错误发生",
+      "只有状态行",
+      "res.send 写文件",
+      "响应文本含 hello，成功时 err null"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应完后 end 把 err 与 res 递 callback。读 res.text 验正文 hello 内容。",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "启动时必需密钥缺环境时应怎样？\n\n```\nif (!process.env.SESSION_SECRET) throw new Error(\"SESSION_SECRET required\");\n```",
+    "options": [
+      "启动快速失败而非误配运行",
+      "app 以公开默认密钥启动",
+      "Express 生成打印密钥",
+      "Session 静默自禁用"
+    ],
+    "correctIndex": 0,
+    "explanation": "快速失败防降级部署接流量。误配在启动浮现，而非后微妙认证 bug。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "CI 跑 npm ci 但 package.json 与 lockfile 不合时怎样？\n\n```\n$ npm ci\n```",
+    "options": [
+      "npm ci 静默重生成 lockfile",
+      "任何构建步前安装大声失败",
+      "旧版本无论如何部署",
+      "Express 路由回落缓存模块"
+    ],
+    "correctIndex": 1,
+    "explanation": "npm ci 设计上拒不同步 manifest。该严谨防管道发无人测依赖树。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "滚动部署旧实例就绪翻假时新流量去何？\n\n```\n// /ready returns 503 on the draining instance\n```",
+    "options": [
+      "无论如何排排水实例",
+      "全实例更新前流量停",
+      "他就绪实例收，旧工作完成时",
+      "排水实例立即重启"
+    ],
+    "correctIndex": 2,
+    "explanation": "撤就绪把均衡器引向健康替代。旧实例在途请求排水时仍完成。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "数据库未 emit open 时此就绪端点发何？\n\n```\nlet dbReady = false;\ndb.once(\"open\", () => { dbReady = true; });\napp.get(\"/ready\", (req, res) => res.status(dbReady ? 200 : 503).send(dbReady ? \"ready\" : \"waiting\"));\n```",
+    "options": [
+      "200 ready 因为端口监听",
+      "404 因为就绪需 router",
+      "重定向 /health",
+      "503 waiting 直至依赖信号 open"
+    ],
+    "correctIndex": 3,
+    "explanation": "仅监听不证依赖工作。该端点扣就绪直至数据库 open 事件翻标志。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "testing"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "Nginx 在 X-Forwarded-For 转发真客户端时正确信任下 req.ip 报何？\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "可信跳转发客户端地址",
+      "总是 nginx 环回地址",
+      "服务器主机名",
+      "空值因为代理藏 IP"
+    ],
+    "correctIndex": 0,
+    "explanation": "一可信代理跳让转发地址权威。req.ip 因此显末客户端而非 nginx。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "session 密钥硬编码提交 app.js 中时私有仓库也错在何？\n\n```\napp.use(session({ secret: \"prod-secret-123\" }));\n```",
+    "options": [
+      "仓库永私则无事",
+      "密钥活历史或泄；应属运行时配置",
+      "硬编码密钥运行时更快",
+      "Express 自动轮硬编码密钥"
+    ],
+    "correctIndex": 1,
+    "explanation": "已提交凭据改版后仍在版本历史。运行时注入允许轮换，泄漏不变永久。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "同构建工件不同 env 文件跑预发与生产时何保持相同？\n\n```\n# PORT and SESSION_SECRET differ; code and lockfile identical\n```",
+    "options": [
+      "密钥和主机名",
+      "数据库内容",
+      "共享构建的应用代码与依赖树",
+      "TLS 证书"
+    ],
+    "correctIndex": 2,
+    "explanation": "配置外化让一工件服务每环境。阶段间只改注入值如端口密钥。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "Liveness 在楔住实例上持续失败时平台做什么？\n\n```\n// GET /live times out repeatedly\n```",
+    "options": [
+      "往它路由更多流量",
+      "也禁他实例",
+      "删其 Express 路由",
+      "重启实例望恢复"
+    ],
+    "correctIndex": 3,
+    "explanation": "Liveness 失败示等待不能恢复的进程。平台重启它恢复健康实例。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "部署在途请求时 SIGTERM 到达客户端应见何？\n\n```\nprocess.on(\"SIGTERM\", () => server.close(() => process.exit(0)));\n```",
+    "options": [
+      "响应完成，新连接停",
+      "连接断总切",
+      "Express 自盖重试",
+      "部署中止全实例"
+    ],
+    "correctIndex": 0,
+    "explanation": "优雅关在退出前排已建工作。滚动部署因此替换实例不断活跃请求。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "平台设 PORT=5000 时此 listen 调用用何号？\n\n```\nconst port = Number(process.env.PORT);\napp.listen(port);\n```",
+    "options": [
+      "3000 默认 Express 端口",
+      "5000 环境字符串转来",
+      "随机临时端口",
+      "80 特权兜底"
+    ],
+    "correctIndex": 1,
+    "explanation": "Number() 把注入字符串转数字端口。listen 因此绑平台要求 5000。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "app"
+    ]
+  }
+,
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "dev 格式下 POST /items 产生何？\n\n```\napp.use(morgan(\"dev\"));\napp.post(\"/items\", (req, res) => res.status(201).send(\"made\"));\n```",
+    "options": [
+      "进程退前无输出",
+      "只有 JSON 文档",
+      "如 POST /items 201 带响应时间终端行",
+      "错误因为 dev 需文件流"
+    ],
+    "correctIndex": 2,
+    "explanation": "dev 格式每完成响应写简洁彩色访问行。201 POST 因此记方法、路径、状态和时序。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "自定义 token 读 x-request-id 头时 GET /x 对该头记何？\n\n```\nmorgan.token(\"rid\", (req) => req.get(\"x-request-id\"));\napp.use(morgan(\":rid :method :url\"));\n```",
+    "options": [
+      "路由路径两遍",
+      "undefined 因为自定义 token 需 res",
+      "无论头生成 UUID",
+      "方法 url 前所供 request-id 值"
+    ],
+    "correctIndex": 3,
+    "explanation": "已注册 token 函数读当前请求头。其值插每日志行开头。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "request"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "access.log 写流已配时 GET /x 行去何？\n\n```\nconst stream = fs.createWriteStream(\"access.log\", { flags: \"a\" });\napp.use(morgan(\"combined\", { stream }));\n```",
+    "options": [
+      "access.log 内追加行",
+      "process.stdout 终端永远",
+      "响应正文内",
+      "combined 忽略 stream 丢弃"
+    ],
+    "correctIndex": 0,
+    "explanation": "stream 选项取代默认 stdout 目的地。combined 格式行因此追加 access.log。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "skip 排除 /health 时 GET /health 与 GET /x 记何？\n\n```\napp.use(morgan(\"tiny\", { skip: (req) => req.url === \"/health\" }));\n```",
+    "options": [
+      "两行总是",
+      "/health 无行，/x 一行",
+      "只有 /health 行",
+      "两者无 url 行"
+    ],
+    "correctIndex": 1,
+    "explanation": "谓词完全压制匹配请求。健康探测安静，真流量仍记。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "immediate 日志开时处理函数响应前记日志先来哪行？\n\n```\napp.use(morgan(\"tiny\", { immediate: true }));\napp.get(\"/x\", (req, res) => { console.log(\"handler\"); res.send(\"x\"); });\n```",
+    "options": [
+      "handler，然后 morgan 行",
+      "只有 handler，immediate 禁 morgan",
+      "morgan 行，然后 handler 响应仍待",
+      "无，tiny 不能早记"
+    ],
+    "correctIndex": 2,
+    "explanation": "Immediate 日志在下游处理函数前请求进入时写。morgan 行因此先于 handler 日志。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "格式 :method :url :response-time ms 对 3 ms 处理函数记何形态？\n\n```\napp.use(morgan(\":method :url :response-time ms\"));\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "GET /x 时间 token 空",
+      "时间戳代替方法",
+      "无行因为自定义格式需注册 token",
+      "GET /x 3.xxx ms 带测毫秒"
+    ],
+    "correctIndex": 3,
+    "explanation": "response-time 是测至完成的内置 token。该行按所写模式带插入毫秒数。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "performance"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "错误 logger 收抛数据库错误时 level error 输出含何？\n\n```\nlogger.error({ err }, \"db failed\");\n```",
+    "options": [
+      "结构记录带 error 级、err 细节与消息",
+      "只有字符串 db failed 无 err",
+      "HTTP 访问行",
+      "堆栈写响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "结构 logger 序列化消息旁字段。err 对象随 error 级记录供后搜索。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "redaction 配置掩 authorization 时代替 bearer 令牌出现何？\n\n```\nconst logger = pino({ redact: [\"req.headers.authorization\"] });\nlogger.info({ req }, \"incoming\");\n```",
+    "options": [
+      "调试用完整令牌",
+      "脱敏占位代替 authorization 值",
+      "空日志行",
+      "500 因为 redaction 抛"
+    ],
+    "correctIndex": 1,
+    "explanation": "脱敏路径序列化前擦除。日志保留请求上下文而不留可盗凭据。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "响应 GET 路由后注册 morgan 时该路由记何？\n\n```\napp.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(morgan(\"tiny\"));\n```",
+    "options": [
+      "发送后仍 tiny 行",
+      "两层两行",
+      "无，因为路由在 logger 层前结束",
+      "行代警告"
+    ],
+    "correctIndex": 2,
+    "explanation": "中间件序重要：响应路由从不调 next 进后 logger。该请求因此无访问行。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "skip 只记失败时 200 /ok 与 500 /bad 怎样？\n\n```\napp.use(morgan(\"tiny\", { skip: (req, res) => res.statusCode < 400 }));\n```",
+    "options": [
+      "两者记，skip 被忽略",
+      "只 200 记",
+      "无运行因为 skip 需 skipSuccessfulRequests 代替",
+      "200 跳过，500 记"
+    ],
+    "correctIndex": 3,
+    "explanation": "谓词完成时压 sub-400 响应。错误流量可见，日常成功安静。",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "error-handling",
+      "response"
+    ]
+  }
+,
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "gzip 能力客户端请求 10 字节 JSON 正文时默认阈值下到何编码？\n\n```\napp.use(compression());\napp.get(\"/tiny\", (req, res) => res.json({ ok: 1 }));\n```",
+    "options": [
+      "Identity 正文，因为低于阈值",
+      "gzip 正文尽管极小",
+      "406 因为曾提供 gzip",
+      "分块错误 framing"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认压缩跳约一千字节下正文。小 JSON 因此未压缩到达。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "Accept-Encoding: gzip 请求大文本正文时何 Content-Encoding 回答？\n\n```\napp.use(compression());\napp.get(\"/big\", (req, res) => res.send(\"x\".repeat(5000)));\n```",
+    "options": [
+      "无编码头，压缩需静态文件",
+      "大可压缩文本响应 gzip",
+      "只有 br，gzip 不安全",
+      "deflate 总重写 identity"
+    ],
+    "correctIndex": 1,
+    "explanation": "大小与客户端支持都过，压缩编码正文。响应经 Content-Encoding 广告 gzip。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "已压缩 PNG 过过滤排除中间件时保持何编码？\n\n```\napp.use(compression());\napp.get(\"/img\", (req, res) => res.sendFile(\"logo.png\"));\n```",
+    "options": [
+      "双 gzip PNG 字节",
+      "过滤冲突 500",
+      "Identity PNG，默认可压缩过滤排除",
+      "二进制代 Base64 文本"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认过滤拒 image/png 为不可压缩。PNG 字节因此原样过。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "引擎每渲染增视图计数时一模板两生产渲染后计数何？\n\n```\nprocess.env.NODE_ENV = \"production\";\n// engine increments global compileCount whenever invoked\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "2，每请求一编译",
+      "0，生产跳引擎",
+      "计数错误因为渲染不能重复",
+      "1，首渲染后已编译模板缓存"
+    ],
+    "correctIndex": 3,
+    "explanation": "生产视图缓存同文件复用已编译模板。引擎编译计数因此留一。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "处理函数 A 用 readFileSync 而 B 等 1 ms async 时 A 进行中 B 怎样？\n\n```\napp.get(\"/sync\", (req, res) => { fs.readFileSync(\"big.txt\"); res.send(\"sync done\"); });\napp.get(\"/fast\", (req, res) => res.send(\"fast\"));\n```",
+    "options": [
+      "B 等阻塞事件循环至 A 完",
+      "B 平行线程立即答",
+      "B 自动路由他 cluster worker",
+      "两处理函数同步锁步跑"
+    ],
+    "correctIndex": 0,
+    "explanation": "同步读垄断唯一线程。平常请求也等阻塞调用返回。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "同浏览器一 keep-alive 套接字两请求时何设置成本重复？\n\n```\n// Connection: keep-alive negotiated by the HTTP server\n```",
+    "options": [
+      "TCP TLS 握手两次",
+      "都不重复握手，套接字复用",
+      "只跳 DNS",
+      "每请求新 session cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keep-alive 在请求间留已建套接字。第二次取因此完全跳连接设置。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "request",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "查询对 1000 行问 limit=10 时序列化多少项？\n\n```\napp.get(\"/rows\", (req, res) => res.json(rows.slice(0, Number(req.query.limit || 10))));\n```",
+    "options": [
+      "全 1000 行不论 limit",
+      "一行因为限额截首",
+      "所求 limit 界 10 行",
+      "错误因为 slice 需 SQL LIMIT 语法"
+    ],
+    "correctIndex": 2,
+    "explanation": "处理函数序列化前封数组。恰十项因此离 JSON 响应。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "query",
+      "json"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "重复请求回首响应强 ETag 时到何？\n\n```\napp.get(\"/doc\", (req, res) => res.send(\"stable body\"));\n```",
+    "options": [
+      "200 全正文再",
+      "412 因为强标签禁条件",
+      "重定向规范 URL",
+      "304 无正文，验证符合"
+    ],
+    "correctIndex": 3,
+    "explanation": "匹配 If-None-Match 证明客户端副本现行。Express 答 304 跳重发稳定正文。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "压缩过滤排除 /already 时 GET /already/big 保持何编码？\n\n```\napp.use(compression({ filter: (req) => !req.path.startsWith(\"/already\") }));\napp.get(\"/already/big\", (req, res) => res.send(\"y\".repeat(5000)));\n```",
+    "options": [
+      "Identity，自定义过滤拒此路径",
+      "gzip 因为大小胜过滤",
+      "br 代兜底",
+      "过滤签名 500"
+    ],
+    "correctIndex": 0,
+    "explanation": "过滤对排除前缀否决压缩。大正文也未压缩行。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "指纹包缓存一年时该年第二次访问传何？\n\n```\napp.use(\"/assets\", express.static(\"public\", { maxAge: \"1y\" }));\n```",
+    "options": [
+      "整包再传",
+      "该资产无传，浏览器复用缓存副本",
+      "只 ETag 头往返",
+      "新鲜 HTML 壳加包"
+    ],
+    "correctIndex": 1,
+    "explanation": "长 max-age 使缓存包新鲜无须联服务器。重复访问该资产零传输。",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "deployment"
+    ]
+  }
+,
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "此类型化处理函数中 params.id 何类型？\n\n```\nimport type { Request } from \"express\";\napp.get(\"/u/:id\", (req: Request<{ id: string }>, res) => res.send(req.params.id));\n```",
+    "options": [
+      "URL 示例推断 number",
+      "params 收片段 string[]",
+      "string，来自所供 params 泛型",
+      "注解不论 any"
+    ],
+    "correctIndex": 2,
+    "explanation": "显式泛型描述 params 对象形态。访问 id 因此得编译器可验 string。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "此不合类型化响应编译器做什么？\n\n```\nimport type { Response } from \"express\";\nconst handler = (req: unknown, res: Response<{ ok: boolean }>) => res.json({ ok: \"yes\" });\n```",
+    "options": [
+      "接受，运行时强制修类型",
+      "静默把 yes 转布尔 true",
+      "只 strict null 检查警告",
+      "报类型错因为 ok 须布尔"
+    ],
+    "correctIndex": 3,
+    "explanation": "ResBody 泛型约束 json() 参数为声明形态。字符串 ok 值运行前编译失败。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "已增补 Request 声明 user 时处理函数编译何？\n\n```\ndeclare module \"express-serve-static-core\" {\n  interface Request { user?: { name: string } }\n}\napp.get(\"/me\", (req, res) => res.send(req.user?.name || \"anon\"));\n```",
+    "options": [
+      "req.user 类型化可选 name 访问",
+      "user 属性无 cast 未知",
+      "接口合并不能针对核心模块",
+      "处理函数须内联重声明 user"
+    ],
+    "correctIndex": 0,
+    "explanation": "合并把 user 加全程序每 Request 视图。可选链然后安全读声明 name 字段。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "NextFunction 类型变量以错误调用时何类型合？\n\n```\nimport type { NextFunction } from \"express\";\nconst proceed: NextFunction = (err) => { /* forward */ };\nproceed(new Error(\"x\"));\n```",
+    "options": [
+      "编译错，NextFunction 无参",
+      "有效，可选错误参数属 NextFunction",
+      "只有字符串可传 next",
+      "NextFunction 须回 Response"
+    ],
+    "correctIndex": 1,
+    "explanation": "该类型建模裸和带错两种调用。传 Error 正是它描述的错误转发用法。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "此处理函数注为 RequestHandler 时赋值查何？\n\n```\nconst handler: RequestHandler<{ id: string }> = (req, res) => res.send(req.params.id);\napp.get(\"/u/:id\", handler);\n```",
+    "options": [
+      "首请求前无",
+      "函数回 Server",
+      "handler params 接受声明 params 形态",
+      "只有函数名拼写"
+    ],
+    "correctIndex": 2,
+    "explanation": "RequestHandler 泛型流进参数类型。读者得全类型化 req.params.id，无需内联重复注解。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "第四 Request 泛型类型化 query 时此处 req.query.q 是何？\n\n```\nimport type { Request } from \"express\";\ntype Q = { q?: string };\napp.get(\"/s\", (req: Request<unknown, unknown, unknown, Q>, res) => res.send(req.query.q || \"\"));\n```",
+    "options": [
+      "总 string[]",
+      "查询文本解析 number",
+      "绕泛型努力 any",
+      "可选 q 字段 string 或 undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "第四泛型槽描述 ReqQuery。其可选 q 成员使读为 string-or-undefined，故兜底。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "app 类型 Application 时 app.get(\"env\") 回何？\n\n```\nimport type { Application } from \"express\";\nconst app: Application = express();\nconst env: string = app.get(\"env\");\n```",
+    "options": [
+      "环境设置字符串",
+      "env 路由 Router",
+      "NODE_ENV 解析数字",
+      "Application 类型 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "单字符串参 Application.get 是设置重载。其声明返回带已配置环境名字符串。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "错误处理函数四参注解时何签名合类型？\n\n```\nimport type { NextFunction, Request, Response } from \"express\";\nconst onError = (err: Error, req: Request, res: Response, next: NextFunction) => {};\n```",
+    "options": [
+      "三参，err 按名检测",
+      "Error 首四参，错误处理元数",
+      "常处理函数样两参",
+      "收全四参对象参"
+    ],
+    "correctIndex": 1,
+    "explanation": "错误中间件类型化镜像运行时元数规则。Express 认四参数形态为其错误处理函数。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "Response<{ id: number }> 上调 res.status(201).json 时强制何正文类型？\n\n```\nimport type { Response } from \"express\";\nconst send = (res: Response<{ id: number }>) => res.status(201).json({ id: 7 });\n```",
+    "options": [
+      "任意对象，状态重置泛型",
+      "状态调后只有字符串",
+      "{ id: number } 形态穿链携带",
+      "编译错因为 status 破 Response 类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "status() 回同类型化 Response 供链。json() 因此仍强制声明正文形态。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "挂载创建恰当类型化 Router 时编译何？\n\n```\nimport express from \"express\";\nimport type { Router } from \"express\";\nconst router: Router = express.Router();\nrouter.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(\"/api\", router);\n```",
+    "options": [
+      "无，Router 是值非类型",
+      "编译错因为 router 需 Application",
+      "只有 express() 工厂可挂",
+      "app.use 在 /api 接受 Router 类型实例"
+    ],
+    "correctIndex": 3,
+    "explanation": "Router 既工厂返回接口又注解类型。挂它为中间件正是其预期用途。",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "router",
+      "mounting"
     ]
   }
 ];

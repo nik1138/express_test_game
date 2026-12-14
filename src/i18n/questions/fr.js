@@ -8921,5 +8921,14729 @@ export const questions = [
       "app",
       "response"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Que fait app.enable(\"case sensitive routing\") par rapport à app.set(\"case sensitive routing\", true) ?",
+    "options": [
+      "C'est un raccourci pour définir le même paramètre booléen à true",
+      "Il ne fonctionne que pour les routers, jamais pour l'application",
+      "Il active plutôt l'analyse JSON sensible à la casse",
+      "Il monte l'application sur un chemin sensible à la casse"
+    ],
+    "correctIndex": 0,
+    "explanation": "enable() est le sucre syntaxique de set(name, true) et disable() celui de set(name, false), si bien que les deux formes modifient le même paramètre consulté lors de la compilation des routes.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "routing"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "Que renvoie app.path() appelé dans une application montée comme sous-application ?",
+    "options": [
+      "L'URL complète de la requête en cours",
+      "Le chemin de montage de cette application dans son parent, ou une chaîne vide au niveau racine",
+      "Le premier chemin de route enregistré",
+      "La valeur du paramètre views"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.path() indique où l'application elle-même est montée. Une application de niveau racine n'a pas de point de montage, si bien qu'il renvoie une chaîne vide plutôt qu'une URL de requête.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "En quoi app.render(view, options, callback) diffère-t-il de res.render(view, options) ?",
+    "options": [
+      "app.render écrit directement dans la réponse",
+      "app.render ne fonctionne que pour les vues JSON",
+      "app.render rend une vue et transmet le HTML par son callback sans envoyer de réponse",
+      "app.render ignore entièrement l'objet options"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.render est l'API de bas niveau : elle rend le template et transmet la chaîne résultante au callback. res.render l'utilise en interne puis envoie le résultat.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Que change le réglage de \"subdomain offset\" à 2 pour req.subdomains ?",
+    "options": [
+      "Il autorise deux sous-domaines supplémentaires dans les cookies",
+      "Il tronque le chemin de deux segments",
+      "Il fait appliquer le décalage uniquement aux hôtes IPv4",
+      "Il supprime deux labels de début du nom d'hôte avant de lister les sous-domaines"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le décalage ignore autant de labels depuis la droite lors du découpage du nom d'hôte, ce qui compte lorsque le suffixe public comporte plusieurs parties comme co.uk.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "request"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Quand s'exécute le callback passé en dernier argument à app.listen(port, callback) ?",
+    "options": [
+      "Une fois le serveur en écoute et prêt à accepter des connexions",
+      "Après le traitement de la première requête",
+      "Immédiatement, avant la liaison",
+      "Uniquement si le port est déjà utilisé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le callback est enregistré pour l'événement listening, si bien qu'il s'exécute lorsque la liaison réussit. Tout travail de préparation supplémentaire y a sa place plutôt qu'au chargement du module.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Quel événement une sous-application émet-elle sur elle-même lorsqu'elle est montée dans un parent avec app.use(path, subApp) ?",
+    "options": [
+      "Un événement \"ready\" avec le numéro de port",
+      "Un événement \"mount\" portant l'application parente",
+      "Un événement \"route\" pour chaque requête",
+      "Aucun événement ; le montage est silencieux"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le montage déclenche l'événement mount sur la sous-application et transmet le parent. Les sous-applications l'utilisent pour hériter des paramètres et middlewares du parent au moment du montage.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "Que renvoie app.enabled(\"trust proxy\") après l'appel à app.enable(\"trust proxy\") ?",
+    "options": [
+      "Une chaîne décrivant le sous-réseau du proxy",
+      "false, jusqu'à l'arrivée d'une requête",
+      "true, reflétant la valeur booléenne du paramètre",
+      "undefined, car enable n'affecte que le routage"
+    ],
+    "correctIndex": 2,
+    "explanation": "enabled() relit le paramètre sous forme booléenne. Après enable(), la valeur vaut true, si bien que enabled() renvoie true au lieu de la valeur brute du paramètre.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "proxy"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Quel paramètre contrôle le nom du paramètre callback utilisé par res.jsonp(), et quelle est sa valeur par défaut ?",
+    "options": [
+      "\"json spaces\", par défaut 2",
+      "\"query parser\", par défaut extended",
+      "\"etag\", par défaut weak",
+      "\"jsonp callback name\", par défaut \"callback\""
+    ],
+    "correctIndex": 3,
+    "explanation": "res.jsonp cherche le paramètre de requête callback selon le paramètre jsonp callback name, qui vaut callback par défaut, si bien que ?callback=fn enveloppe le JSON.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Comment fournir une fonction personnalisée pour la génération des ETag via les paramètres d'application ?",
+    "options": [
+      "app.set(\"etag fn\", fn), où fn reçoit le corps et renvoie le tag",
+      "app.set(\"etag\", \"strong\") avec une fonction en second argument de app.get",
+      "app.engine(\"etag\", fn) l'enregistre comme un moteur de template",
+      "La génération des ETag ne peut pas être personnalisée du tout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Définir etag fn remplace le générateur faible ou fort. La fonction reçoit le corps de la réponse et renvoie la valeur ETag à envoyer et comparer.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Quelle valeur de démarrage le réglage d'un port numérique via app.set(\"port\", 3000) fournit-il à lui seul ?",
+    "options": [
+      "Il commence à écouter automatiquement",
+      "Rien n'est lié tant que app.listen() n'est pas appelé avec cette valeur",
+      "Il n'affecte que la diffusion des fichiers statiques",
+      "Il lie immédiatement le port 3000 sur toutes les interfaces"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.set se contente de stocker une valeur. Le schéma courant app.listen(app.get(\"port\")) la relit au démarrage, si bien que stocker un port n'ouvre jamais de socket à lui seul.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Que permet le chaînage sur app.route(\"/book\").get(fn).post(fn2) ?",
+    "options": [
+      "Un gestionnaire unique qui s'exécute pour les deux méthodes",
+      "Un router monté sur /book",
+      "Des gestionnaires de méthodes distincts enregistrés sur le même chemin via un seul objet route",
+      "Une route qui rejette toujours la seconde méthode"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.route renvoie un objet route dont les méthodes de verbe enregistrent des gestionnaires pour ce seul chemin. Appeler get et post dessus attache les deux verbes sans répéter le chemin.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Comment Express traite-t-il une requête HEAD lorsqu'il n'existe qu'un gestionnaire GET pour le chemin ?",
+    "options": [
+      "Il renvoie 404 car aucune route HEAD n'a été déclarée",
+      "Il exécute le gestionnaire GET et envoie quand même le corps complet",
+      "Il redirige la requête vers une requête GET",
+      "Il exécute le gestionnaire GET et supprime le corps tout en conservant les en-têtes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express retombe de HEAD sur le gestionnaire GET, et la couche HTTP supprime le corps. Les clients reçoivent toujours des en-têtes tels que Content-Length sans octets de charge utile.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Que enregistre app.get([\"/one\", \"/two\"], fn) ?",
+    "options": [
+      "Une route unique correspondant à l'un ou l'autre chemin, servie par le même gestionnaire",
+      "Deux routers, un par chemin",
+      "Une redirection de /one vers /two",
+      "Une route qui ne correspond qu'à la chaîne littérale /one"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un chemin de route peut être un tableau de motifs. Express enregistre le gestionnaire pour chaque entrée, si bien qu'une requête vers l'un ou l'autre chemin exécute la même fonction.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "Outre les chaînes, que peut-on passer comme argument path à app.get ?",
+    "options": [
+      "Uniquement des tableaux de chaînes",
+      "Une expression régulière testée contre le chemin de la requête",
+      "Une fonction renvoyant la chaîne de chemin",
+      "Un objet options avec une propriété path"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'argument path accepte une RegExp aussi bien que des chaînes et des tableaux. Express teste l'expression contre le pathname pour décider si la couche correspond.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Comment contraindre un paramètre nommé à ne contenir que des chiffres dans un motif de route ?",
+    "options": [
+      "En écrivant :id<number> après le segment",
+      "En enveloppant le segment dans un littéral RegExp",
+      "En ajoutant (\\d+) après le nom du paramètre, comme dans /user/:id(\\d+)",
+      "Les contraintes sont impossibles dans les chemins Express"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un paramètre peut porter une expression régulière inline. /user/:id(\\d+) ne capture que les segments de chiffres, si bien que les autres valeurs ne correspondent simplement pas à la route.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Dans Express 5, comment s'écrit un segment de chemin optionnel tel qu'un id avec path-to-regexp v8 ?",
+    "options": [
+      "/user/:id?",
+      "En préfixant tout le motif d'un point d'interrogation",
+      "L'ancienne forme :id? est requise et les accolades sont invalides",
+      "Des accolades autour du groupe de segment, comme dans /user/{:id}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 utilise path-to-regexp v8, où l'optionalité s'exprime par un regroupement : /user/{:id} correspond avec ou sans le segment. L'ancien suffixe appartient aux versions antérieures.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "Deux routes GET identiques sont enregistrées et le premier gestionnaire termine la réponse. Qu'arrive-t-il à la seconde ?",
+    "options": [
+      "La seconde ne s'exécute jamais sauf si la première appelle next()",
+      "La seconde remplace la première au moment de l'enregistrement",
+      "Les deux s'exécutent et leurs corps sont concaténés",
+      "Express lève une erreur de route en double au démarrage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le routage est essayé dans l'ordre d'enregistrement et s'arrête dès qu'un gestionnaire répond. Le doublon ultérieur n'est accessible que si le premier gestionnaire transmet le contrôle avec next().",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Que contient req.route dans un gestionnaire de route correspondante ?",
+    "options": [
+      "L'objet complet des en-têtes de requête",
+      "Des informations sur la route correspondante, y compris son motif de chemin",
+      "Les paramètres de l'application parente",
+      "La liste de toutes les routes enregistrées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express attache la route de la couche correspondante à req.route, exposant le motif de chemin déclaré. Les gestionnaires peuvent l'utiliser pour journaliser des informations de route génériques.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Que correspond app.all(\"/thing\", fn) que app.get(\"/thing\", fn) ne correspond pas ?",
+    "options": [
+      "Uniquement les requêtes avec un corps JSON",
+      "Les requêtes vers tout sous-chemin de /thing",
+      "Toutes les méthodes HTTP, y compris POST, PUT et DELETE",
+      "Uniquement les requêtes sans chaîne de requête"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.all enregistre le gestionnaire pour tous les verbes sur le chemin. Cela convient aux endpoints attrape-tout où la méthode ne doit pas compter pour la correspondance.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Pourquoi un joker Express 5 doit-il porter un nom tel que *splat ?",
+    "options": [
+      "Les jokers sans nom sont interprétés comme des expressions régulières",
+      "Le nom devient lui-même le chemin de la route",
+      "Les jokers sans nom ne correspondent qu'au chemin racine",
+      "Les jokers nommés stockent le reste capturé sous ce nom de paramètre dans req.params"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans Express 5, le joker capture le reste du chemin sous son nom déclaré, accessible via req.params.splat. Les motifs à étoile nue d'Express 4 ne sont plus compilés.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Comment Express décide-t-il qu'une fonction passée à app.use est un middleware de gestion d'erreurs ?",
+    "options": [
+      "Par son nombre déclaré de paramètres, qui vaut quatre",
+      "Par une propriété définie sur l'objet fonction",
+      "Par le nom de son premier paramètre",
+      "En l'enregistrant avec app.error plutôt qu'avec app.use"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express inspecte la longueur de la fonction. Un gestionnaire à quatre paramètres reçoit les erreurs, tandis qu'une fonction à trois paramètres est traitée comme un middleware normal quels que soient les noms de paramètres.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "Pourquoi les packages exposent-ils les middlewares via une fabrique telle que cors() ou express.json() ?",
+    "options": [
+      "Les appeler monte le middleware automatiquement",
+      "La fabrique valide les options une fois et renvoie la fonction middleware configurée",
+      "Les fabriques sont requises pour les middlewares async",
+      "Elles permettent à un seul appel d'enregistrer plusieurs routes nommées"
+    ],
+    "correctIndex": 1,
+    "explanation": "La fabrique capture les options et renvoie une fonction middleware configurée avec elles. Les options sont résolues une fois, tandis que la fonction renvoyée s'exécute par requête.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers",
+      "cors"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il à req.url dans un middleware monté avec app.use(\"/api\", fn) ?",
+    "options": [
+      "Il conserve le chemin complet /api/items",
+      "Il devient le motif de route correspondant",
+      "Le préfixe de montage est retiré, laissant /items, tandis que req.baseUrl enregistre /api",
+      "Il est vidé jusqu'à la fin de la réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un middleware monté sur un chemin voit le reste de l'URL après le préfixe. La partie retirée est conservée dans req.baseUrl pour que les gestionnaires puissent reconstruire le chemin complet.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Dans Express 5, qu'arrive-t-il lorsqu'une fonction middleware async rejette ?",
+    "options": [
+      "Le rejet est ignoré et la requête reste en attente",
+      "Express 5 plante et seul Express 4 transmet les rejets",
+      "Le rejet devient une réponse 404",
+      "Express le transmet au middleware de gestion d'erreurs comme next(err)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 intercepte les promesses renvoyées par les gestionnaires et les middlewares et transmet les rejets à la chaîne d'erreurs. Un try et catch manuel avec next(err) n'est plus requis pour les échecs async.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il aux middlewares ultérieurs si un middleware précoce termine la réponse sans appeler next() ?",
+    "options": [
+      "La chaîne s'arrête, si bien que les middlewares et routes ultérieurs sont ignorés pour cette requête",
+      "Les middlewares ultérieurs s'exécutent toujours mais ne peuvent pas écrire",
+      "Express appelle automatiquement next() après l'envoi",
+      "Les middlewares ultérieurs s'exécutent en parallèle avec la réponse"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'exécution des middlewares est pilotée par next(). Terminer la réponse sans avancer signifie que le contrôle n'atteint jamais les couches suivantes, même si elles ont été enregistrées.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Comment les middlewares transmettent-ils couramment des données calculées telles que l'utilisateur authentifié aux gestionnaires de route ?",
+    "options": [
+      "En écrivant uniquement dans res.locals",
+      "En attachant des propriétés à req, que les couches en aval peuvent lire",
+      "En renvoyant des valeurs depuis next()",
+      "En stockant les données dans les paramètres d'application par requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le même objet req traverse la chaîne, si bien que les middlewares peuvent le décorer avec des champs comme req.user. Les gestionnaires de route lisent ensuite ces champs sur la requête.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "Que enregistre app.use(fn1, fn2) avec deux fonctions ?",
+    "options": [
+      "Uniquement fn2, car les arguments ultérieurs écrasent les antérieurs",
+      "Une route à deux gestionnaires, pas un middleware",
+      "Les deux fonctions dans l'ordre donné pour les requêtes correspondantes",
+      "Une erreur sauf si les fonctions sont enveloppées dans un tableau"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.use accepte plusieurs fonctions middleware et les enregistre dans l'ordre. Chacune s'exécute lorsque la précédente appelle next(), comme si elles étaient enregistrées séparément.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "Pourquoi un middleware normal enregistré après une route ne s'exécute-t-il pas lorsque cette route a déjà envoyé la réponse ?",
+    "options": [
+      "Les middlewares post-route sont supprimés au démarrage",
+      "L'ordre des middlewares est inversé pour les couches post-route",
+      "Express met les réponses en mémoire tampon jusqu'à la fin de tous les middlewares",
+      "Envoyer une réponse sans next() arrête la chaîne avant les couches ultérieures"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'exécution des couches dépend des appels à next(). Une route qui répond sans appeler next() empêche toute couche ultérieure, y compris un middleware enregistré après elle, de s'exécuter.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "Quel est le périmètre de next(\"route\") appelé depuis un gestionnaire de route ?",
+    "options": [
+      "Il ignore uniquement les gestionnaires restants de la route en cours, puis la correspondance continue",
+      "Il ignore tous les middlewares restants de l'application",
+      "Il termine la réponse avec une erreur 500",
+      "Il redémarre la correspondance depuis le premier middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le signal route abandonne le reste de la couche de route en cours. Les couches correspondantes suivantes, y compris d'autres routes pour le même chemin, sont toujours prises en compte.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Lequel de ces éléments est aussi un middleware d'analyse du corps intégré livré avec Express 5 ?",
+    "options": [
+      "express.multipart(), pour les téléversements de fichiers",
+      "express.text() et express.raw(), aux côtés de json() et urlencoded()",
+      "express.post(), pour la gestion des formulaires",
+      "Aucun autre analyseur n'est intégré au-delà de json()"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express fournit les analyseurs text et raw aux côtés de ceux de json et urlencoded. La gestion multipart reste déléguée à des middlewares tiers tels que multer.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "En quoi req.originalUrl diffère-t-il de req.url dans un middleware monté sur un chemin ?",
+    "options": [
+      "originalUrl supprime la chaîne de requête",
+      "originalUrl n'est défini que sur le premier middleware",
+      "originalUrl conserve l'URL complète y compris le préfixe de montage, tandis que url est retiré",
+      "originalUrl exclut la méthode HTTP"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express conserve l'URL entrante dans originalUrl pendant toute la requête. req.url change lorsque les couches retirent les préfixes de montage, si bien que la journalisation a besoin d'originalUrl pour le vrai chemin.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Que contient req.ips lorsque trust proxy est activé et que X-Forwarded-For liste plusieurs sauts ?",
+    "options": [
+      "Uniquement l'adresse du pair TCP direct",
+      "Les entrées de l'en-tête Host",
+      "Un tableau vide tant qu'un analyseur de corps n'a pas tourné",
+      "Les adresses transférées analysées depuis X-Forwarded-For, le proxy le plus proche d'abord"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec trust proxy activé, Express analyse la chaîne transférée dans req.ips. Le proxy le plus proche vient en premier, et req.ip est la première entrée de cette liste lorsque la confiance s'applique.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Que dit req.is(\"application/json\") à un gestionnaire ?",
+    "options": [
+      "Si le Content-Type de la requête correspond au type ou aux types donnés",
+      "Si la réponse peut être en JSON",
+      "Si l'IP du client est digne de confiance",
+      "Si le corps a déjà été analysé"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.is vérifie l'en-tête Content-Type contre les types fournis, en renvoyant le type correspondant ou false. Il n'inspecte que les en-têtes et n'analyse jamais le corps.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Que renvoie req.acceptsLanguages([\"en\", \"fr\"]) pour Accept-Language: fr, en ?",
+    "options": [
+      "La chaîne d'en-tête complète inchangée",
+      "La meilleure langue correspondante de la liste fournie, ici fr",
+      "false dès que plus d'une langue est proposée",
+      "La langue par défaut du serveur, en"
+    ],
+    "correctIndex": 1,
+    "explanation": "acceptsLanguages négocie contre les valeurs de qualité du client et renvoie la langue prise en charge préférée. L'ordre de qualité fait gagner fr sur en dans cet en-tête.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Pourquoi req.get(\"Referrer\") fonctionne-t-il alors que l'en-tête HTTP s'écrit Referer ?",
+    "options": [
+      "Les deux orthographes sont stockées séparément et Referrer l'emporte",
+      "La méthode ajoute les fautes de frappe à l'objet des en-têtes",
+      "Express traite Referer et Referrer comme le même nom d'en-tête",
+      "La prise en charge de Referrer n'existe que derrière un proxy"
+    ],
+    "correctIndex": 2,
+    "explanation": "La faute historique Referer est la forme canonique, mais req.get traite spécialement Referrer correctement orthographié pour que les appelants puissent utiliser l'une ou l'autre orthographe en toute sécurité.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Quand req.secure vaut-il true pour une requête arrivant en HTTP clair via un proxy terminant TLS ?",
+    "options": [
+      "Uniquement avec des sockets TLS directs",
+      "Dès que NODE_ENV vaut production",
+      "Lorsque l'en-tête Host utilise le port 443",
+      "Lorsque la connexion est en TLS, ou que trust proxy voit X-Forwarded-Proto https"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.secure reflète le protocole effectif. Le TLS direct le définit, et derrière un proxy de confiance, l'en-tête proto transféré le détermine au lieu du socket local.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Que renvoie req.hostname pour Host: example.com:8443 ?",
+    "options": [
+      "example.com, le port retiré",
+      "example.com:8443, port inclus",
+      "8443, la partie port uniquement",
+      "La première entrée X-Forwarded-Host telle quelle"
+    ],
+    "correctIndex": 0,
+    "explanation": "hostname dérive de l'en-tête Host, ou de X-Forwarded-Host derrière un proxy de confiance, tout port retiré. Les littéraux IPv6 conservent leurs crochets sans port.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Que contient req.path pour GET /a/b?x=1 dans un router profondément monté ?",
+    "options": [
+      "L'URL complète y compris la chaîne de requête",
+      "Le pathname uniquement, relatif au point de montage en cours",
+      "originalUrl avec l'hôte préfixé",
+      "Uniquement le dernier segment du chemin"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.path est le pathname analysé de l'URL en cours (préfixe de montage retiré), si bien que les requêtes sont exclues. Dans un router, il reflète le reste sous le préfixe de montage.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "En quoi req.socket.remoteAddress diffère-t-il de req.ip derrière un proxy de confiance ?",
+    "options": [
+      "Ils sont toujours identiques",
+      "remoteAddress utilise plutôt X-Forwarded-For",
+      "remoteAddress est le pair TCP direct, tandis que req.ip suit la chaîne transférée",
+      "remoteAddress n'est disponible que sur les connexions sécurisées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le socket indique toujours qui s'est réellement connecté, en général le proxy. req.ip applique les règles trust proxy pour présenter l'adresse du client d'origine.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Que renvoie req.get(\"x-missing\") lorsque le client n'a envoyé aucun en-tête de ce nom ?",
+    "options": [
+      "Une chaîne vide",
+      "null, qui lève ensuite une erreur à la comparaison de chaînes",
+      "La chaîne \"undefined\"",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "La recherche d'en-tête renvoie undefined pour les en-têtes absents, comme un accès ordinaire à l'objet des en-têtes en minuscules. Les gestionnaires doivent tester undefined avant d'utiliser la valeur.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Que fait res.send({ ok: true }) différemment de res.send(\"ok\") ?",
+    "options": [
+      "Il délègue à res.json et envoie application/json",
+      "Il lève une erreur, car send n'accepte que des chaînes",
+      "Il envoie l'objet inspecté sous forme de texte",
+      "Il définit le statut 201 pour les corps objets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lorsque l'argument est un objet ou un tableau, res.send se comporte comme res.json : il sérialise la valeur et définit un type de contenu JSON avant l'envoi.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Quel Content-Type res.send(buffer) choisit-il pour un argument Buffer ?",
+    "options": [
+      "text/html, comme les chaînes",
+      "application/octet-stream",
+      "application/json",
+      "Aucun en-tête Content-Type"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les Buffers sont traités comme des données binaires. Express utilise par défaut application/octet-stream comme type de contenu, sauf si le gestionnaire en a défini un au préalable.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Qu'ajoute res.jsonp({ ok: true }) lorsque la requête contient ?callback=fn ?",
+    "options": [
+      "Une redirection vers l'URL du callback",
+      "Une page HTML contenant le JSON",
+      "Un enveloppage JavaScript tel que fn({...}) avec un type de contenu JavaScript",
+      "Rien ; jsonp est identique à json"
+    ],
+    "correctIndex": 2,
+    "explanation": "jsonp enveloppe la charge utile JSON dans un appel de fonction nommé par le paramètre callback, ce qui permet aux anciennes balises script inter-origines de consommer les données.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json",
+      "query"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "En quoi res.download(path) diffère-t-il de res.sendFile(path) ?",
+    "options": [
+      "download redirige toujours vers l'URL du fichier",
+      "download ne fonctionne que pour les fichiers .zip",
+      "download compresse le fichier avant l'envoi",
+      "download définit Content-Disposition attachment pour que les navigateurs enregistrent plutôt qu'affichent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux transfèrent un fichier depuis le disque, mais download ajoute une disposition attachment avec un nom de fichier. Les navigateurs proposent alors l'enregistrement plutôt que le rendu inline.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Sur quoi res.format(map) sélectionne-t-il ?",
+    "options": [
+      "L'en-tête Accept, en choisissant un gestionnaire correspondant dans la map",
+      "La méthode de requête",
+      "Uniquement le paramètre format de la chaîne de requête",
+      "Le rôle de l'utilisateur authentifié"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.format effectue une négociation de contenu : il fait correspondre Accept aux types proposés et exécute le callback correspondant, ou le gestionnaire par défaut si aucun ne correspond.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Que renvoie res.get(\"X-Token\") dans un gestionnaire ?",
+    "options": [
+      "L'en-tête de requête de ce nom",
+      "L'en-tête de réponse précédemment défini sous ce nom",
+      "Le paramètre d'application de ce nom",
+      "undefined sauf si le client a aussi envoyé l'en-tête"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.get lit les en-têtes stockés sur la réponse sortante, sans tenir compte de la casse. C'est le pendant de res.set et il ne regarde pas les en-têtes de requête entrants.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser res.vary(\"Accept-Encoding\") plutôt que res.set(\"Vary\", \"Accept-Encoding\") dans un middleware ?",
+    "options": [
+      "set() ne peut pas écrire l'en-tête Vary",
+      "vary() compresse aussi la réponse",
+      "vary() ajoute sans dupliquer les valeurs déjà présentes",
+      "set() écraserait les valeurs ajoutées par d'autres middlewares"
+    ],
+    "correctIndex": 2,
+    "explanation": "vary gère l'en-tête comme un ensemble : il ajoute le champ s'il est absent et laisse les entrées existantes intactes. Utiliser set par middleware pourrait écraser des valeurs vary antérieures.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "Que rapporte res.headersSent après un appel à res.send() ?",
+    "options": [
+      "false tant que le client n'a pas lu le corps",
+      "Il rapporte plutôt le Content-Length",
+      "Il reste undefined pour les réponses en flux",
+      "true une fois les en-têtes écrits sur le socket"
+    ],
+    "correctIndex": 3,
+    "explanation": "headersSent passe à true lorsque le bloc d'en-têtes est flushé. Les gestionnaires d'erreurs le vérifient pour décider s'ils peuvent encore changer le statut ou doivent simplement fermer.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Vers quoi res.redirect(\"back\") redirige-t-il ?",
+    "options": [
+      "L'URL Referer si présente, sinon le chemin de repli /",
+      "La route précédente enregistrée dans l'application",
+      "Le chemin de la requête sans sa chaîne de requête",
+      "/login toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cible spéciale back se résout via l'en-tête Referer. Sans referer, Express retombe sur / sauf si un second argument fournit un autre repli.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Quel corps res.sendStatus(404) envoie-t-il ?",
+    "options": [
+      "Un corps vide",
+      "La phrase de raison du statut Not Found en texte brut",
+      "Un objet d'erreur JSON",
+      "Le même corps que res.json produirait"
+    ],
+    "correctIndex": 1,
+    "explanation": "sendStatus définit le code de statut et envoie la phrase de raison standard comme corps. Pour 404, ce texte est Not Found, avec un type de contenu texte.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il lorsqu'une instance Router est montée à la fois sur /a et /b avec app.use ?",
+    "options": [
+      "Le second montage lève une erreur de router en double",
+      "Seul le premier préfixe fonctionne ; le second est ignoré",
+      "Les deux préfixes répartissent dans le même router et ses routes",
+      "Le router se copie par montage avec un état séparé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le montage ne clone pas un router ; app.use l'enregistre simplement comme middleware à chaque préfixe. Les requêtes vers l'un ou l'autre préfixe entrent dans la même pile de routes partagée.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Que se passe-t-il après qu'un router monté ne trouve aucune route correspondante pour une requête ?",
+    "options": [
+      "Express renvoie immédiatement 404",
+      "La première route du router la traite comme un attrape-tout",
+      "Une erreur est transmise au middleware d'erreurs",
+      "Le contrôle retombe sur les couches de l'application enregistrées après le point de montage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un router est un middleware : les requêtes sans correspondance appellent leur next() vers l'extérieur et reprennent la pile de l'application. Les couches après le montage peuvent encore répondre ou produire le 404 final.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Comment router.route(\"/users\") permet-il d'organiser plusieurs verbes ?",
+    "options": [
+      "Il crée un objet route sur lequel get, post et d'autres verbes peuvent être chaînés",
+      "Il fusionne tous les verbes en un seul gestionnaire",
+      "Il requiert plutôt un router par verbe",
+      "Il convertit le router en application"
+    ],
+    "correctIndex": 0,
+    "explanation": "route() renvoie une Route pour le chemin, et les méthodes de verbe dessus enregistrent des gestionnaires pour le même motif. Cela garde une définition de chemin à côté de tous ses gestionnaires de méthodes.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Quelles valeurs par défaut s'appliquent à express.Router() appelé sans options ?",
+    "options": [
+      "caseSensitive true, strict true, mergeParams true",
+      "caseSensitive false, strict false, mergeParams false",
+      "Toutes les options héritent dynamiquement de l'application de montage",
+      "Les options ne prennent leur valeur par défaut qu'au montage du router"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un Router nu est insensible à la casse, non strict sur les barres obliques finales, et ne fusionne pas les params parents. Chaque comportement doit être activé explicitement via les options.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "Où se déclenche un callback enregistré avec router.param(\"id\", fn) ?",
+    "options": [
+      "Pour chaque route de l'application contenant :id",
+      "Au montage, une fois par enregistrement",
+      "Uniquement avant les routes de ce router dont le chemin contient :id",
+      "Uniquement lorsque le gestionnaire appelle next(\"route\")"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les callbacks param sont limités au router qui les a enregistrés et à ses routes utilisant ce paramètre. Les routes d'application ailleurs ne déclenchent jamais ce callback de router.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "params"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Comment un gestionnaire de router accède-t-il aux paramètres d'application si les routers n'ont pas leurs propres paramètres ?",
+    "options": [
+      "Via router.get(name) comme app.get",
+      "Les paramètres sont indisponibles dans les routers",
+      "Via un objet global de paramètres Express",
+      "Via req.app.get(name), l'application qui a monté le router"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les requêtes portent une référence à l'application de montage sous req.app. Les gestionnaires de router y lisent les paramètres, ce qui centralise la configuration sur l'application.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "app",
+      "request"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "Pourquoi diviser les routes en instances Router séparées par ressource dans les grandes applications ?",
+    "options": [
+      "Chaque module possède ses chemins, middlewares et callbacks param derrière un seul préfixe de montage",
+      "Les routers imposent un nombre maximal de routes par fichier",
+      "Les applications ne peuvent pas du tout enregistrer de routes directement",
+      "Des routers séparés contournent la chaîne de middlewares"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un router par ressource localise une fonctionnalité derrière un préfixe comme /users. Ses middlewares et sa logique param voyagent avec le module lorsque l'application le monte.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Que correspond router.all(\"/ping\", fn) dans un router ?",
+    "options": [
+      "Uniquement les suites GET après une première requête",
+      "Toute méthode HTTP pour ce chemin dans le router",
+      "Tous les chemins sous /ping",
+      "Uniquement les méthodes sans gestionnaire de verbe enregistré"
+    ],
+    "correctIndex": 1,
+    "explanation": "all enregistre le gestionnaire pour chaque verbe sur le chemin, limité aux requêtes entrées dans ce router. Les endpoints indépendants de la méthode tels que les contrôles de santé l'utilisent.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Une route de router appelle next(err) et le router n'a aucun middleware d'erreurs. Où va l'erreur ?",
+    "options": [
+      "Elle est avalée et le router renvoie 404",
+      "Express plante car les routers ne peuvent pas transmettre d'erreurs",
+      "Elle se propage vers l'extérieur au middleware d'erreurs enregistré sur l'application",
+      "Elle réessaie le même gestionnaire de route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les erreurs de router non traitées sortent par la couche montée dans la chaîne d'erreurs environnante de l'application. Les gestionnaires de niveau application après le montage les reçoivent comme d'habitude.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Que monte app.use(router) sans préfixe de chemin ?",
+    "options": [
+      "Rien, car les routers requièrent un préfixe",
+      "Le router sous /router par défaut",
+      "Une erreur sauf si mergeParams a été activé",
+      "Le router à la racine, en faisant correspondre ses routes aux chemins de requête complets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Omettre le chemin monte à /, si bien que les routes du router voient les chemins complets. Cela convient aux applications qui utilisent un router comme table de routes de niveau racine entière.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Comment plusieurs middlewares de gestion d'erreurs coopèrent-ils sur une même erreur ?",
+    "options": [
+      "Chacun peut la traiter ou appeler next(err) pour la passer au gestionnaire d'erreurs suivant",
+      "Seul le premier enregistré s'exécute jamais",
+      "Ils s'exécutent en parallèle et se disputent la réponse",
+      "Les gestionnaires d'erreurs doivent être fusionnés en une seule fonction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les middlewares d'erreurs forment leur propre chaîne après la levée d'une erreur. Un gestionnaire qui appelle next(err) délègue, laissant les gestionnaires spécialisés passer à un repli final.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il si un middleware de gestion d'erreurs lève lui-même une erreur pendant le traitement d'une erreur ?",
+    "options": [
+      "Express réexécute le gestionnaire de route d'origine",
+      "La nouvelle erreur remplace le traitement et passe au gestionnaire d'erreurs suivant ou au gestionnaire par défaut",
+      "La réponse déjà envoyée est rétractée",
+      "Le processus se termine toujours immédiatement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les échecs dans les gestionnaires d'erreurs sont traités comme des erreurs fraîches à ce point de la chaîne. Le contrôle avance au gestionnaire d'erreurs suivant, le gestionnaire intégré servant de repli final.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Comment le code d'application peut-il contrôler le statut envoyé par le gestionnaire d'erreurs intégré pour une erreur personnalisée ?",
+    "options": [
+      "En nommant la classe d'erreur Error404",
+      "Le gestionnaire intégré envoie toujours 500 quoi qu'il arrive",
+      "En définissant err.status ou err.statusCode avant de la transmettre",
+      "En renvoyant le statut depuis next()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le gestionnaire final consulté par Express lit les données de statut sur l'objet erreur. Attacher status ou statusCode permet aux erreurs de domaine de produire des codes délibérés tels que 403.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Quand un gestionnaire d'erreurs doit-il journaliser avant de répondre plutôt que seulement répondre ?",
+    "options": [
+      "Jamais ; journaliser les erreurs ralentit définitivement les réponses",
+      "Uniquement lorsque err.status vaut 404",
+      "La journalisation n'appartient qu'aux gestionnaires de route",
+      "Pour enregistrer les échecs inattendus pour diagnostic tandis que les clients reçoivent toujours une réponse sûre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Répondre termine la requête, si bien que le gestionnaire d'erreurs est le dernier endroit fiable pour enregistrer le contexte. Journaliser d'abord préserve les diagnostics sans divulguer d'informations internes aux clients.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "logging"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Où un middleware attrape-tout 404 doit-il se trouver par rapport au middleware d'erreurs final ?",
+    "options": [
+      "Avant le middleware d'erreurs, comme un middleware normal qui appelle next avec une erreur 404 ou répond lui-même",
+      "Après le middleware d'erreurs, pour que les erreurs deviennent des 404",
+      "À la place du middleware d'erreurs entièrement",
+      "Sa position est sans importance dès que des routes existent"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'attrape-tout 404 est un middleware normal à trois paramètres placé après les routes. Il répond soit directement, soit transmet une erreur 404 au gestionnaire d'erreurs final qui le suit.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Que fait le gestionnaire intégré lorsque les en-têtes ont déjà été envoyés et qu'une autre erreur arrive ?",
+    "options": [
+      "Il essaie quand même de définir un nouveau statut",
+      "Il délègue à la gestion d'erreurs par défaut, en fermant généralement la connexion sans nouvelle réponse",
+      "Il met la seconde réponse en tampon après la première",
+      "Il convertit l'erreur en redirection"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une fois les en-têtes flushés, le statut et les en-têtes ne peuvent plus changer. Express laisse ces erreurs à la gestion par défaut finale, qui ferme le socket au lieu de corrompre la sortie.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Pourquoi attacher une propriété code stable aux erreurs de domaine avant qu'elles n'atteignent le gestionnaire d'erreurs ?",
+    "options": [
+      "Les codes sont envoyés automatiquement comme en-têtes HTTP",
+      "Express exige des codes pour reconnaître les erreurs",
+      "Les gestionnaires peuvent aiguiller sur le code de façon fiable plutôt que d'analyser le texte du message",
+      "Les codes rendent les valeurs levées sérialisables par res.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les messages d'erreur sont pour les humains et peuvent changer de formulation. Un code lisible par machine donne à la chaîne d'erreurs une clé de bascule stable pour mapper les échecs vers les réponses.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Dans Express 5, qu'arrive-t-il lorsqu'un middleware de gestion d'erreurs async rejette ?",
+    "options": [
+      "Il est ignoré car les gestionnaires d'erreurs sont synchrones par contrat",
+      "Il devient le corps de réponse tel quel",
+      "L'erreur d'origine est toujours renvoyée au client",
+      "Le rejet est transmis comme les autres échecs async"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 applique sa transmission de promesses aux couches async en général. Un gestionnaire d'erreurs qui rejette fait avancer la chaîne avec la nouvelle raison de rejet.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Comment les gestionnaires doivent-ils distinguer les erreurs clientes attendues des pannes serveur inattendues avant d'appeler next(err) ?",
+    "options": [
+      "Par plage de statut HTTP et un code, plutôt qu'en analysant les piles d'appels",
+      "Les erreurs attendues ne doivent jamais atteindre le middleware d'erreurs",
+      "Seules les erreurs inattendues peuvent porter un statut",
+      "La distinction est impossible dans Express"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les échecs attendus reçoivent des statuts 4xx et des codes délibérés, tandis que les pannes inattendues deviennent des 500 génériques. Encoder cette intention sur l'erreur permet à un seul gestionnaire de répondre correctement.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Pourquoi un middleware d'erreurs qui envoie une réponse ne doit-il pas aussi appeler next(err) ensuite ?",
+    "options": [
+      "C'est sans danger et toujours ignoré",
+      "Appeler next(err) après la réponse transmet aux gestionnaires ultérieurs qui peuvent essayer d'écrire une seconde réponse",
+      "Cela supprime la réponse déjà envoyée",
+      "next(err) n'est légal qu'avant l'exécution des routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une fois un gestionnaire a terminé la réponse, avancer avec une erreur envoie la requête dans le reste de la chaîne d'erreurs. Les gestionnaires ultérieurs peuvent tenter des écritures illégales sur une réponse terminée.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Quel fichier se résout pour GET /assets/style.css lorsque static est monté sur /assets ?",
+    "options": [
+      "public/assets/style.css, le préfixe conservé sur le disque",
+      "/assets/style.css à la racine de l'application comme motif de route",
+      "public/style.css, car le préfixe de montage est retiré avant la recherche",
+      "Rien ; le statique monté ne sert que le chemin de montage lui-même"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un middleware monté sur un chemin reçoit le reste retiré de l'URL. serve-static cherche donc style.css dans le répertoire racine configuré.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "mounting",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Que fait l'option extensions d'express.static ?",
+    "options": [
+      "Elle renomme les fichiers sur le disque lors de leur diffusion",
+      "Elle limite la diffusion aux fichiers portant ces extensions déjà présentes dans l'URL",
+      "Elle ajoute des extensions téléchargeables à Content-Disposition",
+      "Elle ajoute les extensions listées lorsqu'aucun fichier exact ne correspond, comme servir page.html pour /page"
+    ],
+    "correctIndex": 3,
+    "explanation": "extensions fournit des suffixes de repli pour les chemins sans extension. Avec extensions défini à html, /page peut se résoudre en page.html dans la racine statique.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "En quoi dotfiles: \"ignore\" diffère-t-il de dotfiles: \"deny\" ?",
+    "options": [
+      "ignore laisse passer comme si le fichier était absent, tandis que deny rejette activement avec 403",
+      "ignore sert le fichier, deny le masque des listings",
+      "deny laisse passer et ignore rejette avec 403",
+      "Les deux options suppriment les dotfiles du disque"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore fait se comporter serve-static comme si le dotfile n'existait pas, si bien que les middlewares ultérieurs peuvent répondre. deny refuse au contraire explicitement la requête.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "security",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "À quoi sert le callback setHeaders d'express.static ?",
+    "options": [
+      "À remplacer entièrement serve-static par une logique personnalisée",
+      "À ajouter ou ajuster les en-têtes de réponse pour chaque fichier servi",
+      "À définir des en-têtes de requête avant le routage",
+      "À configurer le répertoire racine par requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "setHeaders s'exécute par fichier avec l'objet réponse, si bien que les applications peuvent ajouter des en-têtes tels que X-Content-Type-Options tout en conservant la gestion statique par défaut.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Que change etag: false pour les fichiers servis par express.static ?",
+    "options": [
+      "Il désactive entièrement les en-têtes de cache",
+      "Il force des ETag faibles au lieu de forts",
+      "Il cesse de générer des validateurs ETag, si bien que les requêtes conditionnelles reposent sur d'autres en-têtes ou rechargent",
+      "Il retire l'extension de fichier de la diffusion"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option etag contrôle la génération de validateurs pour les réponses statiques. La désactiver retire les en-têtes ETag même si les fichiers sont toujours servis normalement.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Quelles méthodes express.static traite-t-il, et qu'arrive-t-il aux requêtes POST ?",
+    "options": [
+      "Toutes les méthodes sont servies depuis le disque",
+      "POST est converti en GET en interne",
+      "La diffusion statique n'est disponible que pour HEAD",
+      "Seuls GET et HEAD sont servis ; les autres méthodes laissent passer"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static transmet les requêtes non GET et non HEAD, car la récupération statique est une opération de lecture. Une route POST ultérieure dans la pile peut toujours gérer des téléversements vers le même chemin.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "routing"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Que produit maxAge: 0 dans Cache-Control pour les fichiers statiques ?",
+    "options": [
+      "max-age=0, forçant la revalidation avant réutilisation",
+      "Une réponse indéfiniment mise en cache",
+      "Aucun en-tête Cache-Control",
+      "Une réponse immutable qui n'expire jamais"
+    ],
+    "correctIndex": 0,
+    "explanation": "maxAge est converti en directive max-age. Zéro indique aux caches que la réponse est immédiatement périmée, si bien qu'ils doivent la revalider avant de la resservir.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "À quoi l'option index est-elle définie par défaut pour les requêtes de répertoire ?",
+    "options": [
+      "false, les répertoires laissent toujours passer",
+      "index.html, servi lorsqu'une requête cible un répertoire",
+      "Une page de listing de répertoire",
+      "Le premier fichier par ordre alphabétique dans le répertoire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Par défaut, serve-static essaie index.html dans un répertoire demandé. Désactiver l'option index fait plutôt laisser passer ces requêtes.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Pourquoi un middleware statique enregistré avant les routes peut-il masquer une route pour le même chemin ?",
+    "options": [
+      "Les routes sont supprimées lorsqu'un fichier de même nom existe",
+      "Le statique s'exécute après les routes quel que soit l'ordre d'enregistrement",
+      "Si un fichier correspond, le statique termine la réponse et les couches de route ultérieures ne s'exécutent jamais",
+      "Le masquage ne survient que pour les requêtes POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les middlewares s'exécutent dans l'ordre d'enregistrement et le statique envoie immédiatement les fichiers correspondants. Une route déclarée plus tard pour le même chemin est inaccessible tant que le fichier existe.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Comment exprimer une racine statique pour qu'elle ne dépende pas du répertoire de travail ?",
+    "options": [
+      "Comme un simple nom relatif tel que public",
+      "Comme une chaîne URL commençant par https",
+      "Les noms relatifs sont toujours résolus depuis le fichier de l'application",
+      "Comme un chemin absolu construit depuis l'emplacement du module, tel que path.join(__dirname, \"public\")"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les racines relatives se résolvent contre process.cwd(), qui change avec le répertoire de lancement. Ancrer le chemin au fichier source maintient une diffusion stable partout.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "deployment"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Quel type JavaScript les paramètres de route capturés ont-ils lorsqu'un gestionnaire les lit ?",
+    "options": [
+      "Toujours des chaînes, requérant une conversion explicite pour un usage numérique",
+      "Des nombres lorsque le texte capturé est numérique",
+      "Analysés selon le paramètre query parser",
+      "Des booléens pour les segments ressemblant à des drapeaux"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les segments de chemin arrivent comme du texte, si bien qu'Express stocke des chaînes dans req.params même pour des ids à apparence numérique. Les gestionnaires convertissent avec Number ou parseInt avant les comparaisons numériques.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Quelle est la signature d'un callback app.param(\"id\", fn) ?",
+    "options": [
+      "(value) uniquement, renvoyant la valeur convertie",
+      "(req, res, next, value, name) avec la valeur capturée en quatrième",
+      "(req, res) sans moyen de poursuivre la chaîne",
+      "Identique au middleware de gestion d'erreurs avec quatre paramètres de réponse"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les callbacks param reçoivent la requête, la réponse et next, plus la valeur capturée et le nom du paramètre. Appeler next poursuit jusqu'au gestionnaire, tandis que répondre termine la requête.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Comment plusieurs paramètres nommés apparaissent-ils dans une même correspondance de route ?",
+    "options": [
+      "Seul le dernier paramètre capturé est conservé",
+      "Comme un tableau dans l'ordre de déclaration sans clés",
+      "Comme des clés séparées sur req.params, une par nom déclaré",
+      "Fusionnés en une seule chaîne concaténée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque segment nommé devient sa propre propriété. Une route comme /org/:orgId/book/:bookId produit à la fois les entrées orgId et bookId sur req.params.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Que vaut req.params.id lorsqu'un segment optionnel Express 5 se regroupe comme /user/{:id} et correspond sans id ?",
+    "options": [
+      "La chaîne vide toujours",
+      "null, que JSON encode comme null dans params",
+      "Le texte littéral {undefined}",
+      "undefined, car le segment n'a pas participé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les segments optionnels non participants laissent le paramètre undefined plutôt que d'inventer une valeur. Les gestionnaires retombent couramment avec || lors de la construction des réponses.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "Que capture un paramètre joker nommé depuis le reste du chemin ?",
+    "options": [
+      "Le reste entier, barres obliques incluses, sous son nom",
+      "Uniquement le dernier segment après la dernière barre oblique",
+      "Rien sauf si le chemin se termine par une extension de fichier",
+      "Chaque segment comme un tableau à clés numériques séparées"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un joker comme *splat consomme tout ce qui reste dans le pathname comme une seule chaîne. Les gestionnaires le découpent eux-mêmes lorsqu'ils ont besoin de segments individuels.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Comment les paramètres de route se rapportent-ils aux valeurs de requête réutilisant le même nom, telles que ?id=9 sur /user/7 ?",
+    "options": [
+      "Les valeurs de requête écrasent les params de même clé",
+      "Ils vivent dans des objets séparés : req.params.id vaut 7 et req.query.id vaut 9",
+      "Express fusionne les deux dans req.params",
+      "La valeur de requête est supprimée en cas de collision de noms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les params viennent du motif de chemin et la requête de la chaîne de requête, stockés sur des propriétés différentes de la requête. Les noms en collision coexistent sans s'écraser.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Quel rôle un callback param peut-il jouer pour les routes de chargement d'entités ?",
+    "options": [
+      "Il ne fait que journaliser et ne peut jamais affecter la réponse",
+      "Il remplace entièrement le gestionnaire de route",
+      "Il peut récupérer l'entité et terminer avec 404 si elle est absente, avant l'exécution du gestionnaire",
+      "Il s'exécute après l'envoi de la réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les callbacks param s'exécutant avant le gestionnaire correspondant, ce sont des endroits naturels pour charger une entité par id. Les entités absentes peuvent y être rejetées avec une réponse 404.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "Comment un signe plus dans un segment de chemin est-il traité dans req.params ?",
+    "options": [
+      "Décodé en espace, comme les chaînes de requête",
+      "Rejeté comme caractère invalide",
+      "Converti en séparateur barre oblique",
+      "Conservé comme un plus littéral, car le décodage de chemin diffère du décodage de formulaire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le plus comme espace est une règle d'encodage de requête et de formulaire, pas de chemin. Dans un segment de pathname, Express conserve le caractère plus dans la valeur capturée.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Pourquoi un gestionnaire pourrait-il recevoir req.params d'un montage parent lorsque mergeParams vaut false ?",
+    "options": [
+      "Ce n'est pas le cas : sans mergeParams, l'enfant ne voit que ses propres paramètres de route",
+      "Les params parents fuient toujours dans les routers enfants",
+      "mergeParams n'affecte que la fusion des requêtes",
+      "Les params parents n'apparaissent que dans les gestionnaires d'erreurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le défaut isole chaque couche de router : les params sont ceux capturés par la route correspondante dans ce router. Activer mergeParams est ce qui fait entrer les valeurs parents.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il si un callback param envoie une réponse et n'appelle jamais next() ?",
+    "options": [
+      "Le gestionnaire s'exécute toujours après la réponse",
+      "La chaîne s'arrête, si bien que le gestionnaire de route n'est pas exécuté",
+      "Express appelle le gestionnaire au tick suivant quoi qu'il arrive",
+      "Le callback est réessayé jusqu'à ce qu'il appelle next"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les callbacks param gardent le gestionnaire via next(). Terminer la réponse dans l'un d'eux, comme répondre 404 pour une entité absente, empêche le gestionnaire de s'exécuter.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Quel analyseur de requête Express utilise-t-il par défaut avec le réglage extended ?",
+    "options": [
+      "Node querystring, produisant uniquement des clés plates",
+      "URLSearchParams avec imbrication manuelle",
+      "La bibliothèque qs, analysant la notation par crochets en objets et tableaux imbriqués",
+      "Aucun analyseur tant qu'on n'en installe pas un séparément"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode extended par défaut délègue à qs, si bien que des clés comme a[b]=1 et tags[]=x construisent des structures imbriquées. Le mode simple est l'alternative basée sur querystring.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Que change le réglage simple de l'analyseur de requête pour les clés à crochets ?",
+    "options": [
+      "Les clés à crochets deviennent des objets profondément imbriqués",
+      "Les clés à crochets sont rejetées avec 400",
+      "Les clés à crochets sont converties en tableaux uniquement",
+      "Les clés à crochets restent des noms plats littéraux tels que \"a[b]\""
+    ],
+    "correctIndex": 3,
+    "explanation": "L'analyse simple utilise Node querystring, qui traite la clé entière comme un seul nom plat. Le comportement d'imbrication est exclusif à l'analyseur extended basé sur qs.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Comment une application peut-elle fournir un analyseur de requête entièrement personnalisé ?",
+    "options": [
+      "app.set(\"query parser\", fn) avec une fonction recevant la chaîne de requête brute",
+      "app.use(express.query(fn)) dans Express 5",
+      "En assignant req.query dans un middleware",
+      "Les analyseurs personnalisés ne sont pas pris en charge du tout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le paramètre query parser accepte une fonction, qui reçoit la chaîne de requête brute et renvoie l'objet exposé comme req.query. C'est le point d'accroche pour les formats sur mesure.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Pourquoi les gestionnaires doivent-ils traiter une valeur de requête comme chaîne-ou-tableau plutôt que toujours comme chaîne ?",
+    "options": [
+      "Les analyseurs contraignent aléatoirement les valeurs uniques en tableaux",
+      "La répétition d'une clé collecte ses valeurs dans un tableau, tandis qu'une clé unique reste une chaîne",
+      "Les valeurs de requête alternent de type par requête",
+      "Les tableaux n'apparaissent que lorsque l'analyseur de corps s'exécute"
+    ],
+    "correctIndex": 1,
+    "explanation": "La même clé produit un scalaire une fois et un tableau lorsque répétée. Les gestionnaires défensifs normalisent avec Array.isArray avant de supposer que les opérations sur chaînes sont sûres.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Que vaut req.query pour une requête dont l'URL n'a aucune chaîne de requête ?",
+    "options": [
+      "undefined",
+      "Une chaîne vide",
+      "Un objet vide {}",
+      "null, qui doit être protégé avant l'accès"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express expose toujours un objet pour la requête analysée, vide lorsque rien ne suit le ?. Les gestionnaires peuvent le déstructurer sans vérification de présence.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Quelle forme ?tags[]=a&tags[]=b produit-il avec l'analyseur extended ?",
+    "options": [
+      "{\"tags[]\":\"b\"} conservant uniquement la dernière valeur",
+      "Deux clés séparées tags_0 et tags_1",
+      "Une chaîne jointe par virgules a,b",
+      "{\"tags\":[\"a\",\"b\"]} collectées dans l'ordre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les crochets vides sont la syntaxe de tableau de qs. Les deux valeurs sont collectées sous tags dans l'ordre de soumission, contrairement à une clé simple répétée qui forme aussi un tableau mais se lit différemment dans le code.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Comment les valeurs de requête à apparence numérique sont-elles représentées, telles que ?page=2 ?",
+    "options": [
+      "Comme la chaîne \"2\" tant que le gestionnaire ne l'a pas convertie",
+      "Comme le nombre 2 automatiquement",
+      "Comme des booléens lorsqu'elles s'analysent proprement",
+      "Conservées brutes uniquement avec l'analyseur simple"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'analyse de requête travaille sur du texte et ne devine jamais les types. La conversion en nombre est la responsabilité du gestionnaire, ce pourquoi les comparaisons avec des opérateurs lâches surprennent souvent les débutants.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Que produit l'analyseur extended pour ?a[b][c]=1 profondément imbriqué ?",
+    "options": [
+      "Une clé plate \"a[b][c]\"",
+      "{\"a\":{\"b\":{\"c\":\"1\"}}} objets imbriqués",
+      "Une erreur car la profondeur d'imbrication n'est pas prise en charge",
+      "Un tableau contenant la chaîne 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "qs interprète chaque paire de crochets comme un niveau d'imbrication supplémentaire. Le résultat reflète la structure de crochets avec la valeur chaîne à la feuille la plus profonde.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Pourquoi faire confiance à des clés de requête imbriquées arbitraires exige-t-il de la prudence avec l'analyseur extended ?",
+    "options": [
+      "Les clés imbriquées sont toujours aplaties avant que les gestionnaires ne les voient",
+      "qs exécute les expressions de clés comme du code",
+      "Les clés à crochets contrôlées par l'utilisateur façonnent la structure d'objet, exigeant une liste blanche avant fusion dans les modèles",
+      "Les clés de requête peuvent définir directement des en-têtes de réponse HTTP"
+    ],
+    "correctIndex": 2,
+    "explanation": "La notation par crochets permet aux clients de dicter la forme de l'objet. Les applications doivent choisir des champs connus plutôt que de fusionner req.query en bloc dans des objets ou des filtres de base de données.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Une clé du corps JSON d'un POST apparaît-elle dans req.query lorsque l'URL a aussi une chaîne de requête ?",
+    "options": [
+      "Oui, les clés du corps fusionnent automatiquement dans req.query",
+      "Uniquement lorsqu'aucun analyseur de corps n'est enregistré",
+      "Uniquement pour les corps urlencoded",
+      "Non, req.query ne reflète que la chaîne de requête de l'URL ; les données du corps vivent sur req.body"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les sources de la requête restent séparées : l'analyse de requête lit l'URL après ?, tandis que les analyseurs de corps lisent la charge utile. Les gestionnaires choisissent la propriété correspondant aux données dont ils ont besoin.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "Pourquoi un middleware d'analyse du corps doit-il être enregistré avant les routes qui lisent req.body ?",
+    "options": [
+      "Les middlewares s'exécutent dans l'ordre, si bien qu'une route enregistrée plus tôt répond avant qu'un analyseur puisse remplir le corps",
+      "Les analyseurs ne s'activent qu'après la réponse de la première route",
+      "Express charge les analyseurs paresseusement au redémarrage",
+      "Les routes copient req.body au moment de l'enregistrement"
+    ],
+    "correctIndex": 0,
+    "explanation": "La chaîne s'exécute dans l'ordre d'enregistrement et une route qui répond l'arrête. Enregistrer les analyseurs d'abord garantit que req.body est rempli avant que les gestionnaires ne l'inspectent.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Que contrôle l'option inflate d'un analyseur de corps ?",
+    "options": [
+      "Si les réponses sont compressées en gzip",
+      "Si les corps de requête compressés tels que gzip sont décompressés avant l'analyse",
+      "Si les grands corps sont diffusés vers le disque",
+      "Si le JSON est joliment imprimé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avec inflate activé, body-parser vérifie Content-Encoding et décompresse les charges gzip ou deflate avant l'analyse. Les clients peuvent donc envoyer des corps compressés en toute sécurité.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "performance"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Quand le callback de l'option verify d'express.json() s'exécute-t-il ?",
+    "options": [
+      "Après la fin du gestionnaire de route",
+      "Uniquement lorsque l'analyse échoue",
+      "Après la lecture du corps brut complet mais avant l'analyse, en recevant le buffer",
+      "Au démarrage de l'application pour valider les options"
+    ],
+    "correctIndex": 2,
+    "explanation": "verify reçoit le buffer brut et l'encodage avant l'exécution de JSON.parse. Les applications l'utilisent pour hacher les charges pour des signatures ou rejeter tôt les corps en levant une erreur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "security"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Quelles formes l'option type d'un analyseur de corps peut-elle prendre pour décider quoi analyser ?",
+    "options": [
+      "Uniquement une chaîne exacte application/json",
+      "Une expression régulière sur le contenu du corps",
+      "Un booléen activant ou désactivant l'analyse",
+      "Une chaîne, un tableau de types, ou une fonction de correspondance"
+    ],
+    "correctIndex": 3,
+    "explanation": "La correspondance peut être un seul type de média, plusieurs types dans un tableau, ou une fonction de la requête. Cette flexibilité couvre les types JSON de fournisseurs et les conditions personnalisées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "Quel statut d'erreur un analyseur de corps produit-il lorsque la charge dépasse sa limite ?",
+    "options": [
+      "413 Payload Too Large, transmis à la gestion d'erreurs",
+      "400 Bad Request pour tout corps trop grand",
+      "500, car les limites sont des pannes du serveur",
+      "Aucune erreur ; le corps est tronqué silencieusement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dépasser la limite configurée interrompt l'analyse avec une erreur 413 entity-too-large. Le middleware d'erreurs peut mapper ce statut vers une réponse destinée au client.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il lorsque express.json() reçoit un JSON mal formé ?",
+    "options": [
+      "Il laisse req.body vide et poursuit jusqu'à la route",
+      "Il transmet une erreur de syntaxe avec le statut 400 à la gestion d'erreurs",
+      "Il répare automatiquement les fautes JSON courantes",
+      "Il envoie lui-même une réponse 413"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les échecs de JSON.parse sont enveloppés et transmis comme une erreur 400. Sans middleware d'erreurs, les clients voient la réponse d'erreur intégrée au lieu de la route.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Comment plusieurs analyseurs de corps coexistent-ils pour des types de contenu différents ?",
+    "options": [
+      "Seul le premier analyseur enregistré s'exécute jamais",
+      "Les types doivent être fusionnés en un seul appel d'analyseur",
+      "Chaque analyseur ignore les types de contenu qu'il ne correspond pas, laissant les analyseurs ultérieurs traiter les leurs",
+      "Express route les corps par chemin automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "La correspondance se fait par Content-Type, si bien que les analyseurs non correspondants appellent next() sans consommer le flux. Un analyseur JSON et un analyseur texte peuvent donc servir une même application.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "Que reçoit l'option reviver d'express.json() pendant l'analyse ?",
+    "options": [
+      "Le flux de requête brut",
+      "L'objet réponse pour le formatage",
+      "Les en-têtes HTTP contrôlant la revivification",
+      "Chaque clé et valeur pendant JSON.parse, permettant la transformation des valeurs analysées"
+    ],
+    "correctIndex": 3,
+    "explanation": "reviver est transmis à JSON.parse comme sa fonction reviver. Il peut convertir des chaînes de dates, mettre des champs en majuscules, ou supprimer des clés indésirables pendant la construction de l'objet.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "validation"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Quel comportement mémoire protège une application utilisant les analyseurs de corps par défaut avec une limite ?",
+    "options": [
+      "L'analyseur met en mémoire tampon tout le corps correspondant jusqu'à la limite avant l'analyse",
+      "Les corps sont diffusés directement vers les routes sans mise en mémoire tampon",
+      "Les corps sont stockés automatiquement sur le disque",
+      "L'utilisation mémoire est sans rapport avec la taille du corps"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les analyseurs intégrés accumulent la charge utile pour pouvoir l'analyser et la valider. L'option limit est la sauvegarde qui borne la quantité qu'une requête peut mettre en mémoire tampon.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Pourquoi une requête GET passe-t-elle normalement dans express.json() sans erreur alors qu'elle n'a pas de corps ?",
+    "options": [
+      "L'analyseur invente un corps JSON vide pour les routes de téléchargement",
+      "Il n'y a aucune charge à lire ni analyser, si bien qu'aucune erreur de syntaxe n'est levée",
+      "Les requêtes GET sont rejetées par les analyseurs avec 405",
+      "L'analyseur ne s'exécute que sur les routes POST explicites"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les analyseurs de corps lisent le flux de requête lorsqu'un corps est présent. Un GET sans corps poursuit simplement la chaîne au lieu d'échouer à l'analyse JSON.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "request"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Avec le mode strict par défaut d'express.json(), quelles valeurs JSON de niveau racine sont acceptées ?",
+    "options": [
+      "Toute valeur JSON y compris les nombres et chaînes nus",
+      "Uniquement les objets, jamais les tableaux",
+      "Uniquement les objets et tableaux ; les primitifs sont rejetés",
+      "Uniquement les tableaux, jamais les objets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode strict protège contre les charges primitives de niveau racine en exigeant un objet ou un tableau. Les nombres et chaînes nus doivent désactiver strict avec strict false.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Content-Type application/json; charset=utf-8 correspond-il à l'analyseur express.json() par défaut ?",
+    "options": [
+      "Non, les paramètres font échouer la correspondance du type",
+      "Uniquement lorsqu'un reviver est fourni",
+      "Uniquement pour les corps au-dessus d'une taille minimale",
+      "Oui, la correspondance ignore les paramètres charset"
+    ],
+    "correctIndex": 3,
+    "explanation": "La correspondance de type de média compare l'essence de l'en-tête, si bien que les paramètres charset ne bloquent pas l'analyse. Les clients typiques envoyant un charset obtiennent toujours des corps analysés.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il lorsque res.json() reçoit un graphe d'objets circulaire ?",
+    "options": [
+      "JSON.stringify lève un TypeError que la gestion synchrone transmet au middleware d'erreurs",
+      "Express détecte les cycles et les rompt automatiquement",
+      "Les clés circulaires sont silencieusement supprimées",
+      "Express envoie un corps tronqué avec 200"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.json repose sur JSON.stringify, qui ne peut pas sérialiser les cycles. Le TypeError levé dans le gestionnaire est intercepté par la gestion d'erreurs d'Express.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Comment l'analyse JSON résout-elle les noms membres en double dans un même objet, tel que {\"a\":1,\"a\":2} ?",
+    "options": [
+      "La première valeur l'emporte et les suivantes sont ignorées",
+      "La dernière valeur l'emporte, comme le dictent les sémantiques standard de JSON.parse",
+      "L'analyse échoue avec une erreur de clé en double",
+      "Les deux valeurs forment un tableau sous la clé"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse assigne les membres dans l'ordre, si bien qu'un nom répété écrase la valeur antérieure. Les gestionnaires ne voient donc que le 2 final pour de telles charges.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Que fait l'analyseur JSON du corps avec un marqueur d'ordre d'octets en tête de la charge ?",
+    "options": [
+      "Il rejette le corps comme mal formé",
+      "Il conserve le BOM dans la première clé",
+      "Il retire le BOM avant l'analyse pour que le JSON s'analyse toujours",
+      "Il transmet le BOM aux gestionnaires de route"
+    ],
+    "correctIndex": 2,
+    "explanation": "body-parser retire un BOM en tête du texte mis en mémoire tampon avant JSON.parse. Les fichiers enregistrés avec un BOM s'analysent donc comme un JSON ordinaire.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Comment res.json() interagit-il avec une méthode toJSON personnalisée sur la valeur envoyée ?",
+    "options": [
+      "toJSON est ignoré au profit des clés énumérables propres",
+      "toJSON ne s'exécute que pour les objets Date",
+      "Express lève une erreur lorsque toJSON est présent",
+      "JSON.stringify honore toJSON, si bien que sa valeur de retour est sérialisée"
+    ],
+    "correctIndex": 3,
+    "explanation": "res.json délégutant à JSON.stringify, les accroches toJSON standard s'appliquent. Les objets peuvent donc contrôler leur représentation réseau comme avec un stringify ordinaire.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Hors la règle stricte de niveau racine, comment les tableaux sont-ils traités par express.json() ?",
+    "options": [
+      "Les tableaux sont acceptés comme corps racine valides",
+      "Les tableaux sont rejetés comme les primitifs",
+      "Les tableaux sont convertis en objets à clés numériques",
+      "Les tableaux requièrent l'analyseur urlencoded à la place"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode strict permet les deux formes de conteneur. Un tableau JSON racine arrive sur req.body comme un vrai tableau que les gestionnaires peuvent itérer directement.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Les espaces de début et de fin autour d'une charge JSON affectent-ils l'analyse ?",
+    "options": [
+      "Les espaces rendent la charge mal formée",
+      "JSON.parse tolère les espaces environnants, si bien que les charges paddées s'analysent normalement",
+      "Seuls les espaces de fin sont tolérés",
+      "Les espaces sont copiés dans la première valeur chaîne"
+    ],
+    "correctIndex": 1,
+    "explanation": "La grammaire JSON permet des espaces insignifiants autour de la valeur. Les analyseurs acceptent donc les charges paddées sans changer les données résultantes.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Comment la correspondance de type de média traite-t-elle la casse dans les valeurs Content-Type pour l'analyseur JSON ?",
+    "options": [
+      "Les types en majuscules ne correspondent jamais à l'analyseur",
+      "La casse ne compte que pour les suffixes de fournisseur",
+      "La correspondance de type est insensible à la casse pour le type de média",
+      "La valeur d'en-tête est comparée octet par octet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les essences MIME sont insensibles à la casse et type-is normalise avant la comparaison. Application/JSON correspond donc à l'analyseur json comme la forme en minuscules.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Pourquoi de très grands entiers dans un corps JSON peuvent-ils perdre en précision dans un gestionnaire ?",
+    "options": [
+      "Express arrondit tous les nombres des corps",
+      "L'analyseur stocke les nombres comme des chaînes par défaut",
+      "La perte de précision ne survient que dans les réponses",
+      "JSON.parse convertit les nombres en doubles, si bien que les entiers au-delà de la plage sûre perdent en exactitude"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les nombres JavaScript sont des doubles IEEE, si bien que les entiers au-delà de 2^53 ne peuvent pas tous être représentés exactement. Les API nécessitant de gros ids doivent les envoyer comme des chaînes.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "validation"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Quel Content-Type express.urlencoded() analyse-t-il par défaut ?",
+    "options": [
+      "application/x-www-form-urlencoded",
+      "application/json",
+      "multipart/form-data",
+      "text/plain"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'analyseur urlencoded correspond aux soumissions de formulaires encodées en paires nom=valeur. Les autres types de médias sont ignorés pour que leurs analyseurs dédiés les traitent.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "À quoi extended: true délègue-t-il l'analyse dans express.urlencoded() ?",
+    "options": [
+      "Node querystring avec des clés plates",
+      "La bibliothèque qs, permettant des objets et tableaux imbriqués depuis les crochets",
+      "Une boucle manuscrite découpant sur les points-virgules",
+      "L'analyseur JSON comme repli"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le mode extended réutilise qs, le même moteur que l'analyseur de requête extended. La notation par crochets construit donc des structures imbriquées depuis des champs de formulaire plats.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "query"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Quelle erreur survient lorsqu'un formulaire dépasse le parameterLimit d'express.urlencoded() ?",
+    "options": [
+      "400 Bad Request pour trop de paramètres",
+      "La troncature silencieuse des paramètres excédentaires",
+      "413 Payload Too Large transmis à la gestion d'erreurs",
+      "Un 500 car les limites sont mal configurées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dépasser parameterLimit interrompt l'analyse avec une erreur de type entity-too-large. Le middleware d'erreurs la mappe généralement en 413 pour que les clients sachent que le formulaire a été rejeté en entier.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Que détermine l'option charset d'express.urlencoded() ?",
+    "options": [
+      "Le charset de réponse qu'Express renvoie",
+      "Les types de contenu que l'analyseur accepte",
+      "Le nombre maximal de caractères par champ",
+      "Comment les octets de champ encodés en pourcent sont décodés en chaînes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les octets encodés en pourcent doivent être décodés avec un jeu de caractères. L'option charset définit ce décodage, par défaut utf-8 pour les envois de formulaires modernes.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Comment un signe plus dans une valeur de formulaire urlencoded est-il décodé ?",
+    "options": [
+      "Décodé en espace, selon les règles d'encodage de formulaire",
+      "Conservé comme un caractère plus littéral",
+      "Rejeté comme valeur invalide",
+      "Converti en saut de ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le format urlencoded réserve le plus aux espaces dans les données de champ. C'est pourquoi les noms soumis depuis des formulaires HTML arrivent avec le plus reconverti en blancs.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Quelle valeur reçoit un champ de formulaire nu sans signe égal, comme dans flag&x=1 ?",
+    "options": [
+      "undefined, et la clé est omise",
+      "Une valeur chaîne vide pour cette clé",
+      "Le texte littéral flag",
+      "true comme drapeau booléen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un nom de champ sans signe égal s'enregistre toujours, avec une chaîne vide. Les vérifications de présence fonctionnent donc tandis que les vérifications de contenu voient une valeur vide.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Quelle forme prennent des clés indexées telles que a[0]=x&a[1]=y sous l'analyse extended ?",
+    "options": [
+      "Une clé plate littéralement nommée a[0]",
+      "Des clés de niveau racine séparées 0 et 1",
+      "Un tableau sous a, dans l'ordre des indices",
+      "Un objet imbriqué avec uniquement des clés numériques chaînes"
+    ],
+    "correctIndex": 2,
+    "explanation": "qs interprète les crochets numériques comme des indices de tableau. Le corps analysé expose donc un vrai tableau sous a que les gestionnaires peuvent itérer par position.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Pourquoi des champs de formulaire profondément mis entre crochets peuvent-ils être un risque en mode extended ?",
+    "options": [
+      "Les crochets forcent les réponses à se sérialiser en XML",
+      "qs exécute le contenu des crochets comme du code JavaScript",
+      "Les formulaires imbriqués ne peuvent pas du tout être validés",
+      "Les clients dictent les formes d'objets imbriqués, si bien que les gestionnaires doivent mettre les champs sur liste blanche avant de leur faire confiance"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'analyse extended transforme la structure de clés contrôlée par l'attaquant en objets imbriqués. Les gestionnaires sûrs extraient des champs connus au lieu de fusionner req.body en bloc dans les modèles.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "security"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Que utilise extended: false à la place de qs pour les corps de formulaire ?",
+    "options": [
+      "Node querystring, conservant les clés à crochets comme des noms plats littéraux",
+      "L'analyseur JSON avec un repli formulaire",
+      "URLSearchParams imbriqué manuellement",
+      "Aucun analyseur ; extended false désactive l'analyse"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode non extended analyse avec querystring, qui n'interprète jamais les crochets. Les noms de champ arrivent exactement comme soumis, crochets inclus.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Quel choix d'analyseur convient à un formulaire HTML classique n'envoyant que des champs plats ?",
+    "options": [
+      "express.json() avec strict false",
+      "express.urlencoded({ extended: false }) pour une analyse plate querystring",
+      "express.raw() plus un découpage manuel",
+      "Aucun analyseur n'est nécessaire pour les envois de formulaires"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les formulaires classiques envoient des paires plates nom=valeur, que querystring traite directement. Le mode extended ajoute une puissance d'imbrication dont ces formulaires n'ont pas besoin.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "views"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Que remplit upload.single(\"avatar\") sur la requête ?",
+    "options": [
+      "req.files comme un tableau de tous les fichiers",
+      "req.body.avatar contenant les octets du fichier",
+      "req.file pour le fichier unique envoyé dans le champ avatar",
+      "Un objet indexé par nom de champ"
+    ],
+    "correctIndex": 2,
+    "explanation": "single attend exactement un fichier sous le champ nommé et l'expose comme req.file. Les fichiers supplémentaires sous d'autres noms ne font pas partie de ce contrat.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "En quoi upload.array(\"photos\", 4) diffère-t-il de upload.single lorsque des fichiers arrivent ?",
+    "options": [
+      "Il stocke les fichiers sous quatre noms de champs différents",
+      "Il crée un req.file par segment de requête",
+      "Il diffuse les fichiers directement vers la réponse",
+      "Il collecte jusqu'à quatre fichiers depuis un champ dans le tableau req.files"
+    ],
+    "correctIndex": 3,
+    "explanation": "array rassemble les téléversements répétés depuis un seul champ dans une liste, plafonnée par le maximum optionnel. Les gestionnaires itèrent req.files pour chaque fichier téléversé.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Quelle forme prend req.files après upload.fields([{ name: \"avatar\" }, { name: \"cover\", maxCount: 2 }]) ?",
+    "options": [
+      "Un objet indexé par nom de champ, chaque valeur étant un tableau des fichiers de ce champ",
+      "Un tableau plat de tous les fichiers",
+      "Un seul req.file pour le premier champ uniquement",
+      "Des entrées req.body nommées avatar et cover"
+    ],
+    "correctIndex": 0,
+    "explanation": "fields regroupe les téléversements par leurs noms déclarés. Le code atteint par exemple les fichiers cover via req.files.cover sans mélanger les champs.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "À quoi sert upload.none() de multer ?",
+    "options": [
+      "À désactiver multer pour une route entièrement",
+      "À analyser les champs texte multipart lorsqu'aucun fichier n'est attendu",
+      "À rejeter toute requête multipart avec 400",
+      "À supprimer les fichiers téléversés après traitement"
+    ],
+    "correctIndex": 1,
+    "explanation": "none exécute l'analyseur multipart uniquement pour les champs texte, en remplissant req.body. Les routes acceptant des formulaires avec champs mais sans pièces jointes l'utilisent plutôt qu'un analyseur générique.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Que contrôlent les callbacks destination et filename de diskStorage ?",
+    "options": [
+      "Les en-têtes de réponse pour le téléchargement",
+      "Les routes auxquelles multer s'applique",
+      "Le répertoire où les fichiers sont écrits et le nom de fichier stocké généré par téléversement",
+      "La chaîne de frontière multipart"
+    ],
+    "correctIndex": 2,
+    "explanation": "diskStorage délègue ces décisions à des callbacks recevant la requête et le fichier. Ensemble, ils décident où chaque téléversement atterrit et sous quel nom.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Comment fileFilter peut-il rejeter purement et simplement un téléversement dans multer ?",
+    "options": [
+      "En renvoyant false depuis le gestionnaire de route",
+      "En définissant req.file à null ensuite",
+      "En levant une erreur dans la route après l'analyse",
+      "En appelant son callback avec une erreur, qui entre dans la gestion d'erreurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "fileFilter reçoit un callback : une valeur d'erreur transmise rejette via le middleware d'erreurs d'Express, tandis que false ignore silencieusement le fichier. Renvoyer des valeurs ne pilote pas la décision.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Comment le middleware d'erreurs peut-il distinguer un rejet pour taille de fichier des autres échecs de téléversement ?",
+    "options": [
+      "En vérifiant des valeurs error.code telles que LIMIT_FILE_SIZE sur le MulterError",
+      "En comparant le texte du message d'erreur",
+      "En inspectant req.file.size ensuite",
+      "Les erreurs de natures différentes sont indiscernables"
+    ],
+    "correctIndex": 0,
+    "explanation": "MulterError porte un code stable par type de limite. Les gestionnaires aiguillent sur le code, par exemple LIMIT_FILE_SIZE, plutôt que sur une correspondance de message fragile.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Que garantit réellement req.file.mimetype à propos d'un téléversement ?",
+    "options": [
+      "Il est reniflé depuis les octets du fichier par multer",
+      "C'est le type de partie déclaré par le client, qui peut mentir et exige une validation indépendante",
+      "Il égale toujours l'extension du fichier stocké",
+      "Il est généré depuis le nom de fichier par Express"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multer copie le mimetype déclaré dans les en-têtes de partie multipart. Les clients contrôlant cette déclaration, les contrôles de sécurité doivent aussi inspecter le contenu réel.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Quelle est la principale précaution opérationnelle avec memoryStorage pour les téléversements ?",
+    "options": [
+      "Les fichiers persistent automatiquement entre redémarrages",
+      "Multer ne peut pas traiter d'images depuis la mémoire",
+      "Les fichiers entiers sont mis en mémoire RAM, si bien que les limites de taille sont essentielles",
+      "Le stockage mémoire ignore les callbacks fileFilter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le stockage mémoire conserve chaque buffer de fichier en mémoire du processus pour consommation par le gestionnaire. Sans limites de taille strictes, de gros téléversements peuvent épuiser la RAM.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "performance",
+      "security"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "D'où un analyseur multipart obtient-il la frontière nécessaire pour découper les parties du formulaire ?",
+    "options": [
+      "D'un paramètre de requête nommé boundary",
+      "Générée fraîche par multer par requête",
+      "Du nom du premier champ fichier",
+      "De l'en-tête Content-Type de la requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les navigateurs placent le jeton de frontière dans l'en-tête Content-Type multipart. L'analyseur l'utilise pour délimiter les champs et fichiers dans le flux du corps.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "request",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Quels emplacements de requête les chaînes express-validator peuvent-elles cibler outre le corps ?",
+    "options": [
+      "Chaîne de requête, paramètres de route et en-têtes via query(), param() et header()",
+      "Uniquement les cookies, car les autres emplacements sont déjà analysés",
+      "Uniquement l'objet réponse",
+      "Tout emplacement une fois un analyseur de corps exécuté"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les chaînes choisissent un emplacement explicitement : body(), query(), param(), header() et cookie(). Cela permet de valider les ids dans le chemin et les filtres dans la requête.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Que décrit chaque objet erreur dans validationResult(req).array() ?",
+    "options": [
+      "Uniquement une chaîne de message sans contexte",
+      "Le chemin du champ en échec, sa valeur, son emplacement et son message",
+      "Une pile d'appels pour le gestionnaire",
+      "Les en-têtes complets de la requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs collectées portent un contexte structuré : d'où vient la valeur, quel champ a échoué, ce qui a été soumis et pourquoi l'échec est survenu. Les clients peuvent mapper les messages par champ.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Comment un validateur custom() dans express-validator signale-t-il un échec ?",
+    "options": [
+      "En appelant lui-même res.status()",
+      "En définissant req.invalid = true",
+      "En renvoyant false ou en levant/rejetant avec un message",
+      "Les validateurs personnalisés ne peuvent pas faire échouer une chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": "La logique personnalisée rapporte via sa valeur de retour ou une erreur levée, que la chaîne convertit en erreur de validation. Renvoyer true accepte la valeur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Qu'exige oneOf([chainA, chainB]) pour qu'une requête passe ?",
+    "options": [
+      "Les deux chaînes doivent passer complètement",
+      "Exactement la première chaîne doit être présente",
+      "Aucune chaîne ne peut exécuter d'assainisseurs",
+      "Au moins une des chaînes alternatives doit passer"
+    ],
+    "correctIndex": 3,
+    "explanation": "oneOf exprime des exigences d'entrée alternatives, telles que l'email ou le téléphone comme coordonnées. L'échec de toutes les alternatives produit les erreurs de validation groupées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Que fournit checkSchema(schemaObject) aux utilisateurs d'express-validator ?",
+    "options": [
+      "Un objet déclaratif décrivant les champs et leurs validateurs et assainisseurs",
+      "La génération d'un schéma de base de données depuis les routes",
+      "Le rendu automatique de formulaires HTML",
+      "La génération de documents OpenAPI"
+    ],
+    "correctIndex": 0,
+    "explanation": "checkSchema construit des chaînes depuis une map d'objet simple de règles de champs. Il convient à garder tout un contrat de charge lisible dans une structure déclarative unique.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Pourquoi l'ordre de la chaîne entre trim() et un validateur de longueur compte-t-il ?",
+    "options": [
+      "Les validateurs s'exécutent toujours avant les assainisseurs quel que soit l'ordre",
+      "Les étapes s'exécutent de gauche à droite, si bien que rogner d'abord valide la valeur rognée",
+      "Les assainisseurs sont collectés et appliqués après toute la validation",
+      "L'ordre ne compte jamais dans express-validator"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une chaîne est un pipeline exécuté dans l'ordre de déclaration. Placer trim avant isLength mesure la chaîne nettoyée, tandis que l'inverse mesure la chaîne brute.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Comment body(\"age\").isInt({ min: 18 }) traite-t-il la chaîne \"41\" venant du JSON ou des formulaires ?",
+    "options": [
+      "Il échoue car age doit être un nombre JSON",
+      "Il convertit et stocke un nombre automatiquement",
+      "Il passe, car la validation d'entier accepte les chaînes numériques dans la plage",
+      "Il ne vérifie que les entiers réels, pas les chaînes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les contrôles d'entier de Validator.js travaillent sur la forme chaîne, si bien que \"41\" satisfait le test de plage. La conversion en nombre reste une étape d'assainisseur toInt séparée.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Que fait optional() au reste d'une chaîne lorsque le champ est undefined ?",
+    "options": [
+      "Il fait échouer le champ comme requis-manquant",
+      "Il remplace la valeur par une chaîne vide",
+      "Il arrête toute la chaîne de middlewares",
+      "Il ignore les validateurs et assainisseurs restants pour ce champ"
+    ],
+    "correctIndex": 3,
+    "explanation": "optional marque un champ comme pouvant être absent. Les valeurs absentes contournent les étapes suivantes au lieu de produire des erreurs, tandis que les valeurs présentes sont toujours vérifiées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Les chaînes de validation répondent-elles automatiquement au client lorsqu'une valeur échoue ?",
+    "options": [
+      "Non, elles enregistrent des erreurs qu'un gestionnaire doit inspecter via validationResult",
+      "Oui, elles envoient immédiatement 400 avec toutes les erreurs",
+      "Uniquement en mode production",
+      "Uniquement lorsque bail() est présent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les chaînes sont des middlewares ordinaires qui collectent les échecs sur la requête. L'envoi d'une réponse est laissé au code d'application après vérification de validationResult(req).",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Quel est le rôle de matchedData(req) après une validation réussie dans un gestionnaire ?",
+    "options": [
+      "Il renvoie tout le corps de requête non filtré",
+      "Il renvoie uniquement les champs couverts par les chaînes, assainis et prêts à être crus",
+      "Il réexécute tous les validateurs et rapporte les erreurs",
+      "Il sérialise les erreurs pour la réponse"
+    ],
+    "correctIndex": 1,
+    "explanation": "matchedData extrait les champs déclarés après l'exécution des assainisseurs. Les gestionnaires peuvent persister ce sous-ensemble sans accepter de propriétés supplémentaires non validées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Que vaut req.cookies lorsque le middleware cookie-parser n'a jamais été enregistré ?",
+    "options": [
+      "Un objet vide analysé par Express lui-même",
+      "Une chaîne brute de tous les cookies",
+      "undefined, car le cœur d'Express n'analyse pas les en-têtes Cookie en objet",
+      "Les cookies app.locals par défaut"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'analyse des cookies est le travail d'un middleware, pas le comportement central d'Express. Sans cookie-parser, les gestionnaires doivent lire eux-mêmes l'en-tête brut via req.get(\"cookie\").",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Quel Path par défaut res.cookie donne-t-il à un cookie lorsque aucune option path n'est définie ?",
+    "options": [
+      "Le chemin de la route en cours uniquement",
+      "Aucun attribut Path, limité au document de la page définissante",
+      "La valeur de app.locals.path",
+      "Le chemin racine /, si bien qu'il est envoyé pour les chemins correspondants sur tout le site"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express définit par défaut le chemin du cookie à /. Les navigateurs attachent donc le cookie aux requêtes sur tout le site plutôt qu'uniquement sous la route qui répond.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Pourquoi res.clearCookie doit-il répéter l'option path d'origine pour supprimer un cookie ?",
+    "options": [
+      "Les navigateurs indexent les cookies par nom, chemin et domaine, si bien que des attributs discordants créent un cookie différent au lieu de supprimer",
+      "La suppression ignore entièrement les options",
+      "clearCookie ne fonctionne que sur le même gestionnaire de route",
+      "Path est requis pour signer la suppression"
+    ],
+    "correctIndex": 0,
+    "explanation": "La suppression est elle-même un Set-Cookie avec une date expirée pour un triplet nom-chemin-domaine précis. Un chemin différent manque le cookie stocké et le laisse vivant.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Quand un cookie SameSite=Strict est-il retenu par les navigateurs ?",
+    "options": [
+      "Uniquement sur les requêtes POST inter-sites",
+      "Sur les requêtes inter-sites en général, y compris les navigations de niveau racine depuis un autre site",
+      "Uniquement lorsque le cookie est signé",
+      "Jamais ; Strict se comporte comme Lax avec des drapeaux supplémentaires"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strict interdit l'envoi inter-sites dans (presque) tous les contextes, si bien que la première visite classique depuis un lien dans un email arrive sans cookies. Lax est la variante autorisant les GET racine sûrs.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui doit accompagner SameSite=None pour que les navigateurs acceptent un cookie selon les règles modernes ?",
+    "options": [
+      "httpOnly doit être false",
+      "Une valeur signée",
+      "L'attribut Secure, pour que le cookie ne voyage que sur HTTPS",
+      "Un Max-Age inférieur à une heure"
+    ],
+    "correctIndex": 2,
+    "explanation": "None est réservé aux contextes inter-sites tels que les intégrations et requiert Secure. Un cookie None sans Secure est rejeté d'emblée par les navigateurs actuels.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Comment l'option de cookie maxAge est-elle interprétée par Express ?",
+    "options": [
+      "En secondes, comme la valeur d'en-tête Max-Age",
+      "Comme un horodatage Unix absolu",
+      "Ignorée sauf si expires est aussi défini",
+      "En millisecondes, convertie en date Expires et en secondes Max-Age"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express accepte maxAge en millisecondes et dérive à la fois Expires et Max-Age pour l'en-tête Set-Cookie. Des valeurs comme 60000 signifient donc une minute, pas des heures.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Comment les valeurs de cookie contenant des espaces ou des points-virgules sont-elles traitées par res.cookie ?",
+    "options": [
+      "Encodées en pourcent à la définition et décodées par cookie-parser à la lecture",
+      "Envoyées brutes, cassant l'analyse d'en-tête",
+      "Rejetées avec un TypeError",
+      "Découpées automatiquement en plusieurs cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express encode les valeurs pour un transport sûr dans l'en-tête. cookie-parser inverse l'encodage, si bien que les gestionnaires voient le texte d'origine avec les espaces intacts.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Quelles conditions un cookie préfixé __Host- doit-il satisfaire pour que les navigateurs l'acceptent ?",
+    "options": [
+      "Valeur signée et SameSite Lax",
+      "Secure défini, Path=/, et aucun attribut Domain",
+      "httpOnly false et un Max-Age court",
+      "Une valeur Domain limitée à un sous-domaine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le préfixe est un contrat imposé par le navigateur : HTTPS uniquement, limité à l'hôte exact, et envoyé partout sur cet hôte. Les serveurs protègent ainsi leurs cookies de premier parti contre la falsification.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Comment un cookie signé protège-t-il sa valeur contre la falsification ?",
+    "options": [
+      "En chiffrant la valeur avec le secret",
+      "En stockant la valeur côté serveur",
+      "En ajoutant une signature qui échoue à la vérification si la valeur change ; la valeur reste lisible",
+      "En hachant le nom du cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "La signature ajoute de l'intégrité, pas de la confidentialité : tout le monde peut lire la valeur, mais les copies altérées échouent à la vérification. Les données sensibles restent côté serveur derrière un id opaque.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue un cookie persistant d'un cookie de session dans les options de res.cookie ?",
+    "options": [
+      "Les cookies persistants sont toujours signés",
+      "Les cookies de session vivent en mémoire serveur",
+      "Seul le nom du cookie décide de la persistance",
+      "Un Expires ou Max-Age au-delà de la fermeture du navigateur le rend persistant ; omettre les deux en fait un cookie de session"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sans attributs d'expiration, le navigateur supprime le cookie à la fin de la session. Définir Max-Age ou Expires prolonge cette durée de vie entre redémarrages.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "sessions",
+      "response"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Comment res.render(\"users/list\") localise-t-il son fichier template ?",
+    "options": [
+      "Il résout users/list dans les répertoires views et ajoute l'extension du moteur",
+      "Il cherche dans les segments du chemin de requête",
+      "Il demande au router une route correspondante",
+      "Il charge le fichier depuis app.locals.views"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de vue sont des chemins de fichiers relatifs aux emplacements views configurés. Les sous-répertoires sont conservés, et l'extension du moteur enregistré est ajoutée lorsqu'elle est omise.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Quelle erreur survient pour res.render(\"index\") lorsqu'aucun moteur de vue par défaut n'est défini et que le nom n'a pas d'extension ?",
+    "options": [
+      "Express rend automatiquement en JSON",
+      "Aucun moteur par défaut n'a été spécifié et aucune extension n'a été fournie",
+      "Un 404 du moteur de template",
+      "Le processus se termine au démarrage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sans extension, Express ne peut pas inférer un moteur, et sans le paramètre view engine il n'y a aucun défaut. Le rendu échoue jusqu'à ce que l'un des deux soit fourni.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Que change le fait de donner un callback à res.render en troisième argument ?",
+    "options": [
+      "Le callback remplace le moteur de template",
+      "Le rendu devient async dans un autre thread",
+      "Express transmet le HTML rendu ou l'erreur au callback au lieu d'envoyer automatiquement",
+      "La fusion de données est entièrement contournée"
+    ],
+    "correctIndex": 2,
+    "explanation": "La forme callback est le mode manuel : l'appelant décide du statut, des en-têtes et de l'envoi après réception du balisage. L'omettre rétablit l'envoi automatique par res.render.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Dans quel ordre les répertoires sont-ils cherchés lorsque le paramètre views est un tableau ?",
+    "options": [
+      "L'ordre inverse d'enregistrement",
+      "Une recherche parallèle où le fichier le plus récent l'emporte",
+      "Seul le dernier répertoire est jamais cherché",
+      "L'ordre du tableau, en utilisant le premier répertoire contenant la vue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express essaie chaque répertoire views dans l'ordre donné et utilise le premier résultat. Les entrées antérieures masquent donc les templates de même nom dans les suivantes.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Pourquoi les noms de vue dans res.render doivent-ils venir du code contrôlé par le serveur plutôt que d'une entrée utilisateur brute ?",
+    "options": [
+      "Les noms se résolvent en chemins de fichiers, si bien que des segments ../ pourraient échapper à la zone views et rendre des templates indésirables",
+      "L'entrée utilisateur est toujours échappée en HTML par les moteurs",
+      "Express rejette tous les noms de vue côté utilisateur à l'analyse",
+      "Rendre des noms utilisateur n'affecte que le titre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un nom de vue devient un chemin de système de fichiers sous les répertoires views. Une entrée ../ non fiable peut pointer hors d'eux, rendant nécessaires des noms de templates sur liste blanche.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "security"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Qui fournit les layouts et partiels dans une configuration de vues Express ?",
+    "options": [
+      "Express core fusionne automatiquement les fichiers de layout",
+      "La syntaxe du moteur de template, telle que extends et include, les compose depuis les templates",
+      "app.locals définit les fichiers de layout",
+      "Le router fournit les templates parents"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express ne fait que trouver et rendre le template nommé. Les fonctionnalités de composition comme l'héritage et les includes appartiennent au langage du moteur dans lequel le template est écrit.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Sous quelle forme la valeur du paramètre view engine s'écrit-elle ?",
+    "options": [
+      "Le chemin complet du module y compris le nom du package",
+      "Un nom de fichier y compris son extension",
+      "Une extension sans point initial, telle que pug",
+      "Une URL vers la documentation du moteur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le paramètre contient juste l'extension qu'Express doit ajouter et faire correspondre. Il utilise cette chaîne pour trouver ou charger le moteur des noms de vue sans extension.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "app"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Quel Content-Type une réponse res.render réussie porte-t-elle ?",
+    "options": [
+      "application/json quel que soit le résultat du template",
+      "Aucun type de contenu, laissant les clients renifler",
+      "L'extension du fichier template comme type",
+      "text/html; charset=utf-8 écrit avant le balisage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les vues rendues sont des documents HTML, si bien qu'Express définit par défaut le type de réponse à text/html avec utf-8. Les gestionnaires qui l'écrasent doivent le faire délibérément.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Comment le répertoire views se rapporte-t-il au répertoire de travail du processus lorsqu'il est défini comme un chemin relatif ?",
+    "options": [
+      "Une valeur relative se résout contre process.cwd(), comme les autres chemins relatifs",
+      "Elle se résout automatiquement par rapport au fichier d'entrée de l'application",
+      "Elle se résout contre le premier fichier de route",
+      "Les paramètres views relatifs sont rejetés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les paramètres relatifs de système de fichiers dans Express s'ancrent au répertoire de travail courant. Les déploiements préfèrent donc des jointures absolues pour éviter les surprises de cwd.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Que fait le rendu d'une vue au sujet des valeurs absentes de toute couche locals ?",
+    "options": [
+      "Express injecte automatiquement les objets requête et réponse",
+      "Les variables indéfinies sont des erreurs de moteur ou une sortie vide selon le moteur, non fournies par Express",
+      "Les valeurs manquantes valent par défaut les paramètres de route",
+      "Express les lit depuis les paramètres de requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express transmet les locals fusionnés mais n'invente rien d'autre. Si un nom manquant produit une erreur ou un blanc est décidé par les sémantiques du moteur de template.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "locals",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Quelle propriété Express cherche-t-il sur un module de moteur de template pour l'utiliser comme sa fonction de rendu ?",
+    "options": [
+      "renderFile",
+      "engine",
+      "__express",
+      "compile"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modules moteurs exposent leur fonction de rendu de fichier sous __express. Express appelle cette propriété avec le chemin, les options et le callback lors du rendu des fichiers de son extension.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Quel est le premier argument passé à une fonction moteur personnalisée ?",
+    "options": [
+      "La chaîne source du template",
+      "L'objet requête",
+      "L'objet réponse",
+      "Le chemin de fichier absolu du template résolu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express transmet aux moteurs un chemin de système de fichiers, pas le contenu. Le moteur lit et compile lui-même le fichier avant d'invoquer le callback avec la sortie.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Comment un moteur personnalisé rapporte-t-il un rendu réussi via son callback ?",
+    "options": [
+      "En appelant callback(null, html) une fois le rendu terminé",
+      "En renvoyant la chaîne HTML de façon synchrone",
+      "En écrivant directement dans res",
+      "En définissant options.output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le contrat du callback est (err, renderedString). Les moteurs l'invoquent de façon async au besoin et laissent Express envoyer ou transmettre le résultat en conséquence.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il lorsqu'on rend un fichier .pug sans moteur enregistré, le package pug étant installé ?",
+    "options": [
+      "Express échoue jusqu'à l'appel à app.engine",
+      "Express requiert le module nommé d'après l'extension et utilise son __express",
+      "Express retombe sur un rendu en texte brut",
+      "Express télécharge le moteur depuis npm automatiquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les extensions non enregistrées se résolvent en requérant un package portant l'extension comme nom. Les moteurs installés comme pug ou ejs fonctionnent donc sans enregistrement explicite.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Quelle partie du nom du fichier template sélectionne le moteur pendant res.render ?",
+    "options": [
+      "Le nom du répertoire views",
+      "La route qui le rend",
+      "L'extension du fichier, avec repli sur le moteur de vue par défaut",
+      "La première clé locals"
+    ],
+    "correctIndex": 2,
+    "explanation": "La recherche du moteur se base sur l'extension du fichier résolu. Une extension explicite dans le nom de vue écrase le paramètre du moteur par défaut.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Quelles données supplémentaires les moteurs reçoivent-ils dans leur argument options depuis Express ?",
+    "options": [
+      "Uniquement les locals du template",
+      "Les en-têtes HTTP de la requête",
+      "La pile complète de middlewares",
+      "Les paramètres y compris views et view engine, plus les informations cache et _locals"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express augmente options avec les paramètres d'application et les métadonnées de rendu avant d'appeler le moteur. Les moteurs peuvent honorer settings.cache pour décider de la réutilisation des templates compilés.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Quel problème la bibliothèque consolidate.js résout-elle pour les moteurs de template Express ?",
+    "options": [
+      "Elle enveloppe de nombreux moteurs derrière une interface __express cohérente unique",
+      "Elle remplace le router d'Express",
+      "Elle compile les routes en templates",
+      "Elle sert des répertoires de vues statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les différents moteurs exposent des API différentes. Consolidate les normalise pour que app.engine puisse enregistrer tout moteur pris en charge via un contrat uniforme.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Comment un moteur qui effectue une lecture de fichier async doit-il terminer son travail ?",
+    "options": [
+      "En renvoyant une promesse qu'Express attend dans toutes les versions",
+      "En invoquant son callback exactement une fois lorsque la lecture se termine",
+      "En écrivant sur stdout pour qu'Express capture",
+      "En appelant next() sur la requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contrat du moteur est basé sur les callbacks. À la fin du travail async, le moteur invoque le callback une fois avec soit une erreur, soit la chaîne rendue.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Comment Express signale-t-il les attentes de mise en cache des templates à un moteur en production ?",
+    "options": [
+      "Avec un en-tête d'environnement spécial sur les réponses",
+      "Il n'informe jamais les moteurs de la mise en cache",
+      "Via le drapeau cache dans les options du moteur lorsque la mise en cache des vues est activée",
+      "En définissant NODE_ENV dans options uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lorsque la mise en cache des vues est activée, Express transmet ce fait dans options pour que les moteurs puissent réutiliser les templates compilés. Le développement distant tourne généralement avec le drapeau désactivé.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "performance"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Où finit une erreur passée au callback d'un moteur dans un appel res.render normal ?",
+    "options": [
+      "Elle est imprimée et le rendu continue avec un HTML vide",
+      "Elle devient le corps de réponse avec le statut 200",
+      "Elle est avalée si un template a partiellement rendu",
+      "Elle est transmise à la gestion d'erreurs au lieu d'envoyer une réponse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les erreurs du callback du moteur interrompent le rendu et coulent dans la gestion d'erreurs d'Express. Les clients reçoivent donc une réponse d'erreur plutôt qu'un balisage partiel.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Quelle est la durée de vie des valeurs stockées sur res.locals ?",
+    "options": [
+      "Un seul cycle requête-réponse, puis elles sont jetées",
+      "La durée de vie du processus, partagée par tous les visiteurs",
+      "Jusqu'au redémarrage du serveur",
+      "Stockées automatiquement dans un cookie de navigateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque réponse reçoit un objet locals neuf pour son cycle de rendu. Les valeurs définies pour un visiteur ne fuient jamais dans la requête d'un autre visiteur.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response",
+      "views"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Pourquoi muter app.locals depuis des gestionnaires de requête est-il risqué ?",
+    "options": [
+      "app.locals est gelé après le démarrage",
+      "app.locals est partagé dans tout le processus, si bien qu'une mutation d'une requête affecte toutes les requêtes suivantes",
+      "Les mutations lèvent une erreur en mode strict",
+      "app.locals n'accepte que des chaînes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les locals d'application vivent sur l'objet d'application de longue durée. Y écrire des données par requête entre en course entre utilisateurs concurrents et contamine les rendus ultérieurs.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Lorsque la même clé existe dans app.locals, res.locals et les options de rendu, quelle valeur l'emporte dans le template ?",
+    "options": [
+      "app.locals, comme la valeur la plus ancienne",
+      "res.locals l'emporte toujours sur les options de rendu",
+      "Les options de l'appel de rendu, superposées en dernier sur les autres",
+      "La première clé insérée dans l'ordre d'objet sur toutes les couches"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express fusionne les locals d'application, puis les locals de réponse, puis les options de rendu explicites. Les couches ultérieures écrasent les antérieures pour les clés en double.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "Comment partager des fonctions d'aide de template avec toutes les vues ?",
+    "options": [
+      "Les aides doivent être mises inline dans chaque template",
+      "Express expose les aides via res.locals uniquement par route",
+      "Les aides sont enregistrées sur la pile du router",
+      "En attachant des fonctions à app.locals"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les locals sont des valeurs ordinaires, y compris des fonctions. Mettre un formateur sur app.locals le rend appelable depuis tous les templates pendant la durée de vie de l'application.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Quel schéma fournit l'utilisateur courant à tous les templates après un middleware d'authentification ?",
+    "options": [
+      "Définir res.locals.currentUser dans un middleware avant les routes",
+      "Stocker les utilisateurs dans app.locals à la connexion",
+      "Passer les locals par la chaîne de requête",
+      "Lire les sessions dans les templates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un middleware d'auth peut copier l'utilisateur sur res.locals une fois par requête. Tout rendu ultérieur voit alors currentUser sans tuyauterie par gestionnaire.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "authentication",
+      "middleware"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il aux changements faits à app.locals après que le serveur commence à traiter les requêtes ?",
+    "options": [
+      "Les rendus ultérieurs ne sont pas affectés car les locals sont figés au démarrage",
+      "Les rendus suivants voient les nouvelles valeurs car le même objet est fusionné à chaque fois",
+      "Les changements requièrent un redémarrage pour s'enregistrer",
+      "app.locals devient en lecture seule après listen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express lit l'objet app.locals vivant pendant chaque fusion de rendu. Les mutations prennent donc effet dès les requêtes suivantes sans aucun redémarrage.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Les valeurs res.locals apparaissent-elles quelque part dans une réponse ordinaire res.send(\"text\") ?",
+    "options": [
+      "Oui, Express ajoute des diagnostics locals",
+      "Uniquement si le texte correspond à un nom de vue",
+      "Non, les locals alimentent uniquement la fusion du rendu de templates",
+      "Les locals sont aussi sérialisés dans les réponses JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les locals existent pour le pipeline de rendu. Envoyer une chaîne littérale contourne entièrement les templates, si bien que les locals stockés n'ont aucun effet sur ce corps.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response",
+      "views"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Quelle couche locals convient à un titre de page ponctuel passé par un gestionnaire ?",
+    "options": [
+      "app.locals.title, changé par_gestionnaire",
+      "Les paramètres res.render sur l'application",
+      "Des paramètres de requête nommés title",
+      "L'argument options de cet appel res.render précis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options de rendu sont limitées à une seule invocation de template et gagnent en précédence. C'est le bon véhicule pour les valeurs propres à ce rendu de page.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Comment Express combine-t-il app.locals lorsqu'une sous-application rend via son parent ?",
+    "options": [
+      "Les locals de l'application qui rend participent aux défauts fusionnés pour ses vues",
+      "Les locals de la sous-application remplacent complètement ceux du parent y compris les paramètres",
+      "Les locals du parent sont indisponibles dans les sous-applications",
+      "Les locals ne fusionnent qu'à la première requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu fusionne les locals de l'application qui effectue le rendu. Les sous-applications fournissent leurs propres défauts tandis que les couches parents peuvent encore aligner des valeurs limitées à la requête.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "sub-apps",
+      "views"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il si res.locals reçoit une valeur non objet telle qu'une chaîne dans un middleware ?",
+    "options": [
+      "Express la convertit automatiquement en objet",
+      "La fusion attend un objet, si bien que les templates peuvent échouer ou se comporter de façon inattendue",
+      "Les assignations sont silencieusement ignorées",
+      "Elle devient app.locals pour toutes les requêtes"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.locals est créé comme un objet dont les propriétés deviennent des variables de template. Le remplacer en bloc casse le contrat basé sur les propriétés sur lequel Express repose.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Pourquoi les noms de fichiers statiques hachés vont-ils bien avec de très longues durées de cache ?",
+    "options": [
+      "Les hachages se compressent mieux que les noms simples",
+      "Les fichiers hachés contournent le middleware statique",
+      "Un changement de contenu produit un nouveau nom de fichier, si bien que les copies mises en cache sous l'ancien nom ne sont jamais périmées pour les nouveaux déploiements",
+      "Seuls les fichiers hachés peuvent porter des ETag"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'empreinte fait changer l'URL exactement lorsque le contenu change. Les caches peuvent donc conserver un asset un an sans servir d'octets périmés après déploiement.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Comment l'option maxAge passée à express.static se rapporte-t-elle à l'en-tête Cache-Control ?",
+    "options": [
+      "Elle est émise telle quelle en secondes",
+      "Elle définit uniquement la date de l'en-tête Expires",
+      "Elle désactive le cache lorsqu'elle n'est pas nulle",
+      "Millisecondes en entrée, secondes en sortie dans max-age"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static accepte maxAge en millisecondes pour la commodité JavaScript. La directive max-age de Cache-Control émise est convertie en secondes entières.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "performance"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Que rapportent les validateurs ETag et Last-Modified à une requête répétée d'asset statique ?",
+    "options": [
+      "Un 304 peu coûteux lorsque la copie mise en cache est toujours à jour, évitant un re-téléchargement",
+      "La compression automatique du fichier",
+      "Le rendu côté serveur de l'asset",
+      "Un stockage permanent dans le navigateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les validateurs permettent aux caches de demander si leur copie est fraîche. Des validateurs correspondants donnent un 304 sans corps, économisant le transfert tout en vérifiant la fraîcheur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Quel est le risque d'un Cache-Control d'un an sur un nom de feuille de style non haché ?",
+    "options": [
+      "Les navigateurs rejettent les durées supérieures à un jour",
+      "Après un déploiement, les utilisateurs conservent la feuille de style périmée mise en cache car l'URL n'a jamais changé",
+      "Le serveur ne peut plus journaliser les hits",
+      "Express supprime le fichier après un an"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les longues durées font confiance à l'URL pour être versionnée. Sans empreinte, les déploiements ne peuvent pas forcer les clients à recharger rapidement le fichier modifié.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Pourquoi les directives de mise en cache des assets publics et privés doivent-elles différer ?",
+    "options": [
+      "Les assets privés ne peuvent pas être compressés",
+      "Les CDN ne mettent en cache que les réponses privées",
+      "Les caches partagés peuvent stocker des réponses publiques pour tout le monde, tandis que les assets propres à un utilisateur ont besoin d'un traitement privé ou no-store",
+      "Les assets publics doivent toujours être empreints"
+    ],
+    "correctIndex": 2,
+    "explanation": "La visibilité Cache-Control indique aux intermédiaires ce qu'ils peuvent stocker. Marquer des assets personnalisés comme publics risque de faire fuiter l'asset d'un utilisateur à un autre via un cache partagé.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Que permet réellement Cache-Control: no-cache aux caches de faire ?",
+    "options": [
+      "Ne jamais rien stocker du tout",
+      "Ignorer le stockage des images uniquement",
+      "Servir indéfiniment des copies périmées",
+      "Stocker la réponse mais revalider avant réutilisation"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-cache est une directive de revalidation, contrairement à no-store qui interdit le stockage. Les copies stockées restent utilisables après une vérification de fraîcheur réussie auprès de l'origine.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "express.static négocie-t-il automatiquement un équivalent précompressé .gz pour Accept-Encoding: gzip ?",
+    "options": [
+      "Non, la diffusion statique envoie le fichier tel quel ; la compression requiert d'autres mécanismes",
+      "Oui, il sert filename.gz lorsqu'il est présent",
+      "Uniquement pour les fichiers .js",
+      "Uniquement lorsque maxAge est défini"
+    ],
+    "correctIndex": 0,
+    "explanation": "serve-static n'a aucune négociation de variante d'encodage de contenu. Les équivalents précompressés requièrent soit un middleware de compression, soit des règles de CDN devant Express.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "static-files"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Quelle capacité les réponses de fichiers statiques offrent-elles aux clients de recherche dans les médias ?",
+    "options": [
+      "Uniquement des téléchargements GET du fichier entier",
+      "La prise en charge des requêtes Range renvoyant un contenu partiel avec 206",
+      "Le transcodage côté serveur à la volée",
+      "La diffusion en morceaux automatique de chaque fichier"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'émetteur sous-jacent honore les en-têtes Range, en renvoyant des plages d'octets avec Content-Range. Les lecteurs multimédias l'utilisent pour naviguer sans télécharger des fichiers entiers.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "streaming",
+      "request"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Pourquoi garder les secrets et fichiers sources hors du répertoire racine statique ?",
+    "options": [
+      "Les racines statiques sont plus lentes avec de nombreux fichiers",
+      "Express téléverse les racines statiques vers les registres npm",
+      "Tout ce qui y est placé devient téléchargeable par devinette d'URL depuis Internet",
+      "Les secrets ralentissent la compression des assets"
+    ],
+    "correctIndex": 2,
+    "explanation": "La racine statique est une frontière de publication : son contenu est servi tel quel. Les configurations et arbres sources appartiennent ailleurs pour n'être jamais accessibles depuis le Web.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "static-files"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Comment les briseurs de cache de chaîne de requête tels que /app.css?v=2 se comparent-ils aux noms de fichiers hachés ?",
+    "options": [
+      "Ils sont identiques et interchangeables",
+      "Les briseurs de requête sont ignorés par tous les caches",
+      "Les fichiers hachés ne peuvent pas être mis en cache longtemps",
+      "Les deux changent l'URL lors d'un changement de contenu, mais les noms hachés expriment aussi l'identité du contenu dans le chemin lui-même"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux astuces versionnent l'URL, mais les empreintes lient le nom aux octets eux-mêmes et survivent aux proxies qui retirent la requête. Les deux visent à retirer les copies périmées mises en cache au déploiement.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "Quelle est la différence entre authentification et autorisation dans une API Express ?",
+    "options": [
+      "L'authentification vérifie l'identité ; l'autorisation décide de ce que cette identité peut faire",
+      "Ce sont des synonymes aux orthographes différentes",
+      "L'autorisation vérifie les mots de passe et l'authentification assigne les rôles",
+      "Aucun des deux n'a sa place dans un middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'authentification répond à qui vous êtes, en produisant des statuts comme 401 en l'absence. L'autorisation répond si cette identité peut agir, en produisant 403 lorsque la permission manque.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "Pourquoi les hachages adaptatifs de mots de passe tels que bcrypt ou argon2 sont-ils préférés aux hachages rapides comme SHA-256 ?",
+    "options": [
+      "Les hachages rapides sont plus longs et plus difficiles à stocker",
+      "Les hachages adaptatifs peuvent être rendus délibérément coûteux, ralentissant la devinette hors ligne après une brèche",
+      "Ils chiffrent les mots de passe de façon réversible pour récupération",
+      "Ils suppriment entièrement le besoin de sels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le coût du hachage des mots de passe est réglable pour que chaque devinette soit coûteuse. Les hachages rapides à usage général permettent aux attaquants de tester des milliards de candidats par seconde contre une base dérobée.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "Pourquoi les mots de passe ne doivent-ils jamais être stockés en clair ou chiffrés de façon réversible ?",
+    "options": [
+      "Le clair est trop long pour les bases de données",
+      "Le chiffrement est illégal pour le stockage des mots de passe",
+      "Une fuite de base expose alors directement chaque identifiant, permettant une prise de compte immédiate",
+      "Les mots de passe en clair cassent les sessions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les brèches ne doivent pas remettre aux attaquants des mots de passe utilisables. Le hachage adaptatif à sens unique signifie qu'une base fuitée ne donne qu'un coûteux travail de devinette, pas des connexions instantanées.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "Pourquoi les routines de vérification de mot de passe évitent-elles la comparaison de chaînes avec sortie précoce des secrets ?",
+    "options": [
+      "La sortie précoce est mesurablement plus lente en JavaScript",
+      "La comparaison de chaînes change les valeurs de hachage",
+      "La sortie précoce corrompt le hachage stocké",
+      "Le chronométrage avec court-circuit peut révéler quelle part d'un secret a correspondu, si bien que les comparaisons utilisent des opérations à temps constant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les écarts de chronométrage par caractère peuvent être mesurés sur de nombreuses tentatives. La comparaison à temps constant et les fonctions compare de bibliothèque refusent aux attaquants ce canal latéral.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il à un mot de passe fourni pendant la vérification de connexion avec un hachage bcrypt ?",
+    "options": [
+      "Il est haché avec les paramètres de sel stockés et comparé au hachage stocké",
+      "Il est déchiffré et comparé comme du texte",
+      "Il est stocké dans la session pour des vérifications ultérieures",
+      "Il est envoyé à la base pour une correspondance d'égalité"
+    ],
+    "correctIndex": 0,
+    "explanation": "La vérification recalcule le hachage candidat avec les paramètres intégrés au hachage stocké. L'égalité des hachages prouve la connaissance du mot de passe sans jamais le révéler.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "Que doit faire un middleware garde de route lorsque les identifiants sont absents ou invalides ?",
+    "options": [
+      "Appeler next() et laisser les gestionnaires décider",
+      "Terminer la réponse avec 401 avant l'exécution des gestionnaires protégés",
+      "Rediriger vers la page de connexion pour chaque client API",
+      "Définir un cookie et continuer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les gardes court-circuitent les requêtes non authentifiées pour que le code protégé ne s'exécute jamais. Les API répondent 401 tandis que les applications de navigateur peuvent rediriger, mais le gestionnaire ne doit toujours pas s'exécuter.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "Pourquoi les jetons d'accès sont-ils typiquement de courte durée à côté d'un mécanisme de rafraîchissement séparé ?",
+    "options": [
+      "Les jetons courts sont plus petits à transmettre",
+      "Les jetons de rafraîchissement n'ont jamais besoin de stockage",
+      "La fenêtre de compromission rétrécit ; un accès dérobé expire vite tandis que le rafraîchissement accorde un renouvellement contrôlé",
+      "L'expiration supprime le besoin de contrôles d'autorisation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les jetons porteurs agissent comme des mots de passe jusqu'à expiration. Les courtes durées d'accès bornent l'abus issu d'une fuite, et les flux de rafraîchissement permettent un renouvellement silencieux pour les utilisateurs légitimes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "Qu'ajoute un second facteur après un mot de passe correct dans les flux de connexion ?",
+    "options": [
+      "Un second mot de passe stocké dans le même champ",
+      "Une élévation de rôle automatique",
+      "Le chiffrement du cookie de session",
+      "Une preuve indépendante telle qu'un code d'une application d'authentification, si bien qu'un mot de passe dérobé seul est insuffisant"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'authentification multifactorielle combine connaissance avec possession ou inhérence. Violer un facteur laisse toujours l'attaquant bloqué au second contrôle.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "Dans une connexion OAuth ou OpenID Connect, où l'identité est-elle réellement vérifiée ?",
+    "options": [
+      "Par le fournisseur d'identité externe, dont l'application accepte jetons ou callbacks",
+      "Par l'application Express comparant un mot de passe local",
+      "Par le seul cookie du navigateur sans vérifications",
+      "Par la diffusion de fichiers statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "La connexion déléguée externalise la gestion des identifiants au fournisseur. Express reçoit des assertions authentifiées et les mappe vers des utilisateurs ou sessions locaux.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "passport",
+      "security"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "Pourquoi des mots de passe égaux pour deux utilisateurs produisent-ils des hachages bcrypt stockés différents ?",
+    "options": [
+      "Les hachages incluent automatiquement le nom d'utilisateur",
+      "Bcrypt inclut un sel aléatoire unique par hachage, si bien que les sorties diffèrent même pour des mots de passe identiques",
+      "Bcrypt ajoute des horodatages aux sorties",
+      "Les sorties sont randomisées par les sessions Express"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les sels par mot de passe vainquent les tables arc-en-ciel et masquent la réutilisation de mots de passe entre comptes. Deux utilisateurs choisissant le même mot de passe stockent donc des hachages sans rapport.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "Que ajoute passport.initialize() au pipeline de requêtes Express ?",
+    "options": [
+      "Il analyse les cookies pour les sessions",
+      "Il enregistre automatiquement toutes les stratégies",
+      "Il installe des méthodes Passport telles que req.login et req.logout sur la requête",
+      "Il commence à écouter les callbacks OAuth"
+    ],
+    "correctIndex": 2,
+    "explanation": "initialize attache les aides de requête Passport et l'état d'auth par requête. L'exécution des stratégies et la restauration de session sont des étapes de middleware distinctes construites dessus.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "Que fait passport.session() à chaque requête après la connexion ?",
+    "options": [
+      "Il re-vérifie le mot de passe à chaque fois",
+      "Il rafraîchit le jeton d'accès de la stratégie",
+      "Il sérialise à nouveau l'utilisateur pour stockage",
+      "Il restaure req.user depuis l'id sérialisé stocké dans la session"
+    ],
+    "correctIndex": 3,
+    "explanation": "La connexion stocke un id utilisateur compact dans la session. Le middleware session() échange cet id contre un req.user complet via le désérialiseur enregistré.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "Qu'encapsule une stratégie Passport ?",
+    "options": [
+      "Un mécanisme d'authentification tel que les mots de passe locaux ou les jetons OAuth",
+      "Le routage Express et le rendu de vues",
+      "La signature des cookies de session",
+      "La diffusion de fichiers statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque stratégie sait extraire les identifiants et les vérifier pour un schéma unique. Passport orchestre les stratégies uniformément derrière authenticate().",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "Quand passport.serializeUser s'exécute-t-il dans une connexion par mot de passe ?",
+    "options": [
+      "À chaque requête entrante",
+      "À la connexion, pour choisir la valeur stockée dans la session",
+      "Uniquement à la déconnexion",
+      "Au démarrage de l'application pour tous les utilisateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sérialisation survient une fois lorsque la session est établie. Sa sortie, généralement un id utilisateur, est ce que les requêtes ultérieures désérialisent en req.user.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "Que reçoit deserializeUser aux requêtes suivantes ?",
+    "options": [
+      "Le mot de passe brut",
+      "Le cookie de session complet",
+      "L'identifiant sérialisé précédemment stocké dans la session",
+      "Le jeton d'accès de la stratégie"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passport apparie les deux fonctions : serialize choisit la clé stockée à la connexion, deserialize résout cette clé en utilisateur à chaque requête ultérieure.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "Que configure passport.authenticate(\"local\", { successRedirect, failureRedirect }) ?",
+    "options": [
+      "Uniquement une réponse d'API JSON, jamais de redirections",
+      "La mise en cache des assets statiques pour les pages de connexion",
+      "La valeur du secret de session",
+      "Les destinations de redirection pour les connexions locales réussies et échouées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options permettent au middleware de terminer lui-même les flux de navigateur : les succès vont dans un sens, les échecs dans l'autre. Les flux API omettent généralement les redirections et gèrent les résultats manuellement.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "response"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "Que contient l'objet d'informations de succès et d'échec dans un callback authenticate personnalisé ?",
+    "options": [
+      "L'utilisateur authentifié ou les détails d'échec tels que les messages info",
+      "Uniquement les en-têtes HTTP",
+      "Les internes des couches du router",
+      "Les métadonnées de fichiers statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les callbacks personnalisés reçoivent des arguments err, user et info. Les applications les utilisent pour fabriquer des erreurs, auditer les échecs, ou renvoyer des jetons sans redirections.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "Pourquoi passport.session() est-il inutile sans un middleware de session enregistré avant lui ?",
+    "options": [
+      "Les stratégies refusent de s'exécuter globalement",
+      "Il lit l'état de connexion depuis req.session, que seul le middleware de session fournit",
+      "L'analyse des cookies remplace entièrement les sessions",
+      "Express monte automatiquement les sessions en production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passport stocke son utilisateur sérialisé dans la session. Sans une session en amont fournissant req.session, il n'y a aucun endroit où cet état peut vivre.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "middleware"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "Que fait req.logout() dans un flux de session Passport ?",
+    "options": [
+      "Il supprime le compte utilisateur",
+      "Il expire tous les assets statiques",
+      "Il efface l'état de connexion Passport de la session, laissant généralement req.user non défini",
+      "Il fait tourner le secret de l'application"
+    ],
+    "correctIndex": 2,
+    "explanation": "La déconnexion met fin à l'association authentifiée pour cette session. La session sous-jacente peut persister, mais Passport ne restaure plus d'utilisateur depuis elle.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "En quoi les stratégies OAuth dans Passport diffèrent-elles de la stratégie locale au moment de la vérification ?",
+    "options": [
+      "Elles vérifient des hachages de mots de passe stockés",
+      "Elles ignorent entièrement la confirmation par callback",
+      "Elles stockent les mots de passe du fournisseur en local",
+      "Elles échangent des codes ou jetons avec le fournisseur et vérifient les assertions de profil renvoyées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les stratégies OAuth délèguent la preuve d'identifiant à la poignée de main du fournisseur. Leurs callbacks de vérification reçoivent des données de profil plutôt qu'un mot de passe vérifié en local.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "Que fait l'option resave d'express-session lorsqu'elle vaut true ?",
+    "options": [
+      "Elle force la session à être réenregistrée dans le store à chaque requête, même non modifiée",
+      "Elle renvoie les cookies sur chaque asset statique",
+      "Elle régénère l'id de session par requête",
+      "Elle désactive le store en mémoire"
+    ],
+    "correctIndex": 0,
+    "explanation": "resave true réécrit les données de session à chaque fois, ce qui peut empêcher les stores avec TTL d'expirer les entrées. Les stores modernes préfèrent généralement false et n'écrivent que les changements.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "middleware"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "Que change rolling: true à l'expiration du cookie de session ?",
+    "options": [
+      "Il supprime les cookies après une requête",
+      "Il réinitialise le maxAge du cookie à chaque réponse, prolongeant les sessions actives",
+      "Il rend les sessions permanentes",
+      "Il fait tourner les valeurs secrètes chaque jour"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rolling réémet le cookie avec une fenêtre d'expiration fraîche tant que l'utilisateur est actif. Les sessions inactives expirent toujours, mais les utilisateurs occupés ne sont pas coupés en plein travail.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "Qu'expose req.sessionID que req.session n'expose pas ?",
+    "options": [
+      "L'objet de données de session sérialisé",
+      "Les détails de connexion au store",
+      "La chaîne d'identifiant de session courante pour cette requête",
+      "Le hachage du mot de passe de l'utilisateur connecté"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.session est le sac de données ; req.sessionID est sa clé. La journalisation et le débogage impriment couramment l'id à côté des valeurs de données.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "Quel est le comportement httpOnly par défaut du cookie express-session ?",
+    "options": [
+      "httpOnly false, les scripts peuvent lire l'id",
+      "httpOnly n'est pas pris en charge dans les cookies de session",
+      "Il suit uniquement SameSite",
+      "httpOnly true par défaut, masquant l'id de session au JavaScript client"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les cookies de session valent HttpOnly par défaut pour que les scripts de page ne puissent pas voler l'identifiant. Cela limite l'exposition si un script injecté s'exécute sur une page.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "Pourquoi appeler req.session.save(callback) avant d'envoyer une redirection après mutation de la session ?",
+    "options": [
+      "Cela garantit que l'écriture dans le store se termine avant que la requête suivante suivant la redirection ne la lise",
+      "save() chiffre les données de session",
+      "save() signe le cookie avec un second secret",
+      "C'est requis avant toute écriture de session res.send"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les écritures dans le store sont async, si bien que muter et rediriger immédiatement peut faire course avec la requête de suivi. Un save explicite ferme cet écart de façon déterministe.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "response",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "Que contrôle l'option unset avec la valeur \"destroy\" dans express-session ?",
+    "options": [
+      "Si les fichiers statiques sont supprimés",
+      "Si le retrait de données de session supprime l'entrée du store lorsque la session devient vide",
+      "Comment les secrets tournent",
+      "La portée du chemin du cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lorsque le code de requête supprime des propriétés jusqu'à vider la session, unset décide si l'enregistrement du store est détruit d'emblée. L'alternative supprime simplement des clés de l'objet stocké.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "Comment les secrets d'express-session peuvent-ils tourner sans déconnecter tout le monde ?",
+    "options": [
+      "Les secrets ne peuvent pas être changés en sécurité",
+      "Stocker les anciens secrets dans les cookies",
+      "Passer un tableau de secrets : les nouveaux cookies sont signés avec le premier tandis que les anciens vérifient toujours",
+      "Régénérer chaque session au déploiement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un paramètre tableau est essayé dans l'ordre pour la vérification tandis que la signature utilise le secret courant. Ce phasage fait tourner les clés sans invalider les sessions vivantes.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "cookies"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "Quel est le but de sécurité de l'appel à req.session.regenerate() à la connexion ?",
+    "options": [
+      "Il prolonge la durée de vie du cookie",
+      "Il copie automatiquement les données anonymes du panier",
+      "Il signe la session avec un nouveau store",
+      "Il émet un nouvel id de session pour qu'un id de fixation pré-connexion ne puisse pas devenir la session authentifiée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les attaquants qui plantent un id de session connu avant la connexion perdent cet avantage lorsque l'id tourne. Les changements de privilège méritent un nouvel identifiant.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "Que régit le TTL d'un store de session côté serveur que le cookie ne peut pas régir ?",
+    "options": [
+      "Combien de temps l'enregistrement de session stockée survit sur le serveur",
+      "Combien de temps le navigateur conserve un cookie de session",
+      "Les délais keep-alive TCP",
+      "Les durées de cache des assets statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les stores expirent les enregistrements indépendamment des cookies du navigateur. Un cookie de longue durée pointant vers un enregistrement expiré démarre simplement une session vide fraîche.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "deployment",
+      "cookies"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "Pourquoi un cookie de session sécurisé peut-il sembler disparaître derrière un proxy terminant HTTPS ?",
+    "options": [
+      "Les proxies retirent automatiquement Secure",
+      "L'application croit une requête en HTTP sauf si trust proxy est défini, si bien que les cookies sécurisés et redirections peuvent mal se comporter",
+      "Les stores de session rejettent les ids passant par un proxy",
+      "Les cookies expirent aux frontières de proxy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cookies sécurisés exigent de connaître le schéma externe. Sans trust proxy, Express voit le socket proxy clair et la logique sensible à la sécurité se base sur le mauvais protocole.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "proxy"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "Que annonce Access-Control-Allow-Methods pendant un prévol CORS ?",
+    "options": [
+      "Les méthodes que le serveur vient d'utiliser",
+      "Uniquement GET par spécification",
+      "Les méthodes HTTP que l'origine peut utiliser dans des requêtes inter-origines",
+      "Les méthodes que le navigateur interdit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les réponses de prévol listent les verbes permis pour que les navigateurs sachent si DELETE ou PUT peut continuer. Le middleware cors dérive la liste des valeurs par défaut de son option methods.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Quel rôle joue Access-Control-Request-Headers dans la négociation de prévol ?",
+    "options": [
+      "Il liste les en-têtes de réponse à exposer",
+      "Il porte l'origine de la page",
+      "Il définit les cookies pour la cible",
+      "Le navigateur annonce les en-têtes de requête non simples qu'il a l'intention d'envoyer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avant d'envoyer des en-têtes personnalisés, les navigateurs les déclarent dans le prévol. Le serveur répond avec Access-Control-Allow-Headers couvrant ce qu'il accepte.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "Pourquoi le middleware cors ajoute-t-il Vary: Origin à ses réponses ?",
+    "options": [
+      "Pour que les caches indexent les réponses par Origin et ne servent jamais l'autorisation d'une origine à une autre",
+      "Pour compresser les valeurs d'origine",
+      "Pour bloquer l'en-tête Origin aux proxies",
+      "Pour faire rediriger les prévols"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lorsque les origines permises varient par requête, les caches partagés doivent partitionner par Origin. Vary leur ordonne de faire exactement cela plutôt que de réutiliser une admission pour tout le monde.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "Qu'ajoute credentials: true pour les requêtes inter-origines permises ?",
+    "options": [
+      "Une origine joker automatiquement",
+      "Access-Control-Allow-Credentials: true pour que cookies et en-têtes d'auth puissent être exposés",
+      "Des invites d'authentification basique",
+      "De plus longues durées de cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les requêtes navigateur avec identifiants ont besoin d'une permission explicite sur l'origine et les identifiants. Combiné à une origine permise précise, les cookies peuvent circuler dans les fetch inter-origines.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "Que contrôle l'option maxAge de cors ?",
+    "options": [
+      "La durée de vie du cookie de session",
+      "L'expiration du jeton",
+      "Combien de temps les navigateurs peuvent mettre en cache le résultat du prévol via Access-Control-Max-Age",
+      "La mise en cache des assets statiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "La mise en cache du prévol réduit les allers-retours pour des appels inter-origines répétés. maxAge définit cette durée côté navigateur en secondes.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "Comment cors peut-il prendre des décisions d'origine par requête ?",
+    "options": [
+      "Seules les chaînes statiques sont prises en charge",
+      "Les décisions sont lues depuis les paramètres de requête",
+      "La logique par requête requiert des applications séparées",
+      "Une fonction origin reçoit l'origine de la requête et décide via callback"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option origin peut être une fonction qui inspecte l'Origin entrante et plus. Les listes blanches adossées à une base de données et les motifs de sous-domaines utilisent cette accroche.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "Que configure optionsSuccessStatus sur cors ?",
+    "options": [
+      "Le code de statut utilisé pour répondre aux prévols OPTIONS, 204 par défaut",
+      "Le statut des routes de connexion réussies",
+      "Les codes de succès des fichiers statiques",
+      "Les cibles de redirection après prévol"
+    ],
+    "correctIndex": 0,
+    "explanation": "Certains clients anciens géraient mal les réponses de prévol 204, si bien que le statut est configurable. Les défauts modernes conservent le 204 No Content conventionnel.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "De quoi CORS ne protège-t-il pas ?",
+    "options": [
+      "Que le JavaScript du navigateur lise des réponses inter-origines",
+      "Que des clients non-navigateur envoient des requêtes directement avec curl ou des serveurs",
+      "L'exposition d'en-têtes de réponse personnalisés",
+      "L'usage de cookies inter-origines avec identifiants"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS est une politique de lecture du navigateur, pas une authentification de requête. Les clients en ligne de commande l'ignorent, si bien que l'autorisation doit toujours être imposée côté serveur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "Quelles formes d'option origin prennent en charge une correspondance au-delà d'une seule chaîne exacte ?",
+    "options": [
+      "Uniquement un joker booléen true",
+      "Les objets sont la seule forme prise en charge",
+      "Chaînes, expressions régulières, tableaux de l'un ou l'autre, et fonctions callback",
+      "La correspondance d'origine ne peut pas être personnalisée"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option cors accepte plusieurs formes pour la même décision. Les regex et tableaux couvrent les familles de sous-domaines tandis que les callbacks gèrent des listes blanches dynamiques.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "Que débloque l'option exposedHeaders de cors pour le JavaScript du navigateur ?",
+    "options": [
+      "L'envoi de cookies de requête inter-origines",
+      "La mise en cache des réponses de prévol",
+      "Le contournement complet des contrôles d'origine",
+      "La lecture d'en-têtes de réponse personnalisés tels que X-Request-Id depuis les résultats fetch"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les scripts inter-origines ne voient que les en-têtes de réponse simples sauf exposition explicite des autres. exposedHeaders met les en-têtes personnalisés sur liste blanche pour lecture.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un en-tête Content-Security-Policy restreint principalement ?",
+    "options": [
+      "Quelles origines et formes inline peuvent charger scripts, styles et autres ressources dans la page",
+      "Les tailles de fichiers des assets statiques",
+      "Les formes de requêtes de base de données",
+      "Uniquement les autorités de certificats TLS"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSP est une liste blanche livrée aux navigateurs pour le chargement des ressources. Des politiques script-src strictes émoussent les scripts injectés même lorsque survient une injection de balisage.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "Qu'accomplit Strict-Transport-Security avec un long max-age après une première visite HTTPS ?",
+    "options": [
+      "Il chiffre les corps de réponse",
+      "Il indique aux navigateurs d'atteindre l'hôte uniquement en HTTPS pendant la fenêtre",
+      "Il désactive HTTP/2",
+      "Il signe automatiquement les cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "HSTS épingle les visites futures au TLS, vainquant les astuces de rétrogradation de protocole. Les navigateurs mémorisent la politique localement pendant max-age secondes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "Comment les protections de cadrage dans Helmet contrent-elles le clickjacking ?",
+    "options": [
+      "En redimensionnant les iframes intégrées",
+      "En bloquant tous les formulaires POST",
+      "En refusant ou restreignant à la même origine le cadrage via X-Frame-Options ou CSP frame-ancestors",
+      "En définissant les cookies HttpOnly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le clickjacking masque une page de confiance dans un cadre trompeur. Les politiques de cadrage refusent le cadrage sauf autorisation explicite.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "Quelle forme d'attaque X-Content-Type-Options: nosniff empêche-t-il ?",
+    "options": [
+      "L'injection SQL via les téléversements",
+      "Le vol de cookies via XSS",
+      "Le rebinding DNS",
+      "Que les navigateurs devinent un type sûr déclaré et exécutent le contenu téléversé comme script"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sans nosniff, les navigateurs peuvent renifler un fichier texte téléversé comme HTML ou script. L'en-tête leur ordonne d'honorer strictement le type déclaré.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "file-upload"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "Quelle fuite de vie privée Referrer-Policy réduit-elle lors d'une navigation sortante ?",
+    "options": [
+      "Des URL complètes y compris des données sensibles de chemin et de requête fuyant vers des référents tiers",
+      "L'exposition des en-têtes de réponse aux proxies",
+      "Les tailles de cookies sur les requêtes",
+      "Les journaux de transparence des certificats"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les référents peuvent transporter jetons et chemins privés vers les sites de destination. Des politiques comme no-referrer ou strict-origin élaguent ce que les navigateurs divulguent.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "proxy"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Qu'accomplit Cross-Origin-Opener-Policy: same-origin pour une page servie ?",
+    "options": [
+      "Elle permet à toute fenêtre de la scripter",
+      "Elle coupe la communication window.opener avec les documents inter-origines, permettant l'isolement",
+      "Elle compresse les réponses",
+      "Elle définit la portée du cookie de session"
+    ],
+    "correctIndex": 1,
+    "explanation": "COOP empêche les documents inter-origines de conserver des poignées opener vers la page. Associé à COEP, il active les fonctionnalités d'isolation inter-origines.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Qu'exige Cross-Origin-Embedder-Policy pour les sous-ressources inter-origines ?",
+    "options": [
+      "Une livraison en HTTP clair",
+      "Aucun cookie du tout",
+      "Qu'elles envoient des en-têtes d'autorisation CORP ou CORS",
+      "Un rendu inline uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "COEP bloque l'intégration de ressources inter-origines no-cors sauf si elles optent pour des en-têtes CORP ou CORS. Cela empêche l'exfiltration de données via des intégrations forgées.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "cors"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Que régit l'en-tête X-DNS-Prefetch-Control géré par Helmet ?",
+    "options": [
+      "La publication des enregistrements DNS",
+      "L'expiration des assets statiques",
+      "Les règles de redirection d'origine",
+      "Si les navigateurs peuvent précharger le DNS pour les liens de la page, désactivé par défaut par Helmet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les préchargements peuvent fuiter l'activité de page aux résolveurs avant les clics. Helmet peut désactiver entièrement la fonctionnalité par défaut.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "Pourquoi regrouper les en-têtes derrière un seul appel helmet() ?",
+    "options": [
+      "Un lot testé définit de nombreux en-têtes de durcissement de façon cohérente avant que les routes ne répondent",
+      "Un seul appel ne peut définir que CSP",
+      "Helmet supprime le besoin de HTTPS",
+      "Il remplace le middleware d'authentification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les en-têtes de durcissement sont faciles à manquer individuellement. Helmet applique ses défauts sensés comme une seule couche précoce pour que les routes en héritent.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "Comment une protection Helmet individuelle se désactive-t-elle ou se règle-t-elle ?",
+    "options": [
+      "En éditant les défauts de node_modules",
+      "Via l'objet d'options helmet, par exemple contentSecurityPolicy: false ou des directives personnalisées",
+      "Uniquement avec une variable d'environnement",
+      "Les protections ne peuvent pas être changées une fois activées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque protection accepte false pour désactiver ou un objet d'options pour configurer. Les applications règlent ainsi les directives CSP et les fenêtres HSTS.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "app"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "Quel statut et quel comportement par défaut express-rate-limit produit-il lorsqu'un client dépasse sa limite ?",
+    "options": [
+      "Une redirection vers une page tarifaire",
+      "L'abandon silencieux de la connexion avec une erreur définie",
+      "429 Too Many Requests et le gestionnaire ne s'exécute pas",
+      "Un 503 de la couche équilibreur de charge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clients dépassés reçoivent 429 avant l'exécution du gestionnaire protégé. Le message par défaut explique que trop de requêtes ont été faites.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security",
+      "middleware"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "Comment les compteurs à fenêtre fixe dans express-rate-limit se réinitialisent-ils ?",
+    "options": [
+      "Par une expiration glissante par requête de chaque hit",
+      "Uniquement au redémarrage du serveur",
+      "Chaque fois qu'une réponse réussit",
+      "À la fin de la période windowMs configurée pour cette clé de compteur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque compteur de clé vit dans une fenêtre temporelle et s'efface lorsque cette fenêtre s'écoule. Des rafales à cheval sur la frontière peuvent brièvement doubler l'allocation effective.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "performance"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "Que décide l'option keyGenerator d'express-rate-limit ?",
+    "options": [
+      "Quelle valeur place un client dans son propre compteur, l'IP par défaut",
+      "La longueur de fenêtre par client",
+      "Le corps de réponse 429",
+      "Quelles routes ignorent la limitation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le seau par défaut se base sur l'adresse IP du client. Les générateurs personnalisés se basent sur des ids utilisateur, des clés API, ou des composites pour des limites par compte plus justes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "Que change skipSuccessfulRequests: true au comptage ?",
+    "options": [
+      "Les réponses réussies contournent entièrement le limiteur avant les gestionnaires",
+      "Les réponses 2xx ne sont pas comptées dans la limite",
+      "Les clients réussis obtiennent de plus grandes limites",
+      "Les requêtes échouées cessent d'être journalisées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avec l'option activée, seuls les résultats non réussis consomment du quota. Les étranglements de connexion comptent couramment les échecs tout en profitant de connexions réussies gratuites.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "Que change skipFailedRequests: true au comptage ?",
+    "options": [
+      "Les erreurs n'atteignent jamais les gestionnaires",
+      "Les clients en échec ne sont jamais limités",
+      "Les réponses avec statut d'erreur ne consomment pas de quota",
+      "Les compteurs se réinitialisent après chaque erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option miroir exclut les échecs du décompte. Elle convient à protéger les opérations réussies tandis que les erreurs serveur ne doivent pas punir les clients.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "Quels en-têtes standardHeaders: true ajoute-t-il aux réponses limitées ?",
+    "options": [
+      "Uniquement un minuteur Retry-After",
+      "Des en-têtes d'expiration de session",
+      "Des directives de cache statique",
+      "Des champs de type RateLimit-Limit, RateLimit-Remaining et RateLimit-Reset"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les en-têtes standard indiquent aux clients leur budget et leur chronométrage de réinitialisation en bande. Cela permet aux clients bien élevés de reculer avant d'atteindre 429.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "Pourquoi les déploiements mis à l'échelle horizontale déplacent-ils les compteurs de limitation vers un store partagé ?",
+    "options": [
+      "Les compteurs par processus multiplient la limite effective par le nombre d'instances",
+      "Les stores mémoire ne peuvent pas compter les requêtes",
+      "Les stores partagés compressent les réponses",
+      "Redis supprime le besoin de limites"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque processus avec son propre compteur mémoire impose la limite indépendamment. Un store partagé fait appliquer un seul budget à toute la flotte.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "deployment",
+      "clustering"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Pourquoi la limitation par IP peut-elle être contournée lorsque trust proxy est mal configuré ?",
+    "options": [
+      "Les IP ne peuvent pas être comptées",
+      "Des valeurs X-Forwarded-For forgées créent de nouveaux seaux par requête lorsqu'elles sont trop crues",
+      "Chaque client partage un seul seau",
+      "Les proxies retirent les en-têtes de limitation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Faire confiance aux en-têtes transférés fournis par le client permet aux attaquants de faire tourner leur IP apparente. Une confiance proxy correcte garde les seaux liés aux pairs réels.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "proxy",
+      "security"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "Que remplace une option handler personnalisée sur le limiteur ?",
+    "options": [
+      "Le moteur de comptage",
+      "L'enregistrement des routes",
+      "La réponse 429 par défaut par une sortie façonnée par l'application",
+      "Le minuteur de fenêtre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les gestionnaires reçoivent la requête lorsque le quota est épuisé. Les applications l'utilisent pour renvoyer un JSON localisé, auditer des événements, ou des messages propres à la connexion.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "De quoi l'option validate dans express-rate-limit moderne protège-t-elle ?",
+    "options": [
+      "Des requêtes de base de données lentes",
+      "Des gros fichiers statiques",
+      "Des erreurs d'origine CORS",
+      "Des mauvaises configurations telles que des options invalides ou des configurations trust-proxy/IPv6 dangereuses"
+    ],
+    "correctIndex": 3,
+    "explanation": "La validation intégrée avertit ou lève une erreur sur les configurations qui affaiblissent silencieusement les limites. Cela fait remonter les erreurs de proxy et de clé au démarrage plutôt que sous attaque.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "security",
+      "proxy"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "Comment les requêtes paramétrées empêchent-elles l'injection SQL dans les gestionnaires Express ?",
+    "options": [
+      "En envoyant les valeurs séparément du texte SQL pour que la base ne les analyse jamais comme des commandes",
+      "En échappant manuellement les guillemets dans l'entrée utilisateur",
+      "En chiffrant toute la chaîne de requête",
+      "En limitant uniquement les longueurs de requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les espaces réservés gardent code et données séparés au niveau du protocole. Les charges d'injection restent alors des valeurs inertes au lieu de devenir de la syntaxe SQL.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Pourquoi valider et mettre sur liste blanche les types, plages et longueurs d'entrée à la frontière ?",
+    "options": [
+      "La validation améliore le formatage JSON",
+      "Les frontières empêchent les données mal formées ou surdimensionnées d'atteindre une logique qui suppose des formes saines",
+      "Cela supprime le besoin de bases de données",
+      "Les validateurs chiffrent les champs sensibles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les gestionnaires et requêtes sont plus sûrs lorsqu'ils sont alimentés en formes connues. Les contrôles précoces de liste blanche convertissent les surprises hostiles en réponses 400 ordinaires.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "Comment les moteurs de template aident-ils à prévenir le XSS réfléchi et stocké ?",
+    "options": [
+      "Ils retirent toutes les balises HTML de la sortie",
+      "Ils mettent le navigateur en bac à sable",
+      "L'échappement automatique encode les insertions de texte pour que le balisage utilisateur se rende comme des caractères inertes dans les contextes HTML",
+      "Ils signent le HTML émis"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échappement contextuel neutralise les crochets et guillemets dans les valeurs interpolées. Le script de l'attaquant devient un texte visible au lieu d'un balisage exécutable.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui rend les routes modifiant l'état authentifiées par cookie des cibles CSRF attractives ?",
+    "options": [
+      "Les cookies sont visibles par tous les scripts",
+      "Les sessions manquent d'expiration",
+      "Les formulaires ne peuvent pas envoyer de cookies",
+      "Les navigateurs attachent automatiquement les cookies, si bien que des POST inter-sites forgés peuvent chevaucher la session de la victime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les requêtes forgées portent une autorité ambiante sans que l'attaquant lise quoi que ce soit. Les attributs SameSite et les jetons anti-CSRF brisent cette confiance automatique.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "Quel rôle joue npm audit pour garder une application Express sûre ?",
+    "options": [
+      "Il rapporte des vulnérabilités connues dans les packages installés pour qu'elles puissent être patchées",
+      "Il pénalise les grosses dépendances",
+      "Il remplace les tests d'intrusion",
+      "Il optimise les tailles de bundle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les bases d'avis mappent les versions vers des failles publiées. Auditer transforme le risque de dépendance en une liste de montées de version actionnable plutôt qu'une exposition silencieuse.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "Pourquoi masquer les piles d'appels et les internes dans les réponses d'erreur en production ?",
+    "options": [
+      "Les piles sont trop longues pour les navigateurs",
+      "Elles révèlent chemins de fichiers, formes de requêtes et détails de bibliothèques utiles aux attaquants",
+      "Node désactive automatiquement les piles en production",
+      "Les traces ne fuient que via les cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs détaillées sont des cadeaux de reconnaissance. Les gestionnaires de production journalisent les détails côté serveur et renvoient des messages clients génériques.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "Pourquoi imposer des redirections HTTPS ou HSTS pour les sites Express en production ?",
+    "options": [
+      "HTTPS rend les cookies inutiles",
+      "Les redirections accélèrent les fichiers statiques",
+      "Le HTTP clair expose les sessions et permet l'interception par rétrogradation des identifiants",
+      "HSTS chiffre le trafic de base de données"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les premières visites en HTTP peuvent être interceptées avant l'application de toute protection. Les redirections plus HSTS déplacent le trafic sur TLS et l'y maintiennent.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment",
+      "cookies"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "Comment les limites de taille du corps de requête réduisent-elles le risque de déni de service ?",
+    "options": [
+      "Elles compressent les grosses charges",
+      "Elles augmentent les délais en sécurité",
+      "Elles désactivent les routes lentes",
+      "Elles plafonnent la mémoire et le travail par requête avant l'analyse de corps coûteux"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des corps illimités permettent à des requêtes uniques de consommer une mémoire et un CPU arbitraires. Les limites d'analyseur font échouer rapidement et à peu de frais les entrées surdimensionnées.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "body-parsers",
+      "performance"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Quel est le principe derrière les comptes de base de données à privilèges minimaux pour les applications Express ?",
+    "options": [
+      "Le compte de l'application ne doit détenir que les permissions dont ses requêtes ont besoin, rétrécissant le rayon d'impact d'une brèche",
+      "Un superutilisateur unique simplifie les opérations",
+      "Les comptes doivent partager l'utilisateur du système d'exploitation",
+      "Les octrois de privilèges améliorent la vitesse des requêtes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une application compromise ne doit pas pouvoir supprimer des tables ni lire des schémas sans rapport. Des octrois minimaux transforment des failles catastrophiques en incidents contenus.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "Pourquoi stocker les téléversements sous des noms aléatoires générés hors de la racine web exécutable ?",
+    "options": [
+      "Les noms aléatoires se compressent mieux",
+      "Les attaquants ne peuvent pas deviner ni écraser les chemins, et les fichiers stockés ne s'exécutent jamais comme du code serveur",
+      "Les noms générés se trient alphabétiquement",
+      "Express requiert des noms aléatoires pour le multipart"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des chemins de téléversement prévisibles invitent à l'écrasement et aux astuces d'exécution directe. Des noms aléatoires opaques plus un stockage non-web neutralisent les deux.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "file-upload"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "Dans Express, qu'est-ce qu'une sous-application ?",
+    "options": [
+      "Un processus Node séparé",
+      "Un répertoire de fichiers statiques",
+      "Une instance d'application Express montée dans une application parente comme middleware",
+      "Un moteur de template compilé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Appeler express() deux fois crée une application normale qui peut être transmise à app.use. Le parent répartit alors les requêtes correspondantes dans l'application enfant.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "mounting"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Comment les paramètres se résolvent-ils dans une sous-application montée pour les valeurs qu'elle n'a jamais définies elle-même ?",
+    "options": [
+      "Ils sont toujours undefined dans les sous-applications",
+      "Les sous-applications copient l'objet de paramètres du parent par référence à la création",
+      "Seul NODE_ENV est hérité",
+      "Les valeurs non définies retombent sur les paramètres de l'application parente après le montage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le montage lie la recherche des paramètres de la sous-application au parent. Un enfant peut toujours écraser des valeurs individuelles localement sans perdre les défauts du parent.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "Quelle application est normalement celle qui appelle listen lorsqu'une sous-application est montée ?",
+    "options": [
+      "L'application parente, qui sert les requêtes réparties dans la sous-application",
+      "La sous-application sur son propre port",
+      "Les deux doivent écouter sur le même port",
+      "Ni l'une ni l'autre ; les routers écoutent eux-mêmes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le montage fait de la sous-application un middleware dans le serveur parent. Les points d'entrée de production écoutent sur le parent et laissent la répartition acheminer vers l'intérieur.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "Que désigne req.app dans un gestionnaire de route de sous-application ?",
+    "options": [
+      "Toujours l'application parente la plus externe",
+      "La sous-application traitant la couche de route courante",
+      "L'instance de router",
+      "undefined dans les sous-applications"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express pointe req.app sur l'application dont la couche s'exécute. Les gestionnaires de sous-application lisent donc d'abord les paramètres de la sous-application, avec repli parent.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il aux requêtes sous un préfixe de montage de sous-application qui ne correspondent à aucune route de la sous-application ?",
+    "options": [
+      "La sous-application renvoie immédiatement son propre 404",
+      "Le parent redémarre la correspondance depuis le haut",
+      "Elles retombent à travers le montage vers les couches parentes ultérieures",
+      "Une erreur est levée dans le parent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une sous-application se comporte comme un middleware, si bien que les requêtes sans correspondance invoquent leur next vers l'extérieur. Les couches parentes enregistrées après le montage peuvent encore y répondre.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "Comment les chemins de route dans une sous-application se rapportent-ils au préfixe de montage ?",
+    "options": [
+      "Les routes doivent répéter le préfixe complet",
+      "Le préfixe devient un paramètre de route",
+      "Les routes de sous-application ignorent entièrement les préfixes",
+      "Les routes sont déclarées relativement au point de montage, le préfixe étant retiré pour la correspondance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le montage retire le préfixe avant que la sous-application ne fasse correspondre ses routes. Une route /panel dans une application montée sur /admin sert /admin/panel.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "Que fait app.use(\"/admin\", adminApp) aux locals d'adminApp pendant les rendus en son sein ?",
+    "options": [
+      "La couche locals de la sous-application fusionne pour ses propres rendus, avec les valeurs parentes en contexte de repli",
+      "Les locals parents remplacent complètement les locals enfants",
+      "Les locals sont désactivés dans les sous-applications",
+      "Seule la première application montée peut rendre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque application conserve son objet locals, et le rendu utilise la couche d'application en exécution. Les valeurs de la sous-application mènent donc tandis que les paramètres hérités comblent les lacunes.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "Pourquoi les middlewares parents enregistrés avant un montage de sous-application s'exécutent-ils pour les requêtes de la sous-application ?",
+    "options": [
+      "Le montage réordonne la pile parente",
+      "L'exécution suit l'ordre d'enregistrement, et les couches parentes antérieures s'exécutent avant la répartition vers l'intérieur",
+      "Les sous-applications rejouent toute la pile parente",
+      "Seuls les middlewares d'erreurs s'exécutent avant les montages"
+    ],
+    "correctIndex": 1,
+    "explanation": "La chaîne parente est linéaire : le middleware antérieur s'exécute, appelle next, puis la couche de montage transmet. Une journalisation ou une auth enregistrée en premier enveloppe donc le trafic de la sous-application.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "Un parent peut-il monter plusieurs sous-applications indépendantes à des préfixes différents ?",
+    "options": [
+      "Non, une seule sous-application par parent",
+      "Uniquement au préfixe racine",
+      "Oui, chaque préfixe répartit dans sa propre sous-application",
+      "Oui, mais elles doivent partager un seul router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le montage est un enregistrement ordinaire de middleware. Les sous-applications admin, shop et blog peuvent coexister sous des préfixes distincts dans un même parent.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "Quel événement permet à une sous-application de s'adapter lorsqu'elle est montée dans un parent ?",
+    "options": [
+      "listening",
+      "route",
+      "finish",
+      "mount, émis avec l'argument de l'application parente"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'événement mount se déclenche une fois au temps de app.use avec le parent transmis. Les sous-applications l'utilisent pour hériter de la configuration ou enregistrer un comportement conscient du parent.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "app",
+      "mounting"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "Quels chemins de requête app.use(\"/api\", fn) fait-il correspondre ?",
+    "options": [
+      "/api lui-même et tout ce qui est en dessous, mais pas /apix",
+      "Uniquement le chemin exact /api",
+      "Tout chemin contenant le texte api",
+      "Uniquement les chemins se terminant par api"
+    ],
+    "correctIndex": 0,
+    "explanation": "La correspondance de montage respecte les frontières de segments. Le préfixe couvre le point de montage et son arborescence tandis que les noms frères partageant des lettres sont exclus.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il à req.url après qu'un middleware monté sur un chemin appelle next() de retour au parent ?",
+    "options": [
+      "Il reste retiré du préfixe de montage pour toujours",
+      "Le chemin d'origine complet est restauré pour les couches parentes suivantes",
+      "Il devient le seul chemin de montage",
+      "Express jette la chaîne de requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le retrait est limité à l'exécution de la couche montée. Lorsque le contrôle revient vers l'extérieur, Express restaure l'URL non retirée pour le reste de la pile parente.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "Outre une chaîne unique, quelles formes de chemin de montage app.use peut-il accepter ?",
+    "options": [
+      "Uniquement des chaînes, les tableaux sont invalides",
+      "Des fonctions renvoyant des booléens",
+      "Des tableaux de chemins et des expressions régulières",
+      "Des objets avec une propriété path"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'argument path partage la flexibilité des chemins de route : chaînes, tableaux de chaînes, et valeurs RegExp. Chaque forme fait correspondre les couches selon les mêmes règles de répartition.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "À quoi équivaut app.use(fn) sans chemin comme montage ?",
+    "options": [
+      "La chaîne vide, ne correspondant à rien",
+      "/index par défaut",
+      "Un préfixe /all fixe",
+      "La racine /, correspondant à chaque chemin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Omettre le chemin vaut montage à la racine par défaut. De tels middlewares voient l'URL complète non retirée et s'exécutent pour chaque requête qui les atteint.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "Comment le montage d'un gestionnaire d'erreurs sur un chemin limite-t-il sa portée ?",
+    "options": [
+      "Il ne reçoit que les erreurs levées pendant la répartition sous ce préfixe de montage",
+      "Il intercepte les erreurs de chaque route de l'application",
+      "Les chemins de montage sont ignorés pour les gestionnaires d'erreurs",
+      "Il n'intercepte que les erreurs des fichiers statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les couches d'erreur honorent leur chemin de montage comme les couches normales. Les erreurs hors de l'arborescence ignorent entièrement un gestionnaire monté sur un chemin.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "Quelle URL un middleware monté sur /api voit-il pour une requête exactement sur /api ?",
+    "options": [
+      "La chaîne vide",
+      "Une barre oblique unique /, le reste retiré",
+      "/api inchangé",
+      "undefined tant qu'une route ne correspond pas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Retirer le préfixe de l'URL de montage exacte laisse le reste racine. Les gestionnaires à l'intérieur observent donc url comme /. ",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "Un chemin de montage peut-il capturer des paramètres tels que app.use(\"/org/:id\", router) ?",
+    "options": [
+      "Non, les montages sont uniquement des chaînes littérales",
+      "Seules les chaînes de requête peuvent être capturées aux montages",
+      "Oui, les segments de paramètres capturent des valeurs utilisables en aval lorsque les routers fusionnent les params",
+      "Les paramètres dans les montages lèvent toujours une erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins de montage sont des motifs de route, si bien que les segments nommés capturent comme les params de route. Les routers enfants optant pour mergeParams peuvent lire ces captures parentes.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "Comment la casse est-elle traitée dans la correspondance des chemins de montage par défaut ?",
+    "options": [
+      "Les montages sont toujours sensibles à la casse",
+      "La casse ne compte que pour les montages regex",
+      "Les montages en majuscules ne correspondent jamais",
+      "La correspondance est insensible à la casse sauf si le routage sensible à la casse est activé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le routage Express vaut par défaut une correspondance insensible à la casse à chaque type de couche. Le paramètre case sensitive routing resserre montages et routes à la fois.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "La même fonction middleware peut-elle être montée à deux préfixes dans une même application ?",
+    "options": [
+      "Oui, chaque montage l'enregistre indépendamment pour son préfixe",
+      "Non, l'enregistrement consomme la fonction",
+      "Uniquement avec un enveloppeur router",
+      "Seules les sous-applications peuvent se monter deux fois"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.use ajoute simplement des couches référençant la fonction. Monter deux fois crée deux couches qui l'invoquent toutes deux pour leurs arborescences respectives.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui détermine lequel de deux montages se chevauchant voit une requête en premier ?",
+    "options": [
+      "Le plus long préfixe l'emporte quel que soit l'ordre",
+      "L'ordre d'enregistrement, sous réserve du repli via next()",
+      "L'ordre alphabétique de montage",
+      "Une répartition aléatoire parmi les correspondances"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les couches s'exécutent dans l'ordre enregistré. Un montage large antérieur peut intercepter ou transmettre le contrôle à un montage étroit ultérieur selon next().",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "Que doit faire le code Express 4 avec une promesse rejetée d'un gestionnaire async ?",
+    "options": [
+      "Rien ; Express 4 transmet les rejets automatiquement",
+      "Renvoyer la promesse depuis app.listen",
+      "L'intercepter manuellement et la passer à next(err), ou utiliser un enveloppeur async",
+      "L'enregistrer comme middleware d'erreurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 4 n'observe pas les promesses des gestionnaires, si bien que les rejets deviennent non traités. Le schéma .catch(next) ou les bibliothèques enveloppeuses les rapatrient dans la chaîne d'erreurs.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Que fait Express 5 différemment avec les promesses renvoyées par les gestionnaires et middlewares ?",
+    "options": [
+      "Il ignore entièrement les promesses renvoyées",
+      "Il convertit les rejets en réponses 404",
+      "Il requiert toujours un .catch(next) explicite",
+      "Il transmet automatiquement les rejets au middleware de gestion d'erreurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 enveloppe l'invocation des couches et intercepte les rejets de promesses. Le code async peut simplement lever ou rejeter et la chaîne d'erreurs prend le relais.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "Comment les levées synchrones dans les gestionnaires ordinaires se comportent-elles entre Express 4 et 5 ?",
+    "options": [
+      "Les deux versions interceptent les levées synchrones et les acheminent vers le middleware d'erreurs",
+      "Seul Express 5 les intercepte",
+      "Aucune version n'intercepte les levées",
+      "Les levées plantent le processus dans les deux"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'invocation des couches est enveloppée dans try/catch dans les deux versions majeures. Une levée synchrone n'a jamais besoin d'un next(err) manuel pour atteindre les gestionnaires d'erreurs.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "Dans Express 5, où va un rejet dans un middleware de gestion d'erreurs async ?",
+    "options": [
+      "Il est complètement avalé",
+      "En avant vers le gestionnaire d'erreurs suivant ou le gestionnaire par défaut",
+      "De retour au gestionnaire de route d'origine",
+      "Vers la couche de fichiers statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les gestionnaires d'erreurs sont aussi des couches, si bien que leurs rejets font avancer la chaîne d'erreurs. Un gestionnaire d'erreurs de repli ou le défaut d'Express termine la séquence.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "Pourquoi envelopper un await dans try/catch dans un gestionnaire Express même sous Express 5 ?",
+    "options": [
+      "Express 5 interdit les levées dans les gestionnaires",
+      "Les interceptions rendent les promesses synchrones",
+      "Pour convertir les échecs attendus en réponses délibérées plutôt qu'en gestion d'erreurs générique",
+      "Cela enregistre le middleware d'erreurs inline"
+    ],
+    "correctIndex": 2,
+    "explanation": "La transmission automatique est un filet de sécurité, pas une conception de réponse. Les interceptions locales permettent aux échecs attendus de produire des statuts et messages précis.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Que accomplit handlerPromise.catch(next) dans le code async Express 4 ?",
+    "options": [
+      "Il avale silencieusement le rejet",
+      "Il réessaie l'opération une fois",
+      "Il convertit la promesse en API callback",
+      "Il transmet la raison du rejet dans la chaîne d'erreurs via next(err)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attacher catch(next) est le pont manuel qu'Express 4 attend. La raison du rejet devient l'erreur argument que reçoivent les gestionnaires d'erreurs.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "Que peut faire un rejet async non intercepté dans une application Express 4 ?",
+    "options": [
+      "Laisser la requête en attente et éventuellement planter selon les défauts de rejet non traité de Node",
+      "Toujours produire automatiquement un 500 propre",
+      "Devenir une réponse 404",
+      "Redémarrer uniquement la route en échec"
+    ],
+    "correctIndex": 0,
+    "explanation": "Personne n'observe la promesse rejetée, si bien qu'aucune logique de réponse ne tourne pour cette requête. Node moderne peut aussi terminer le processus sur les rejets non traités.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "Quelle est la relation entre les levées async/await et les promesses rejetées dans les gestionnaires ?",
+    "options": [
+      "Les awaits convertissent les levées en next(err) automatiquement dans toutes les versions",
+      "Les levées dans les fonctions async rejettent la promesse renvoyée plutôt que de lever de façon synchrone vers l'appelant",
+      "Les fonctions async ne peuvent pas lever",
+      "Les levées deviennent des erreurs de syntaxe"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une fonction async renvoie toujours une promesse, et les échecs la règlent comme rejetée. Express 5 observe cette promesse ; Express 4 a besoin du pont d'interception manuel.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Comment un échec Promise.all dans un gestionnaire Express 5 remonte-t-il ?",
+    "options": [
+      "Il se résout avec des résultats partiels et un tableau d'erreurs",
+      "Express attend la réussite de toutes les promesses quoi qu'il arrive",
+      "Il rejette avec la raison en échec, transmise à la gestion d'erreurs",
+      "Les échecs dans Promise.all sont ignorés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.all rejette dès qu'un membre rejette. L'attendre dans le gestionnaire lève donc cette raison dans le chemin d'erreurs d'Express 5.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "Quelle technique explicite fonctionne pour les échecs async dans Express 4 et Express 5 ?",
+    "options": [
+      "Renvoyer l'objet erreur en JSON",
+      "Définir res.status(500) sans terminer la réponse",
+      "Lever des chaînes plutôt que des Error",
+      "Appeler next(err) depuis un bloc catch"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un catch manuel plus next(err) est une transmission d'erreurs portable entre versions. Cela reste le schéma à utiliser lorsqu'un contrôle précis des échecs est requis.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "Quel type de flux Node un objet réponse Express est-il pour la diffusion ?",
+    "options": [
+      "Un flux inscriptible acceptant des morceaux write() et une terminaison end()",
+      "Un flux lisible de données de requête",
+      "Uniquement un enveloppeur de socket duplex",
+      "Ni lisible ni inscriptible"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les réponses Express étendent le flux inscriptible du message sortant HTTP de Node. Les gestionnaires peuvent écrire des morceaux incrémentaux et signaler la fin avec end().",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "Lorsqu'un readable est pipé dans res avec les options par défaut, quand la réponse se termine-t-elle ?",
+    "options": [
+      "Uniquement lorsque le gestionnaire appelle explicitement end plus tard",
+      "Lorsque la source se termine, car pipe vaut par défaut end: true pour la destination",
+      "Après le premier morceau uniquement",
+      "Lorsque le client ferme l'onglet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le pipe par défaut termine l'inscriptible lorsque le lisible se termine. C'est pourquoi le pipage de fichier n'a pas besoin d'un res.end() manuel dans le cas courant.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "Que permet res.flushHeaders() avant l'écriture de tout morceau de corps ?",
+    "options": [
+      "La compression des morceaux ultérieurs",
+      "La lecture plus rapide du corps de requête",
+      "L'envoi précoce du statut et des en-têtes, comme l'exigent SSE et les endpoints de progression",
+      "La terminaison de la réponse sans corps"
+    ],
+    "correctIndex": 2,
+    "explanation": "Flusher commet le bloc d'en-têtes sur le socket immédiatement. Les endpoints de diffusion l'utilisent pour établir des connexions avant l'arrivée du premier événement de données.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "Quel encodage de transfert est utilisé lorsqu'une réponse diffusée n'a pas de Content-Length connu ?",
+    "options": [
+      "Aucun, le chunking est interdit",
+      "Un enveloppage Base64 de tout le corps",
+      "Uniquement les trailers HTTP/2",
+      "L'encodage de transfert chunked encadrant chaque écriture"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les corps HTTP/1.1 de longueur inconnue sont diffusés en morceaux jusqu'au morceau terminal. Les clients réassemblent les pièces de façon transparente.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un expéditeur doit attendre après que res.write(chunk) renvoie false ?",
+    "options": [
+      "L'événement drain signalant que l'espace du tampon socket s'est restauré",
+      "La requête suivante",
+      "La fin de la réponse pour toujours",
+      "Un délai d'une seconde toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un retour false applique une contre-pression depuis le côté inscriptible. Respecter drain garde la mémoire du producteur bornée sous des clients lents.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "Pourquoi détruire un readable en amont lorsque le client de diffusion se déconnecte ?",
+    "options": [
+      "Pour envoyer un morceau final",
+      "Pour arrêter un travail disque et CPU gaspillé pour une réponse que personne ne lira",
+      "Pour déclencher des retries Express",
+      "Pour réutiliser le socket pour des corps keep-alive"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les pipes n'annulent pas automatiquement les sources à la perte du client dans toutes les configurations. Détruire le lisible libère les descripteurs de fichiers et avorte le travail de génération futile.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Quel format réseau un producteur Server-Sent Events écrit-il par message ?",
+    "options": [
+      "Uniquement des lignes JSON",
+      "Des trailers HTTP par message",
+      "Des lignes de champs event/data terminées par une ligne vide",
+      "Des blobs Base64"
+    ],
+    "correctIndex": 2,
+    "explanation": "EventSource analyse des lignes de champs telles que data: payload et répartit sur la ligne vide. Les producteurs doivent terminer chaque trame par un séparateur vide.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "Pourquoi diffuser un gros fichier plutôt que le lire entièrement en mémoire d'abord ?",
+    "options": [
+      "La diffusion est toujours plus rapide sur disque",
+      "La diffusion compresse automatiquement",
+      "Les clients ne reçoivent les fichiers que via des flux",
+      "La mémoire reste quasi constante quelle que soit la taille du fichier à mesure que les morceaux circulent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le pipage déplace des morceaux bornés du disque au socket sans matérialiser le fichier. Cela empêche les énormes téléchargements d'épuiser la mémoire du processus.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance",
+      "static-files"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "Quelle erreur l'écriture dans une réponse lève-t-elle après que res.end() l'a terminée ?",
+    "options": [
+      "ERR_STREAM_WRITE_AFTER_END du flux inscriptible",
+      "Elle ajoute silencieusement un second corps",
+      "Un 404 pour la route terminée",
+      "Rien ; end est idempotent pour les écritures"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les inscriptibles terminés rejettent les écritures supplémentaires avec une erreur de flux. Les gestionnaires protègent les callbacks tardifs pour éviter d'écrire après terminaison.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Comment le pipeline() de flux Node améliore-t-il un pipe manuel pour les réponses Express ?",
+    "options": [
+      "Il met tout en mémoire tampon avant l'envoi",
+      "Il propage les erreurs et détruit tous les flux impliqués en cas d'échec, en rapportant via son callback",
+      "Il désactive la gestion de la contre-pression",
+      "Il ne fonctionne que pour les fichiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "pipeline câble des sémantiques de nettoyage que les pipes n'ont traditionnellement pas. Les échecs partout démolissent la chaîne et remontent une fois via le callback.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "Que signifie un réglage numérique de trust proxy tel que 1 ?",
+    "options": [
+      "Faire confiance à un nombre quelconque de sauts proxy",
+      "Faire confiance aux proxies sur le port 1",
+      "Faire confiance uniquement au saut unique le plus proche avant de prendre les valeurs transférées",
+      "Désactiver entièrement les en-têtes transférés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le nombre compte les sauts de confiance vers l'extérieur depuis le pair du socket. Avec 1, Express croit le proxy le plus proche et dérive les données client de sa position dans la chaîne transférée.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "Quelle forme une fonction trust proxy personnalisée peut-elle prendre ?",
+    "options": [
+      "Elle ne reçoit que des objets réponse",
+      "Une chaîne nommant un domaine",
+      "Aucune logique personnalisée n'est prise en charge",
+      "Une fonction d'adresse et d'ip optionnelle renvoyant si ce saut est de confiance"
+    ],
+    "correctIndex": 3,
+    "explanation": "La forme fonction délègue chaque décision de saut au code d'application. Elle reçoit l'adresse candidate pour que les politiques ne fassent confiance qu'à des réseaux précis.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "Quels noms de sous-réseaux prédéfinis trust proxy peut-il accepter ?",
+    "options": [
+      "loopback, linklocal et uniquelocal",
+      "internal, public et global",
+      "localhost, intranet, extranet",
+      "Home, office, vpn"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express comprend des plages nommées couvrant les adresses loopback, link-local et unique-local. Elles sont utiles lorsque les proxies vivent sur ces plages privées.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "app",
+      "security"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "Pourquoi trust proxy true est-il dangereux lorsque Express fait directement face à Internet ?",
+    "options": [
+      "Il ralentit l'analyse transférée",
+      "Tout client peut forger des en-têtes X-Forwarded-* et apparaître comme des IP, protocoles ou hôtes arbitraires",
+      "Il expose le secret de session",
+      "Il désactive globalement les cookies sécurisés"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une confiance aveugle traite les en-têtes fournis par le client comme des faits. Les attaquants l'exploitent pour usurper des identités dans les journaux, quotas et contrôles d'accès.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "Sous quelle condition X-Forwarded-Proto détermine-t-il req.protocol ?",
+    "options": [
+      "Toujours, même sans aucun réglage de confiance",
+      "Uniquement pour les montées websocket",
+      "Lorsque le saut qui le transmet est de confiance selon le réglage trust proxy",
+      "Uniquement sur les sockets port 443"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le proto transféré n'est cru qu'à travers des sauts de confiance. Cela laisse la terminaison TLS rapporter https correctement sans ouvrir l'usurpation aux clients non fiables.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "Quel en-tête transféré fournit req.hostname derrière un proxy de confiance ?",
+    "options": [
+      "X-Forwarded-For",
+      "X-Real-IP",
+      "Forwarded-Proto",
+      "X-Forwarded-Host"
+    ],
+    "correctIndex": 3,
+    "explanation": "La variante hôte porte l'autorité publique que le client a utilisée. Les déploiements de confiance la font remonter comme hostname avec tout port retiré.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "Dans req.ips, quelle extrémité de la chaîne apparaît en premier ?",
+    "options": [
+      "Le proxy le plus proche, la liste marchant vers l'extérieur jusqu'au client",
+      "Le client d'origine, toujours inversé du dernier au premier",
+      "L'ordre alphabétique des adresses",
+      "Le pair direct du socket exclu ou inclus selon les règles de confiance"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxyaddr ordonne les adresses transférées du saut le plus proche vers l'extérieur. req.ip choisit alors la première entrée encore jugée digne de confiance selon le réglage.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "Que permet une configuration correcte de trust proxy outre req.ip ?",
+    "options": [
+      "Uniquement une diffusion statique plus rapide",
+      "req.protocol, req.secure et req.hostname reflétant des valeurs externes",
+      "Une approbation CORS automatique",
+      "Le pooling de connexions de base de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "La même décision de confiance régit la famille d'en-têtes transférés. Des sauts corrects font que protocole, hôte et IP client décrivent tous la requête externe.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "Que doit lui-même envoyer le proxy inverse pour que trust proxy ait quelque chose à lire ?",
+    "options": [
+      "Le numéro de port Express",
+      "Les cookies de session pour les clients",
+      "Les en-têtes X-Forwarded-For, X-Forwarded-Proto et X-Forwarded-Host définis par le proxy",
+      "Le secret de l'application dans les en-têtes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express ne peut faire confiance qu'aux données qui arrivent. La configuration du proxy doit ajouter les en-têtes transférés ou l'application ne voit que le pair proxy.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "Comment req.socket.remoteAddress se comporte-t-il derrière un proxy de confiance ?",
+    "options": [
+      "Il suit X-Forwarded-For comme req.ip",
+      "Il devient undefined derrière les proxies",
+      "Il égale les valeurs de l'en-tête Server",
+      "Il reste le pair TCP direct, typiquement le proxy, quelle que soit la confiance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les réglages de confiance affectent l'interprétation des en-têtes d'Express, pas le socket sous-jacent. Le pair de connexion directe reste visible via l'adresse du socket.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "Comment les workers de cluster Node partagent-ils un seul port d'écoute pour une application Express ?",
+    "options": [
+      "Les workers partagent la poignée de serveur du primary et le noyau distribue les connexions",
+      "Chaque worker lie un port différent et le primary proxifie",
+      "Seul le primary accepte les sockets et transfère les requêtes",
+      "Les workers se relaient pour lier au fil du temps"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les workers forkés héritent du socket d'écoute, si bien que tous peuvent accepter sur le même port. L'ordonnanceur du système d'exploitation remet chaque connexion à un worker.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "Avec combien de workers un cluster Express lié au CPU est-il couramment forké ?",
+    "options": [
+      "Un par connexion entrante",
+      "Approximativement un par cœur CPU",
+      "Deux fois le nombre de routes",
+      "Un nombre fixe de cent quelle que soit la machine"
+    ],
+    "correctIndex": 1,
+    "explanation": "JavaScript s'exécute sur un cœur par worker, si bien que correspondre aux cœurs utilise la machine sans sur-souscription évidente. Les applications liées aux E/S peuvent régler au-delà de cette base.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "Pourquoi l'état en mémoire par processus devient-il peu fiable entre workers d'un cluster ?",
+    "options": [
+      "Les workers ne peuvent pas détenir de variables",
+      "Le cluster sérialise tout l'état via le primary",
+      "Chaque worker a une mémoire séparée, si bien que des requêtes atterrissant ailleurs voient un état différent",
+      "L'état est partagé via le socket d'écoute"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les connexions sont distribuées sans garantie d'affinité. Compteurs, caches et sessions mémoire divergent donc sauf déplacement vers des stores partagés.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "sessions",
+      "performance"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "Que peut faire un primary de cluster lorsqu'un worker se termine de façon inattendue ?",
+    "options": [
+      "Rien ; le port se ferme définitivement",
+      "Redémarrer toute la machine",
+      "Promouvoir un gestionnaire de route en primary",
+      "Forker un worker de remplacement pour restaurer la capacité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le primary supervise les enfants via les événements de sortie. Reforker des remplaçants est le schéma standard d'auto-réparation pour les workers plantés.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "Comment le primary de cluster et les workers communiquent-ils de courts messages ?",
+    "options": [
+      "Via IPC process.send et les événements message",
+      "Via des routes HTTP partagées",
+      "Via des fichiers statiques sur disque",
+      "Via des variables d'environnement après le démarrage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les workers forkés obtiennent un canal IPC vers le primary. Les messages de coordination tels que les avis worker-ready empruntent ce canal.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "Quelles propriétés identifient un rôle de processus dans le code cluster Node moderne ?",
+    "options": [
+      "primary est défini sur les workers uniquement",
+      "cluster.isPrimary dans le primary et cluster.isWorker dans les workers",
+      "Les chaînes process.role",
+      "Les booléens app.isCluster"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node moderne expose les prédicats isPrimary et isWorker sur le module cluster. Les points d'entrée aiguillent le démarrage du serveur sur le contrôle primary.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "Que fait une déconnexion gracieuse de worker en termes de cluster ?",
+    "options": [
+      "Elle tue immédiatement les sockets en vol",
+      "Elle promeut le worker en primary",
+      "Elle arrête l'acceptation de nouvelles connexions par le worker tout en terminant le travail courant",
+      "Elle duplique le worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "La déconnexion coupe l'IPC et l'admission de nouvelles connexions sans avorter les requêtes actives. Les superviseurs l'utilisent pendant les redémarrages progressifs et les arrêts.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "Que le clustering ne répare-t-il pas pour un seul gestionnaire Express synchrone lent ?",
+    "options": [
+      "La saturation CPU dans toute la flotte",
+      "Le partage de port",
+      "La supervision des workers",
+      "La boucle d'événements bloquée du worker traitant cette requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les autres workers restent réactifs, mais le worker malchanceux cale jusqu'à la fin du code bloquant. Réparer les goulots synchrones compte toujours localement.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "Comment le mode cluster de PM2 se rapporte-t-il au module cluster de Node ?",
+    "options": [
+      "PM2 forke plusieurs instances de l'application sur les cœurs avec sa propre supervision, hors du code cluster en processus",
+      "PM2 remplace le routage Express",
+      "PM2 n'exécute que des tests",
+      "PM2 désactive les processus workers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les gestionnaires de processus peuvent forker N copies du script de l'application eux-mêmes. Cela atteint l'utilisation des cœurs sans que le code d'application appelle cluster.fork.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "Comment les connexions sont-elles équilibrées entre workers de cluster partageant un socket ?",
+    "options": [
+      "Express route en tourniquet par id utilisateur",
+      "Le noyau accepte les connexions en attente entre workers en attente sans garantie au niveau application",
+      "Le primary transfère chaque requête manuellement",
+      "Les workers enchérissent selon la longueur de file"
+    ],
+    "correctIndex": 1,
+    "explanation": "La distribution d'acceptation de socket partagé se fait sous Express. L'affinité pour un client donné n'est donc pas garantie par le clustering vanilla.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "Quel signal les conteneurs et orchestrateurs envoient-ils typiquement en premier en arrêtant un processus Express ?",
+    "options": [
+      "SIGKILL, sans chance de nettoyage",
+      "SIGHUP toujours",
+      "SIGTERM, demandant une terminaison gracieuse",
+      "SIGPIPE"
+    ],
+    "correctIndex": 2,
+    "explanation": "SIGTERM demande au processus de s'arrêter volontairement. Ce n'est qu'après un délai de grâce que la plateforme escalade vers SIGKILL.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "Que change server.close(callback) au sujet des nouvelles connexions ?",
+    "options": [
+      "Il détruit instantanément chaque socket",
+      "Il pause la boucle d'événements",
+      "Il redirige le trafic vers d'autres ports",
+      "Il cesse d'accepter de nouvelles connexions et rappelle lorsque les existantes se terminent"
+    ],
+    "correctIndex": 3,
+    "explanation": "close() draine plutôt qu'avorte : les écouteurs ferment tandis que les connexions établies se terminent. Le callback signale que le socket est entièrement drainé.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "Quel est le risque d'appeler server.closeAllConnections() pendant un arrêt ?",
+    "options": [
+      "Il détruit les connexions actives, avortant des requêtes en vol que les clients peuvent réessayer",
+      "Il ne retire que les sockets inactifs",
+      "Il prolonge le délai de grâce",
+      "Il duplique les réponses"
+    ],
+    "correctIndex": 0,
+    "explanation": "La destruction forcée de sockets échange la correction contre la vitesse à l'échéance. C'est un repli après que le drainage a eu sa chance, pas le geste d'ouverture.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "performance"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "Que ferme server.closeIdleConnections() pendant le drainage ?",
+    "options": [
+      "Les pools de base de données",
+      "Les sockets keep-alive inactifs entre requêtes, en laissant les actifs seuls",
+      "Les ports d'écoute sur d'autres processus",
+      "Les poignées de fichiers statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les sockets keep-alive inactifs peuvent sinon maintenir server.close ouvert indéfiniment. Fermer uniquement les inactifs débloque l'arrêt sans interrompre le travail.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "performance"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "Pourquoi un endpoint de préparation doit-il commencer à échouer dès le début de l'arrêt ?",
+    "options": [
+      "Pour déclencher une boucle de plantage",
+      "Pour supprimer les enregistrements de santé",
+      "Pour que les équilibreurs de charge cessent d'envoyer du nouveau trafic tandis que le travail en vol se draine",
+      "Pour faire tourner les secrets de session"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le drainage fonctionne mieux lorsque l'afflux s'arrête tôt. Faire échouer la préparation retire l'instance de la rotation avant même la fermeture de l'écouteur.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "proxy"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "Quel rôle joue un délai d'arrêt après SIGTERM ?",
+    "options": [
+      "Il allonge chaque requête",
+      "Il réessaie la même requête",
+      "Il désactive la gestion des signaux",
+      "Après son expiration, les connexions restantes sont fermées de force ou le processus est tué"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les délais de grâce bornent la durée du drainage. L'expiration escalade vers une démolition forcée pour que les déploiements ne pendent pas indéfiniment.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "Quel ordonnancement garde les pools de base sûrs pendant un arrêt Express ?",
+    "options": [
+      "Drainer d'abord les requêtes HTTP, puis fermer les pools utilisés par ces gestionnaires",
+      "Fermer d'abord les pools, puis HTTP",
+      "Les deux ordres sont toujours équivalents",
+      "Les pools ne doivent jamais être fermés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les gestionnaires en vol peuvent encore requêter pendant que les réponses se terminent. Fermer le pool après le drainage HTTP évite des échecs de requête parasites en pleine requête.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "Pourquoi protéger les gestionnaires de signaux contre une double exécution de l'arrêt ?",
+    "options": [
+      "Les signaux ne peuvent pas se répéter",
+      "Un second signal pendant le drainage ne doit pas redémarrer le nettoyage ni sortir en plein drainage de façon incohérente",
+      "Les gardes accélèrent la livraison des signaux",
+      "Node déduplique automatiquement les écouteurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les opérateurs et plateformes peuvent signaler à répétition. Des gestionnaires idempotents transforment les répétitions en no-ops ou sorties immédiates par politique plutôt qu'en double nettoyage.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "Quand un gestionnaire d'arrêt Express doit-il appeler process.exit explicitement ?",
+    "options": [
+      "Immédiatement au signal, avant le drainage",
+      "Jamais ; les boucles d'événements se vident toujours promptement",
+      "Après la fin du nettoyage ou l'expiration d'un délai forcé",
+      "Uniquement sur SIGINT depuis un terminal"
+    ],
+    "correctIndex": 2,
+    "explanation": "La sortie explicite est l'étape finale une fois serveurs et pools fermés. L'appeler tôt vainc l'objectif du drainage gracieux.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "Qu'arrive-t-il à une connexion toute neuve arrivant après le début de server.close() ?",
+    "options": [
+      "Elle est acceptée et mise en file indéfiniment",
+      "Elle est acheminée automatiquement vers un autre worker",
+      "Elle devient une montée websocket",
+      "L'écouteur est fermé, si bien que les nouvelles connexions sont refusées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fermer arrête l'admission au niveau socket. Seules les connexions préexistantes continuent jusqu'à leur fin ou jusqu'à ce que l'échéance les ferme de force.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "À quoi sert réellement express-generator ?",
+    "options": [
+      "Un CLI d'échafaudage qui crée un squelette de projet Express avec une structure conventionnelle",
+      "Une dépendance d'exécution de production",
+      "Un remplacement de app.listen",
+      "Un outil de migration de base de données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le générateur écrit des fichiers de démarrage une fois ; les applications n'en dépendent pas ensuite. Il encode des conventions pour le câblage d'application, les routes, les vues et les assets statiques.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "Quel rôle joue bin/www dans une application générée ?",
+    "options": [
+      "Il rend tous les templates",
+      "C'est le point d'entrée exécutable qui crée le serveur HTTP et commence à écouter",
+      "Il stocke les fichiers téléversés",
+      "Il définit chaque route"
+    ],
+    "correctIndex": 1,
+    "explanation": "bin/www requiert app.js, normalise le port, crée le http.Server et gère les erreurs d'écoute. Le séparer garde app.js testable sans lier de port.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "app",
+      "testing"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "Que câble typiquement le app.js généré dès la sortie de la boîte ?",
+    "options": [
+      "Uniquement une API JSON avec des modèles de base",
+      "L'authentification et les sessions par défaut",
+      "Les vues, la journalisation, les analyseurs, les fichiers statiques, les routers, 404 et les gestionnaires d'erreurs dans l'ordre conventionnel",
+      "Les workers de cluster"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échafaudage démontre la séquence standard de middlewares pour une application rendue côté serveur. Les développeurs élaguent ou étendent ensuite ces couches pour leur produit.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "Que choisit l'option --view du générateur ?",
+    "options": [
+      "Le nom d'hôte de production",
+      "Le port que bin/www lie",
+      "Le préprocesseur CSS",
+      "Les dépendances du moteur de template et les vues de démarrage incluses dans l'échafaudage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les choix de vue tels que pug ou ejs installent le package moteur correspondant et ajoutent des templates d'exemple. Sans l'option, aucun templating n'est préconfiguré.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "Quel type de câblage de démarrage l'option --css du générateur influence-t-elle ?",
+    "options": [
+      "Si un préprocesseur CSS tel que Sass est configuré avec des feuilles de style de démarrage",
+      "La compression des réponses",
+      "Le chiffrement des cookies",
+      "Le stockage de session"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options CSS incluent l'outillage du préprocesseur choisi et la disposition des feuilles de style compilées. L'échafaudage CSS simple par défaut reste disponible sans.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-assets",
+      "views"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "Comment les routes de démarrage sont-elles organisées dans une application générée ?",
+    "options": [
+      "Toutes les routes dans bin/www",
+      "De petits modules router sous routes/, tels que index et users",
+      "Un fichier par en-tête HTTP",
+      "Des fichiers SQL générés"
+    ],
+    "correctIndex": 1,
+    "explanation": "routes/index.js et routes/users.js montrent le motif modulaire de router promu par le générateur. app.js monte chacun à son préfixe.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "Que exécute le script npm start généré ?",
+    "options": [
+      "nodemon surveillant les vues",
+      "Le CLI du générateur à nouveau",
+      "node ./bin/www pour démarrer le serveur échafaudé",
+      "Un superviseur de cluster de production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le script start pointe vers le point d'entrée exécutable généré. Exécuter npm start démarre donc le serveur HTTP sur le port configuré.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "Quelle précaution s'applique à l'usage de --force du générateur dans un répertoire existant ?",
+    "options": [
+      "Il accélère l'échafaudage en sécurité",
+      "Il supprime automatiquement node_modules",
+      "Il force le mode production",
+      "Il peut écraser des fichiers existants avec un contenu d'échafaudage frais"
+    ],
+    "correctIndex": 3,
+    "explanation": "Force surmonte les contrôles d'existence qui protègent le travail antérieur. L'exécuter aveuglément dans un projet entretenu peut écraser des fichiers écrits à la main.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "Pourquoi garder le app.js généré séparé de son code d'écoute ?",
+    "options": [
+      "Pour que les tests puissent importer l'application sans lier de port, tandis que bin/www possède le démarrage",
+      "Pour que les templates se rendent plus vite",
+      "Pour que les routes s'enregistrent deux fois",
+      "Pour que les fichiers statiques se compressent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Importer app.js doit être léger en effets de bord pour supertest et outils similaires. L'écoute appartient à l'exécutable d'entrée, pas au module de câblage.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "testing",
+      "app"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "Quels fichiers de support le générateur dépose-t-il couramment dans un nouveau projet ?",
+    "options": [
+      "Uniquement package.json",
+      "Un .gitignore aux côtés du manifeste et des dossiers pour les vues, les assets publics et les routes",
+      "Des bundles dist compilés",
+      "Des certificats de production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les échafaudages incluent des fichiers d'entretien pour qu'un dépôt frais démarre sensiblement. Le fichier ignore garde les artefacts locaux tels que node_modules hors des commits.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "Pourquoi les tests doivent-ils importer une application Express sans lier de port d'écoute ?",
+    "options": [
+      "Les ports ralentissent supertest",
+      "Supertest ne peut pas lire les applications en écoute",
+      "Importer un serveur en écoute entre en collision entre suites parallèles et fait pendre les exécutions de tests",
+      "Les applications doivent écouter avant l'enregistrement de toute route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un export d'application pure laisse supertest piloter les requêtes en mémoire sans gestion de socket. Garder listen() dans le point d'entrée évite les conflits de port et les poignées ouvertes.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "Quel état supplémentaire un agent supertest maintient-il entre requêtes ?",
+    "options": [
+      "Des connexions de base de données",
+      "Des caches de templates",
+      "Le contenu du store de session côté serveur",
+      "Les cookies, comme un minuscule bocal de navigateur pour la session de test"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les appels de requête simples sont sans état, tandis qu'un agent mémorise les valeurs Set-Cookie. Les flux de connexion reposant sur des cookies se testent donc correctement via les agents.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "Pourquoi lier les serveurs de test au port 0 lorsqu'un vrai socket est nécessaire ?",
+    "options": [
+      "Le système d'exploitation assigne un port éphémère libre, évitant les collisions entre suites parallèles",
+      "Le port 0 est toujours le plus rapide",
+      "Express ignore le port 0 et utilise la découverte LAN",
+      "Le port 0 active HTTPS dans les tests"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les ports fixes s'entrechoquent lorsque les suites tournent concurremment. L'assignation éphémère garantit à chaque serveur sa propre adresse joignable.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "Pourquoi les serveurs de test doivent-ils être fermés en teardown ?",
+    "options": [
+      "La fermeture accélère les assertions",
+      "Les écouteurs ouverts et sockets keep-alive maintiennent les runners de type Jest en vie après la fin des assertions",
+      "La fermeture met à jour les routes automatiquement",
+      "Les serveurs fuient de la mémoire par assertion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un socket d'écoute est une poignée ouverte qui empêche la sortie du processus. Le fermer dans afterAll laisse le runner se terminer au lieu d'expirer.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "Que permettent des coutures de dépendance telles que les services app.locals dans les tests Express ?",
+    "options": [
+      "Un rendu de templates plus rapide",
+      "Une découverte automatique de routes",
+      "Les gestionnaires peuvent tourner contre des bases et services factices injectés par suite",
+      "Une authentification sans cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lire les collaborateurs depuis un emplacement remplaçable laisse les tests échanger l'infrastructure réelle contre des fakes. Les mêmes gestionnaires tournent alors de façon déterministe hors ligne.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "locals"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "Pourquoi chaîner plusieurs appels .expect dans un même flux d'assertion supertest ?",
+    "options": [
+      "Chaque expect est ignoré au profit du dernier",
+      "Les expects enregistrent des routes",
+      "Le chaînage ferme automatiquement le serveur",
+      "Le statut, les en-têtes et le corps peuvent tous être vérifiés dans une seule assertion de requête lisible"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les attentes supertest s'accumulent sur la chaîne fluide jusqu'à attente ou fin. Cela garde ensemble les contrôles de statut et de charge au site d'appel.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "Quels chemins non heureux méritent des tests de routes Express explicites ?",
+    "options": [
+      "Les 404, les échecs de validation, les rejets d'auth et la gestion d'erreurs 500",
+      "Seuls les GET réussis comptent",
+      "Uniquement les assets statiques",
+      "Les chemins d'erreur ne peuvent pas être testés avec supertest"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les bogues se concentrent aux frontières où les contrats deviennent des erreurs. Couvrir les statuts et corps d'erreur épingle le comportement dont les utilisateurs dépendent réellement.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "En quoi attendre une chaîne supertest diffère-t-il de l'usage de .end(callback) ?",
+    "options": [
+      "L'attente n'est que pour les serveurs non-Express",
+      "La chaîne est thenable, si bien que les tests peuvent l'attendre (ou lui passer le même style de callback end)",
+      "L'attente ignore les assertions",
+      "Les callbacks sont requis dans supertest moderne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les requêtes supertest implémentent une interface thenable pour les tests async. Les deux styles terminent la requête et exécutent les attentes avant la poursuite des assertions.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "Quel type de tests les contrôles de routes supertest représentent-ils ?",
+    "options": [
+      "Des tests unitaires purs d'aides mathématiques",
+      "Des tests de bout en bout navigateur avec rendu",
+      "Des tests d'intégration de niveau HTTP exerçant ensemble middleware, routage et gestionnaires",
+      "Des tests de charge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Supertest pilote la vraie pile d'application sur des sémantiques HTTP sans navigateur. Il valide les contrats entre couches plutôt que des fonctions isolées.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "Pourquoi définir des valeurs d'environnement déterministes avant d'importer l'application dans les tests ?",
+    "options": [
+      "Les tests ignorent les fichiers de configuration",
+      "L'environnement n'affecte que le déploiement",
+      "Les imports figent process.env automatiquement",
+      "Des paramètres tels que env, les secrets et les chemins de vues sont lus à l'import et au démarrage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules capturent souvent la configuration lors du chargement. Établir d'abord l'environnement de test empêche les suites d'hériter des paramètres de la machine du développeur.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "Pourquoi la configuration déployée d'Express telle que le port et les secrets doit-elle venir de variables d'environnement ?",
+    "options": [
+      "Les plateformes injectent des valeurs différentes par environnement sans reconstruire ni éditer le code",
+      "Les variables d'environnement sont plus rapides à analyser",
+      "Le code ne peut pas contenir des nombres plus grands que les limites",
+      "Express requiert des lectures d'env pour le routage"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration de style douze facteurs sépare les valeurs de déploiement de l'artefact. Le même build tourne sur portable, staging et production en ne changeant que son environnement.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "Que garantit npm ci que npm install ne garantit pas dans les déploiements CI ?",
+    "options": [
+      "Il ignore la vérification du lockfile",
+      "Il installe exactement l'arbre verrouillé et échoue bruyamment sur la dérive du lockfile",
+      "Il compile les modules natifs deux fois plus vite",
+      "Il ignore les devDependencies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des installations propres depuis le lockfile rendent les builds reproductibles. Les divergences échouent tôt au lieu de déployer silencieusement des combinaisons de dépendances non testées.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "Comment les déploiements progressifs évitent-ils l'indisponibilité pour les instances Express ?",
+    "options": [
+      "Toutes les instances s'arrêtent brièvement en même temps",
+      "Le trafic s'arrête pendant l'enregistrement des routes",
+      "De nouvelles instances démarrent et prennent le trafic tandis que les anciennes se drainent et se retirent",
+      "Le port est re-lié séquentiellement par chaque version"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les instances de remplacement chevauchent leurs prédécesseurs sous l'équilibreur. Le travail en vol se draine des anciens processus tandis que les nouveaux servent déjà.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "Où les secrets de production pour une application Express déployée doivent-ils vivre ?",
+    "options": [
+      "Commis dans des constantes de app.js",
+      "Dans des fichiers statiques publics",
+      "Comme valeurs par défaut dans les exemples de README",
+      "Dans des stores d'environnement ou de secrets injectés à l'exécution, jamais dans le contrôle de source"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les dépôts fuient et persistent dans l'historique. L'injection à l'exécution garde les identifiants hors des commits et permet la rotation sans changements de code.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "Que change NODE_ENV=production dans le comportement interne d'Express ?",
+    "options": [
+      "Il active les défauts de mise en cache des vues et masque les détails des piles d'erreurs",
+      "Il démarre le clustering automatiquement",
+      "Il désactive tous les middlewares",
+      "Il force HTTPS en local"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode production échange la déboguabilité contre la vitesse et la sécurité. La mise en cache des templates s'active et la sortie du gestionnaire final devient générique.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "express-generator",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "Que doit-on externaliser avant qu'une application Express puisse monter à l'horizontale de façon sans état ?",
+    "options": [
+      "Les définitions de routes",
+      "Les sessions, téléversements et caches tenus en mémoire du processus",
+      "Les scripts de package.json",
+      "Uniquement les fichiers de templates statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Toute instance doit pouvoir servir toute requête. Des stores partagés pour l'état de session et de fichiers rendent les instances interchangeables derrière un équilibreur.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "sessions",
+      "clustering"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "Comment la terminaison TLS chez un proxy inverse change-t-elle le socket Express déployé ?",
+    "options": [
+      "Express doit toujours terminer TLS lui-même",
+      "TLS est entièrement désactivé",
+      "Le proxy gère HTTPS à l'extérieur tandis qu'Express écoute en HTTP clair à l'intérieur",
+      "Les sessions deviennent automatiquement insécurisées"
+    ],
+    "correctIndex": 2,
+    "explanation": "De nombreuses plateformes terminent les certificats au proxy de bord. Express a alors besoin de trust proxy et des en-têtes transférés pour reconstruire les faits externes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "proxy",
+      "security"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "Pourquoi épingler une version de Node.js dans engines ou .nvmrc pour les déploiements ?",
+    "options": [
+      "Un Node plus récent est toujours plus lent",
+      "Les routes Express requièrent des versions fixes",
+      "L'épinglage active le clustering",
+      "La CI, les machines locales et la production tournent alors les mêmes sémantiques d'exécution"
+    ],
+    "correctIndex": 3,
+    "explanation": "La dérive d'exécution crée des échecs ça-marche-sur-ma-machine. Une version déclarée fait provisionner le même Node à chaque environnement.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "Pourquoi journaliser la sortie de production Express vers stdout/stderr plutôt que tourner des fichiers localement ?",
+    "options": [
+      "Les plateformes collectent les flux standards centralement et les conteneurs sont éphémères",
+      "Les fichiers ne peuvent pas stocker de journaux",
+      "Stdout compresse les journaux",
+      "Les fichiers ralentissent les réponses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les instances déployées sont remplacées librement, si bien que les fichiers locaux disparaissent avec elles. Diffuser vers le collecteur de la plateforme survit au roulement d'instances.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "logging"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "Qu'appartient à une stratégie de santé de déploiement au-delà d'un simple 200 ?",
+    "options": [
+      "Uniquement l'existence du processus",
+      "La vivacité pour les décisions de redémarrage plus la préparation reflétant les dépendances et l'état de drainage",
+      "Le contenu de la base échoté publiquement",
+      "Les listings de fichiers statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Différents consommateurs ont besoin de signaux différents. La vivacité décide des redémarrages tandis que la préparation décide du routage du trafic pendant le démarrage et l'arrêt.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown",
+      "testing"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "Quel type de journalisation morgan spécialise-t-il pour les applications Express ?",
+    "options": [
+      "Le traçage des requêtes de base de données",
+      "Les rapports de minification des assets statiques",
+      "La journalisation d'accès des requêtes HTTP, une ligne par cycle de réponse",
+      "Uniquement les erreurs de compilation de templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Morgan est un middleware de journalisation de requêtes émettant des lignes de méthode, chemin, statut et chronométrage. Il complète les journaux d'application plutôt que les remplacer.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "Quels champs le format combined de morgan ajoute-t-il au-delà de common ?",
+    "options": [
+      "Le corps JSON de la requête",
+      "Le contenu de la session",
+      "Les ETag de réponse",
+      "Des champs referrer et user-agent dans le style Apache combined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Combined étend la ligne de journal common avec referer et user-agent. Ce contexte supplémentaire aide à analyser les sources de trafic et les types de clients.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "Comment les jetons morgan personnalisés se déclarent-ils pour des formats personnalisés ?",
+    "options": [
+      "morgan.token(name, fn) enregistre un jeton nommé utilisable dans les formats",
+      "app.set(\"morgan token\", fn)",
+      "Les jetons doivent être édités dans la source de morgan",
+      "Les jetons se lisent depuis des variables d'environnement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le registre de jetons est le point d'extension pour les valeurs dérivées de requête. Une fois nommé, les formats peuvent les interpoler comme les jetons intégrés.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "Que contrôle l'option stream de morgan ?",
+    "options": [
+      "La diffusion du corps de requête",
+      "La destination inscriptible vers laquelle les lignes sont écrites au lieu de process.stdout",
+      "Les tailles de morceaux de réponse",
+      "La diffusion de fichiers statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une option stream redirige la sortie de journal vers des fichiers ou d'autres objets inscriptibles. C'est ainsi que les journaux d'accès basés sur des fichiers se produisent en déploiement.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "À quoi sert morgan skip dans les configurations de production ?",
+    "options": [
+      "À ignorer l'enregistrement des routes",
+      "À ignorer les corps de réponse",
+      "À supprimer du journal des requêtes choisies telles que des contrôles de santé bruyants",
+      "À ignorer le middleware d'authentification"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un prédicat peut exclure des sondes prévisibles à haute fréquence. Cela garde les journaux d'accès concentrés sur le trafic significatif.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment",
+      "testing"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "Que change morgan immediate: true ?",
+    "options": [
+      "Les requêtes contournent les autres middlewares",
+      "Les corps sont capturés dans les journaux",
+      "Les jetons de statut deviennent exacts plus tôt",
+      "La ligne se journalise à l'arrivée plutôt qu'à la fin de la réponse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le mode immediate enregistre uniquement des faits au temps d'entrée. Les jetons dépendant de la réponse tels que statut et temps de réponse sont indisponibles dans cette ligne précoce.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "Pourquoi préférer des journaux JSON structurés avec niveaux dans les grands services Express ?",
+    "options": [
+      "Les niveaux et champs permettent aux collecteurs de filtrer les erreurs et de joindre mécaniquement le contexte de requête",
+      "Les journaux JSON sont toujours plus courts",
+      "JSON désactive les horodatages",
+      "Les niveaux remplacent les endpoints de santé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les enregistrements lisibles par machine traversent proprement les agrégateurs. Les niveaux de sévérité séparent les échecs dignes d'alerte des traces d'accès de routine.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "Qu'ajoute un id de corrélation de requête dans les journaux Express ?",
+    "options": [
+      "Une diffusion statique plus rapide",
+      "Un identifiant unique liant les lignes de journal middleware, gestionnaire et aval pour une seule requête",
+      "Des retries automatiques",
+      "Le partage de cookies entre utilisateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des ids générés ou propagés rendent les lignes éparses joignables. Déboguer des requêtes multicouches devient une recherche plutôt qu'une archéologie d'horodatages.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "Quelles données de requête ne doivent jamais être écrites dans les journaux d'accès ou d'application ?",
+    "options": [
+      "Les méthodes et chemins HTTP",
+      "Les codes de statut",
+      "Les mots de passe, en-têtes d'autorisation, jetons et secrets de session",
+      "Les temps de réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les journaux sont largement conservés et copiés. Du matériel d'identifiant dans les lignes de journal crée une seconde surface de brèche au-delà de la base elle-même.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "security",
+      "authentication"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "Pourquoi enregistrer la journalisation de requêtes tôt dans la pile de middlewares ?",
+    "options": [
+      "La journalisation précoce désactive la compression",
+      "Les routes ne peuvent pas tourner sans journaux",
+      "Les couches précoces reçoivent d'abord les assets statiques",
+      "Elle capture les erreurs en aval et le chronométrage complet des réponses pour les routes enregistrées après elle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Journaliser à la fin de la réponse a besoin d'envelopper les gestionnaires qu'il mesure. Enregistrer morgan en premier garantit que les échecs dans les routes produisent toujours des lignes.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "Comment le middleware de compression décide-t-il de compresser une réponse en gzip ?",
+    "options": [
+      "Il vérifie Accept-Encoding et la taille contre son seuil avant l'encodage",
+      "Il compresse chaque réponse sans condition",
+      "Seuls les fichiers statiques sont jamais compressés",
+      "La compression ignore la prise en charge du client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le middleware négocie d'abord la capacité d'encodage, puis applique un seuil de taille économiquement sensé. Les clients non pris en charge reçoivent des corps identity.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "Pourquoi ignorer la compression pour de minuscules réponses ?",
+    "options": [
+      "Les minuscules corps ne peuvent pas être gzipés",
+      "Le surcoût d'en-tête et le CPU peuvent dépasser les économies pour de très petites charges",
+      "Les clients rejettent les petits corps compressés",
+      "Les seuils sont requis par HTTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'encadrement de compression ajoute des octets et du travail. Sous le seuil, la livraison identity est moins chère que d'encoder une poignée d'octets.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "Pourquoi le filtrage de compression ignore-t-il généralement les images et archives ?",
+    "options": [
+      "Ils sont trop gros pour être diffusés",
+      "Les navigateurs interdisent leur compression",
+      "Des formats binaires déjà compressés gagnent peu et gaspillent du CPU en essayant",
+      "Les filtres n'existent que pour JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les médias codés en entropie sont déjà près de leur taille plancher. Retenter gzip brûle du CPU pour des gains négligeables ou négatifs.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "Quelle ressource la mise en cache des vues en production épargne-t-elle sur les rendus répétés ?",
+    "options": [
+      "Les connexions de base de données",
+      "Les poignées de main TLS",
+      "L'analyse des cookies",
+      "Les lectures de fichiers de templates et le travail de compilation dans le moteur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les moteurs mis en cache réutilisent les templates compilés au lieu de relire et recompiler par requête. Le mode production l'active par défaut.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "Pourquoi un travail synchrone de fichier ou de crypto dans les gestionnaires nuit-il à chaque utilisateur concurrent ?",
+    "options": [
+      "Il bloque la boucle d'événements monothread si bien qu'aucune autre requête ne progresse",
+      "Il utilise plus d'espace disque",
+      "Il désactive keep-alive",
+      "Il force l'analyse JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les gestionnaires Node partagent une boucle d'événements par processus. Un long travail synchrone gèle minuteurs, sockets et toutes les autres requêtes derrière lui.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "Comment les E/S asynchrones améliorent-elles le débit Express sans cœurs supplémentaires ?",
+    "options": [
+      "Elles rendent les disques plus rapides",
+      "Pendant qu'une requête attend une E/S, la boucle d'événements en sert d'autres au lieu de rester inactive",
+      "Elles précalculent les réponses",
+      "Elles suppriment le besoin de bases de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les opérations non bloquantes libèrent le thread pendant les attentes. La concurrence vient du chevauchement plutôt que d'une exécution CPU parallèle.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers",
+      "streaming"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "Que rapporte un pool de connexions de base à une application Express occupée ?",
+    "options": [
+      "Des requêtes automatiquement réécrites",
+      "Des requêtes concurrentes illimitées",
+      "Des connexions réutilisées évitant une configuration TCP et d'auth répétée par requête",
+      "Des migrations de schéma automatiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les pools conservent un ensemble borné de connexions chaudes et les prêtent. Cela coupe la latence de configuration tout en plafonnant la pression sur la base.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "Comment HTTP keep-alive réduit-il la latence pour les assets et API ?",
+    "options": [
+      "Il compresse les en-têtes",
+      "Il agrandit les réponses",
+      "Il met les routes en cache en mémoire",
+      "Les sockets sont réutilisés entre requêtes, sautant une configuration TCP et TLS répétée"
+    ],
+    "correctIndex": 3,
+    "explanation": "La réutilisation de connexion amortit les coûts de poignée de main sur de nombreuses requêtes. Les navigateurs ouvrant des récupérations d'assets parallèles en bénéficient le plus clairement.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "request"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "Quel compromis la désactivation des ETag fait-elle ?",
+    "options": [
+      "Économiser le CPU de hachage tout en perdant les économies de bande passante des requêtes conditionnelles",
+      "Un TLS plus rapide partout",
+      "Uniquement de plus gros fichiers statiques",
+      "Aucun compromis n'existe"
+    ],
+    "correctIndex": 0,
+    "explanation": "La génération d'ETag coûte un hachage par réponse, mais les validateurs épargnent des transferts de corps complets sur les répétitions. Les endpoints statiques occupés conservent généralement les validateurs.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "Pourquoi paginer les gros endpoints de liste plutôt que tout sérialiser ?",
+    "options": [
+      "La pagination compresse mieux le JSON",
+      "Des charges bornées plafonnent la sérialisation, la mémoire et le temps de transfert par requête",
+      "Les clients requièrent légalement des pages",
+      "Les bases interdisent les sélections complètes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les résultats illimités croissent linéairement avec les données et punissent tout le monde. Des pages LIMIT/OFFSET ou par curseur gardent un coût de réponse prévisible.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "D'où proviennent les interfaces TypeScript principales de requête et de réponse Express ?",
+    "options": [
+      "De la source d'exécution du package express",
+      "Générées par tsc depuis app.listen",
+      "De @types/express-serve-static-core, réexportées via @types/express",
+      "Uniquement des types intégrés de Node.js"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express livre du JavaScript, si bien que les types communautaires vivent dans DefinitelyTyped. Le package serve-static-core détient Request et Response, avec @types/express superposant les API d'application au-dessus.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "Dans quel ordre les principaux génériques Request apparaissent-ils dans @types/express récent ?",
+    "options": [
+      "Body, params, query, response",
+      "Query, body, params, locals",
+      "Un seul générique existe, les autres sont inférés",
+      "Params, corps de réponse, corps de requête, requête de requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "La signature est Request<P, ResBody, ReqBody, ReqQuery, LocalsObj>. La plupart des confusions viennent du corps de réponse en deuxième, avant le corps de requête.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "Que décrit le type RequestHandler dans @types/express ?",
+    "options": [
+      "Une fonction gestionnaire ou middleware sur des paramètres req, res et next typés",
+      "Uniquement le callback listen",
+      "Les options de diffusion de fichiers statiques",
+      "Les fonctions de moteur de template"
+    ],
+    "correctIndex": 0,
+    "explanation": "RequestHandler<P, ResBody, ReqBody, ReqQuery, Locals> modélise une signature de gestionnaire de route. Annoter des variables avec lui vérifie la compatibilité des gestionnaires au temps d'assignation.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "Comment une propriété personnalisée telle que req.user s'ajoute-t-elle au type Request d'Express ?",
+    "options": [
+      "En convertissant req en any à chaque usage",
+      "Par fusion d'interface dans un bloc declare module pour express-serve-static-core",
+      "En étendant l'interface Response",
+      "En ajoutant des champs aux types de app.locals"
+    ],
+    "correctIndex": 1,
+    "explanation": "La fusion de déclarations augmente l'interface Request centrale avec de nouveaux membres. Le code ailleurs voit alors req.user correctement typé au lieu de any.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "Comment Response<ResBody> contraint-il res.json au temps de compilation ?",
+    "options": [
+      "Il accepte toute valeur dans tous les modes",
+      "Il convertit les corps discordants à l'exécution",
+      "L'argument json doit être assignable à ResBody lorsque le générique est fourni",
+      "Il n'affecte que les codes de statut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les réponses typées transforment la dérive de contrat en erreurs de compilation. Fournir le générique fait vérifier à json() les charges contre la forme de corps déclarée.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "Quelle est la forme du paramètre d'express NextFunction ?",
+    "options": [
+      "(err?: Error) mais déclaré pour accepter tout argument next",
+      "Il renvoie la chaîne du chemin de route suivant",
+      "Il requiert un argument réponse",
+      "Un invocable prenant une erreur optionnelle et renvoyant void"
+    ],
+    "correctIndex": 3,
+    "explanation": "NextFunction modélise la continuation passée aux couches. L'appeler nu avance normalement, tandis que passer une erreur bascule dans la gestion d'erreurs.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "Quel type la fabrique express() renvoie-t-elle dans les annotations TypeScript ?",
+    "options": [
+      "Application (aussi exporté comme l'alias d'interface Express de l'ère)",
+      "Router",
+      "http.Server",
+      "RequestHandler"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'objet application est typé Application avec les méthodes get, use, set et listen. http.Server n'apparaît que depuis la valeur de retour de l'appel listen.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "Que renvoie express.Router() dans les déclarations TypeScript ?",
+    "options": [
+      "Une instance Application",
+      "Un objet Router avec des méthodes de verbe et use, montable comme middleware",
+      "Une fonction simple sans méthodes",
+      "Une Promise<Router> nécessitant await"
+    ],
+    "correctIndex": 1,
+    "explanation": "Router est sa propre interface distincte d'Application. Ses méthodes de verbe enregistrent des routes sans paramètres de niveau application comme listen.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "router"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "Quel type les valeurs de paramètres de route ont-elles dans le ParamsDictionary par défaut ?",
+    "options": [
+      "number pour les segments numériques",
+      "string[] pour chaque paramètre",
+      "Des valeurs chaîne indexées par nom de paramètre",
+      "unknown requérant des conversions partout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les params sont du texte capturé, reflété par une signature d'index de chaînes. Les gestionnaires convertissent explicitement lorsque l'arithmétique est nécessaire.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "Pourquoi le code TypeScript moderne écrit-il import express from \"express\" avec @types/express installé ?",
+    "options": [
+      "Express 5 ne livre que des exports nommés ESM natifs",
+      "Les imports de type seul remplacent les imports d'exécution",
+      "Les types regroupent l'implémentation d'exécution",
+      "Les réglages d'interop CommonJS mappent le module export-assigné vers un import par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les déclarations utilisent export = express, et les réglages modernes de module synthétisent la liaison par défaut. Le comportement d'exécution est inchangé ; seule la syntaxe de liaison diffère.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "practical",
+    "question": "Avec PORT=8080 dans l'environnement, quel port ce code lie-t-il ?\n\n```\napp.set(\"port\", process.env.PORT || 3000);\napp.listen(app.get(\"port\"));\n```",
+    "options": [
+      "8080, relu depuis le paramètre port au démarrage",
+      "3000, car le repli l'emporte toujours",
+      "Un port éphémère aléatoire",
+      "Il échoue car listen a besoin d'un nombre littéral"
+    ],
+    "correctIndex": 0,
+    "explanation": "process.env.PORT fournit 8080, stocké dans le paramètre port puis relu par app.get pour listen, si bien que le serveur lie 8080.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "deployment"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "practical",
+    "question": "Que envoie GET /flag avec cette configuration ?\n\n```\napp.enable(\"trust proxy\");\napp.get(\"/flag\", (req, res) => res.send(String(app.enabled(\"trust proxy\"))));\n```",
+    "options": [
+      "\"undefined\"",
+      "\"true\", car enable a défini le paramètre booléen",
+      "\"false\", car aucun en-tête proxy n'est arrivé",
+      "Une erreur 500 de enabled()"
+    ],
+    "correctIndex": 1,
+    "explanation": "enable() stocke true pour le paramètre de même nom, et enabled() rapporte ce booléen comme la chaîne true.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "proxy"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "practical",
+    "question": "Que envoie GET /admin/info pour cette sous-application ?\n\n```\nconst admin = express();\nadmin.get(\"/info\", (req, res) => res.send(admin.path() || \"root\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"root\", car les sous-applications rapportent un chemin vide",
+      "\"/info\", depuis la route correspondante",
+      "\"/admin\", le chemin où la sous-application a été montée",
+      "\"/admin/info\", le chemin de requête complet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le montage enregistre /admin comme chemin de montage de la sous-application, que app.path() renvoie dans ses gestionnaires quelle que soit la route interne correspondante.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "practical",
+    "question": "Qu'arrive-t-il lorsque ce gestionnaire s'exécute et que views/page.pug n'existe pas ?\n\n```\napp.render(\"page\", { title: \"Hi\" }, (err, html) => {\n  if (err) return res.status(500).send(\"render failed\");\n  res.send(html);\n});\n```",
+    "options": [
+      "Express envoie automatiquement un 404",
+      "Le processus plante car render n'a pas de forme callback",
+      "Une page 200 vide est envoyée",
+      "Le callback reçoit err et le gestionnaire envoie 500 render failed"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.render rapporte les échecs de recherche de template via l'argument d'erreur de son callback. Le gestionnaire aiguille sur err et répond 500 avec son propre message.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "views",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "practical",
+    "question": "Que se journalise-t-il lorsque cette sous-application est montée sur /admin ?\n\n```\nadmin.on(\"mount\", (parent) => console.log(\"parent ready\", Boolean(parent)));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"parent ready true\", une fois, avec l'application parente transmise",
+      "Rien, les événements mount ne se déclenchent qu'au démarrage",
+      "\"parent ready false\" à chaque requête",
+      "Une erreur car on() n'est pas une méthode d'application"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le montage émet l'événement mount une seule fois sur la sous-application et transmet l'application parente, si bien que Boolean(parent) vaut true dans la ligne de journal.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "practical",
+    "question": "Qu'affiche ce code après le démarrage du serveur ?\n\n```\nconst server = app.listen(0);\nserver.on(\"listening\", () => console.log(server.address().port > 0));\n```",
+    "options": [
+      "false, car le port 0 signifie aucun écouteur",
+      "true, car le système d'exploitation a assigné un port éphémère concret au-dessus de 0",
+      "0, imprimé comme port lié",
+      "Il n'imprime jamais car listening ne se déclenche jamais"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le port 0 demande au système d'exploitation un port éphémère libre. Une fois listening déclenché, address().port détient le nombre assigné, supérieur à zéro.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "practical",
+    "question": "Comment le corps de GET /data est-il formaté avec ce paramètre ?\n\n```\napp.set(\"json spaces\", 4);\napp.get(\"/data\", (req, res) => res.json({ ok: true }));\n```",
+    "options": [
+      "Compact, sans aucun espace",
+      "Enveloppé dans le callback jsonp",
+      "Joliment imprimé avec une indentation de quatre espaces",
+      "Envoyé avec le statut 400 car les espaces ont besoin d'un en-tête"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le paramètre json spaces contrôle l'indentation de res.json. Le définir à 4 rend la charge joliment imprimée avec quatre espaces par niveau.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "practical",
+    "question": "Quel en-tête est absent de GET /data avec cette configuration ?\n\n```\napp.set(\"etag\", false);\napp.get(\"/data\", (req, res) => res.send(\"hello\"));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Length",
+      "Date",
+      "ETag, car la génération a été désactivée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Définir etag à false désactive la génération des ETag pour les réponses, si bien qu'aucun en-tête ETag n'est émis même si le corps est toujours envoyé normalement.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "practical",
+    "question": "Que observe le callback ready lorsque ce serveur se lie avec succès ?\n\n```\napp.listen(3000, \"127.0.0.1\", () => console.log(\"ready\", app.get(\"env\")));\n```",
+    "options": [
+      "Il s'exécute une fois en écoute, imprimant ready plus le paramètre env",
+      "Il s'exécute avant la liaison du socket",
+      "Il ne s'exécute qu'après la première requête",
+      "Il ne s'exécute jamais car host est le troisième argument"
+    ],
+    "correctIndex": 0,
+    "explanation": "listen accepte un nom d'hôte optionnel et un callback invoqué sur l'événement listening. À ce moment, app.get(\"env\") renvoie toujours le nom d'environnement configuré.",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "practical",
+    "question": "Que reçoit une requête répétée conditionnelle après l'installation de ce générateur personnalisé ?\n\n```\napp.set(\"etag fn\", (body) => `\"v${body.length}\"`);\napp.get(\"/d\", (req, res) => res.send(\"abc\"));\n```",
+    "options": [
+      "Un ETag faible dérivé de la longueur en octets selon les défauts d'Express",
+      "Le tag fort \"v3\", depuis la fonction personnalisée appliquée au corps",
+      "Aucun ETag, car les fonctions personnalisées ne s'appliquent qu'à res.json",
+      "Un 500 car etag fn attend un paramètre chaîne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le paramètre etag fn remplace le générateur par défaut et reçoit le corps. Pour le corps de trois caractères, il renvoie le tag \"v3\".",
+    "docUrl": "https://expressjs.com/en/5x/api/application/",
+    "topics": [
+      "app",
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "practical",
+    "question": "Que envoie GET /two avec cet enregistrement ?\n\n```\napp.get([\"/one\", \"/two\"], (req, res) => res.send(\"either\"));\n```",
+    "options": [
+      "404, car les tableaux sont des chemins de route invalides",
+      "\"one\", la première entrée du tableau",
+      "\"either\", car les deux chemins partagent le gestionnaire",
+      "Une redirection vers /one"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un chemin tableau enregistre le même gestionnaire sous chaque motif, si bien que /two correspond comme /one et reçoit la réponse either.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "practical",
+    "question": "Que reçoit GET /user/abc avec ce paramètre contraint ?\n\n```\napp.get(\"/user/:id(\\d+)\", (req, res) => res.send(req.params.id));\napp.use((req, res) => res.status(404).send(\"no user route\"));\n```",
+    "options": [
+      "200 avec le corps abc",
+      "400 avec une erreur de validation de paramètre",
+      "200 avec un id vide",
+      "404 avec le corps no user route, car la contrainte de chiffres échoue"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'expression inline (\\d+) fait partie de la correspondance : abc n'est pas que des chiffres, si bien que la route est ignorée et la requête retombe sur le gestionnaire 404.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "practical",
+    "question": "Que envoie POST /book ici ?\n\n```\napp.route(\"/book\")\n  .get((req, res) => res.send(\"show\"))\n  .post((req, res) => res.send(\"created\"));\n```",
+    "options": [
+      "\"created\", depuis le gestionnaire post sur le même objet route",
+      "\"show\", car get a été chaîné en premier",
+      "405 de l'aide route()",
+      "404, car route() ne prend en charge que GET"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le chaînage enregistre chaque verbe sur la route partagée pour /book. Une requête POST répartit vers le gestionnaire post et envoie created.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "practical",
+    "question": "Un client envoie HEAD /thing et seul ce gestionnaire existe. Qu'observe-t-il ?\n\n```\napp.get(\"/thing\", (req, res) => res.send(\"payload\"));\n```",
+    "options": [
+      "404 sans en-têtes du gestionnaire",
+      "Des en-têtes 200 avec Content-Length 7 mais aucun octet de corps",
+      "200 avec le corps payload complet",
+      "405 Method Not Allowed"
+    ],
+    "correctIndex": 1,
+    "explanation": "HEAD retombe sur le gestionnaire GET, mais HTTP interdit un corps dans les réponses HEAD. Le client voit les en-têtes du gestionnaire et zéro octet de charge utile.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "practical",
+    "question": "Que vaut req.params.splat pour GET /files/a/b.txt ici ?\n\n```\napp.get(\"/files/*splat\", (req, res) => res.send(req.params.splat));\n```",
+    "options": [
+      "\"a\" uniquement, le premier segment supplémentaire",
+      "\"*.txt\", l'extension sans correspondance",
+      "\"a/b.txt\", tout après /files/",
+      "undefined, car les jokers ne capturent rien"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le joker nommé capture tout le reste du chemin, barres obliques incluses, sous splat. Ici ce reste est a/b.txt.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "practical",
+    "question": "Que envoie GET /users avec cette route de segment optionnel dans Express 5 ?\n\n```\napp.get(\"/users/{:id}\", (req, res) => res.send(req.params.id || \"list\"));\n```",
+    "options": [
+      "404, car le segment id manque",
+      "Un corps 200 vide",
+      "Une erreur de démarrage pour la syntaxe à accolades",
+      "\"list\", car le groupe optionnel a correspondu vide"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les accolades rendent le segment optionnel dans path-to-regexp v8. Sans id, le gestionnaire s'exécute et l'expression de repli envoie list.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "practical",
+    "question": "Que envoie GET /dup avec deux routes identiques dont la première répond ?\n\n```\napp.get(\"/dup\", (req, res) => res.send(\"first\"));\napp.get(\"/dup\", (req, res) => res.send(\"second\"));\n```",
+    "options": [
+      "\"first\", car la correspondance s'arrête au gestionnaire qui répond",
+      "\"second\", car les enregistrements ultérieurs l'emportent",
+      "\"firstsecond\", des corps concaténés",
+      "Une erreur de route en double au démarrage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les routes sont consultées dans l'ordre d'enregistrement et le premier gestionnaire termine la réponse. La seconde route identique n'est jamais atteinte pour cette requête.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "practical",
+    "question": "Que envoie GET /abe avec cette route RegExp ?\n\n```\napp.get(/^\\/ab(cd)?e$/, (req, res) => res.send(\"matched\"));\n```",
+    "options": [
+      "404, car les chemins RegExp ne peuvent pas correspondre",
+      "\"matched\", car le groupe optionnel peut être absent",
+      "Une erreur de démarrage pour les routes regex dans Express 5",
+      "{\"0\":\"cd\"} comme corps de réponse"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le groupe (cd)? est optionnel dans l'expression, si bien que /abe correspond toujours à la route RegExp. Le gestionnaire s'exécute et envoie son corps matched.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "practical",
+    "question": "Que envoie GET /item lorsque le premier gestionnaire saute à la route suivante ?\n\n```\napp.get(\"/item\", (req, res, next) => next(\"route\"));\napp.get(\"/item\", (req, res) => res.send(\"fallback\"));\n```",
+    "options": [
+      "404, car next(\"route\") termine la correspondance",
+      "Une page d'erreur, car route n'est pas un signal valide",
+      "\"fallback\", depuis la seconde route identique",
+      "\"route\" comme corps de réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "next(\"route\") abandonne uniquement les gestionnaires restants de la couche de route courante. La correspondance continue, si bien que le second gestionnaire GET /item s'exécute et envoie fallback.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "middleware"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "practical",
+    "question": "Que affiche GET /thing depuis req.route avec ce gestionnaire ?\n\n```\napp.get(\"/thing/:id\", (req, res) => res.send(req.route.path));\n```",
+    "options": [
+      "\"/thing/42\", le chemin de requête concret",
+      "undefined, car les applications n'ont pas de propriété route",
+      "Le nom de méthode HTTP GET",
+      "\"/thing/:id\", le motif déclaré de la route correspondante"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.route.path est le motif avec lequel la route a été déclarée, espaces réservés inclus. Il ne substitue pas les valeurs concrètes capturées dans req.params.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "routing",
+      "request",
+      "params"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "practical",
+    "question": "Que journalise GET /api/items depuis ce middleware monté ?\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(req.baseUrl, req.url); next(); });\n```",
+    "options": [
+      "\"/api /items\", baseUrl conserve le préfixe et url est retiré",
+      "\"/api/items /api/items\"",
+      "\" /api/items\", avec un baseUrl vide",
+      "Rien, car les chemins use() doivent se terminer par une barre oblique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le montage sur /api retire ce préfixe de req.url pour les couches en aval. Le préfixe retiré reste disponible comme req.baseUrl, et /items est le reste.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "practical",
+    "question": "Une route lève une erreur et cette fonction à trois paramètres est enregistrée avec app.use. Intercepte-t-elle l'erreur ?\n\n```\napp.use((err, req, res) => res.send(\"caught\"));\n```",
+    "options": [
+      "Oui, car le premier paramètre se nomme err",
+      "Non, trois paramètres la marquent comme middleware normal, si bien que l'erreur l'ignore",
+      "Oui, mais uniquement pour les erreurs levées avant elle",
+      "Elle n'intercepte les erreurs que lorsque NODE_ENV vaut development"
+    ],
+    "correctIndex": 1,
+    "explanation": "Express utilise l'arité déclarée, pas les noms de paramètres, pour classer les couches. Avec trois paramètres cette fonction est un middleware normal et est ignorée dans la chaîne d'erreurs.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "practical",
+    "question": "Quel en-tête GET / porte-t-il avec ce middleware fabriqué ?\n\n```\nconst stamp = (value) => (req, res, next) => { res.set(\"X-Stamp\", value); next(); };\napp.use(stamp(\"v1\"));\n```",
+    "options": [
+      "Aucun en-tête, car les fabriques ne peuvent pas définir d'options",
+      "X-Stamp: undefined, car value n'est pas capturée",
+      "X-Stamp: v1, défini par le middleware renvoyé avant la route",
+      "L'en-tête v1: X-Stamp, nom et valeur inversés"
+    ],
+    "correctIndex": 2,
+    "explanation": "La fabrique capture value et renvoie un middleware qui définit l'en-tête sur chaque requête correspondante avant d'appeler next() vers la route.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "practical",
+    "question": "Dans Express 5, qu'est-ce qui répond à GET /a lorsque ce middleware async rejette ?\n\n```\napp.use(async (req, res, next) => { throw new Error(\"mid fail\"); });\napp.get(\"/a\", (req, res) => res.send(\"ok\"));\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "\"ok\", car les erreurs de middleware sont ignorées",
+      "Une connexion pendante sans réponse",
+      "404, car la route n'a jamais correspondu",
+      "500 mid fail, transmis au middleware d'erreurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 5 transmet les promesses rejetées des middlewares dans la chaîne d'erreurs. Le gestionnaire à quatre paramètres l'intercepte et envoie 500 avec le message d'erreur.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "practical",
+    "question": "Que envoie GET /admin lorsqu'aucun en-tête token n'est présent ?\n\n```\napp.use(\"/admin\", (req, res, next) => {\n  if (!req.get(\"x-token\")) return res.status(401).send(\"no token\");\n  next();\n});\napp.get(\"/admin\", (req, res) => res.send(\"secret\"));\n```",
+    "options": [
+      "401 no token, et le gestionnaire de route ne s'exécute jamais",
+      "\"secret\", car l'auth s'exécute après la route",
+      "403 forbidden, car les jetons mappent vers des permissions",
+      "200 avec un corps vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le middleware garde s'exécute avant la route et termine la réponse avec 401 sans appeler next(). Le contrôle n'atteint jamais le gestionnaire secret.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "practical",
+    "question": "Dans quel ordre les lignes de journal sont-elles écrites pour GET /x ?\n\n```\napp.use((req, res, next) => { console.log(\"a\"); next(); }, (req, res, next) => { console.log(\"b\"); next(); });\napp.get(\"/x\", (req, res) => res.send(\"done\"));\n```",
+    "options": [
+      "b puis a, car les fonctions s'exécutent en sens inverse",
+      "a puis b, dans l'ordre d'enregistrement des arguments",
+      "Uniquement b, car la dernière fonction remplace la première",
+      "Aucun journal, car l'envoi termine la chaîne tôt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plusieurs fonctions passées à un même appel use sont enregistrées dans l'ordre. La première journalise et appelle next(), puis la seconde journalise avant la réponse de la route.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "practical",
+    "question": "Que envoie GET /me avec ce middleware décorateur ?\n\n```\napp.use((req, res, next) => { req.user = { name: \"Ada\" }; next(); });\napp.get(\"/me\", (req, res) => res.send(req.user.name));\n```",
+    "options": [
+      "undefined, car les propriétés de req ne persistent pas",
+      "Un TypeError, car req est gelé",
+      "\"Ada\", lu depuis la propriété ajoutée en amont",
+      "Un corps vide, car user a besoin d'une session"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le même objet requête traverse chaque couche, si bien que la propriété ajoutée par le middleware est visible dans le gestionnaire et envoie Ada.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "practical",
+    "question": "Que reçoit GET /page lorsque le middleware termine la réponse en premier ?\n\n```\napp.use((req, res) => res.send(\"cached\"));\napp.get(\"/page\", (req, res) => res.send(\"fresh\"));\n```",
+    "options": [
+      "\"fresh\", car les routes ont toujours la précédence",
+      "Les deux corps concaténés",
+      "Un 500 car un middleware ne peut pas envoyer",
+      "\"cached\", et le gestionnaire de route est inaccessible"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ce middleware envoie une réponse et n'appelle jamais next(), si bien que la couche de route ultérieure est entièrement ignorée. Chaque requête correspondante reçoit cached.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "practical",
+    "question": "Que envoie GET /public/doc avec ce middleware sautant ?\n\n```\napp.use((req, res, next) => {\n  if (req.path.startsWith(\"/public\")) return next();\n  res.status(401).send(\"blocked\");\n});\napp.get(\"/public/doc\", (req, res) => res.send(\"doc\"));\n```",
+    "options": [
+      "\"doc\", car le middleware appelle next() pour les chemins publics",
+      "401 blocked, car le middleware s'exécute en premier",
+      "404, car next() sans route perd le chemin",
+      "Une redirection vers /public"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pour les chemins publics, le middleware délègue avec next() au lieu de terminer la réponse. La route correspond alors et envoie le document.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "practical",
+    "question": "Que vaut req.body pour un corps POST text/plain hello avec cet analyseur ?\n\n```\napp.use(express.text());\napp.post(\"/echo\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "Un objet analysé comme JSON",
+      "\"string:hello\", car text() laisse la chaîne décodée",
+      "Un Buffer nécessitant toString()",
+      "undefined, car text() ne lit que les corps GET"
+    ],
+    "correctIndex": 1,
+    "explanation": "express.text décode les corps correspondants en une chaîne sur req.body. Le gestionnaire rapporte donc le type string suivi de la charge hello.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "middleware",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "practical",
+    "question": "Que journalise GET /api/items depuis ce middleware monté ?\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(req.originalUrl, \"|\", req.url); next(); });\n```",
+    "options": [
+      "\"/items | /items\"",
+      "\"/api/items | /api/items\"",
+      "\"/api/items | /items\", originalUrl conserve le préfixe",
+      "\"undefined | /items\""
+    ],
+    "correctIndex": 2,
+    "explanation": "req.originalUrl préserve l'URL entrante complète, tandis que req.url est retiré du préfixe de montage /api pour les couches en aval. Le journal montre les deux formes.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "mounting"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "practical",
+    "question": "Que envoie GET /ips avec trust proxy activé et X-Forwarded-For: 203.0.113.9, 10.0.0.1 ?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ips\", (req, res) => res.send(req.ips.join(\",\")));\n```",
+    "options": [
+      "Uniquement l'adresse directe du proxy",
+      "Une chaîne vide car ips a besoin d'un analyseur",
+      "\"10.0.0.1,203.0.113.9\", inversé",
+      "\"203.0.113.9,10.0.0.1\", la chaîne transférée dans l'ordre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Faire confiance au proxy fait analyser X-Forwarded-For par Express dans le tableau ips. Le joindre reproduit la chaîne en commençant par le client d'origine.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "practical",
+    "question": "Que envoie ce gestionnaire pour un POST avec Content-Type application/json ?\n\n```\napp.post(\"/in\", (req, res) => res.send(req.is(\"json\") ? \"json body\" : \"other\"));\n```",
+    "options": [
+      "\"json body\", car le Content-Type correspond à json",
+      "\"other\", car is() lit le corps analysé",
+      "400, car is() lève une erreur sur POST",
+      "undefined comme corps"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le raccourci json se développe en comparaison application/json contre l'en-tête Content-Type. Une correspondance rend req.is véridique, si bien que la branche corps json s'exécute.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "practical",
+    "question": "Que envoie le gestionnaire pour Accept-Language: de, fr;q=0.8 ?\n\n```\napp.get(\"/lang\", (req, res) => res.send(req.acceptsLanguages([\"fr\", \"en\"]) || \"none\"));\n```",
+    "options": [
+      "\"none\", car de était préféré mais non pris en charge",
+      "\"fr\", la meilleure correspondance prise en charge depuis l'en-tête",
+      "\"en\", le premier repli pris en charge",
+      "L'en-tête brut de, fr;q=0.8"
+    ],
+    "correctIndex": 1,
+    "explanation": "La négociation considère les langues prises en charge dans l'ordre de qualité de l'en-tête. de n'est pas pris en charge, si bien que fr à q 0.8 est la meilleure correspondance prise en charge, devant le en absent.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "practical",
+    "question": "Que envoie GET /from lorsque le client envoie Referer: https://a.example/form ?\n\n```\napp.get(\"/from\", (req, res) => res.send(req.get(\"Referrer\") || \"direct\"));\n```",
+    "options": [
+      "\"direct\", car les orthographes diffèrent",
+      "Un corps vide",
+      "\"https://a.example/form\", car Referrer est un alias de Referer",
+      "Un 500 de la recherche d'en-tête"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.get traite Referrer comme un alias de l'en-tête canonique Referer. La recherche correctement orthographiée trouve donc la valeur que le navigateur a réellement envoyée.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "practical",
+    "question": "Que envoie GET /s derrière un proxy TLS de confiance avec X-Forwarded-Proto: https ?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/s\", (req, res) => res.send(String(req.secure) + \":\" + req.protocol));\n```",
+    "options": [
+      "\"false:http\", car le socket est en HTTP clair",
+      "\"false:https\", une paire incohérente",
+      "Un 500 car secure a besoin d'un certificat",
+      "\"true:https\", pris depuis le proto transféré"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec un saut proxy de confiance, Express croit X-Forwarded-Proto, si bien que le protocole effectif est https et req.secure rapporte true pour cette requête.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "proxy"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "practical",
+    "question": "Que envoie GET /h pour Host: example.com:8443 ?\n\n```\napp.get(\"/h\", (req, res) => res.send(req.hostname));\n```",
+    "options": [
+      "\"example.com\", le port retiré",
+      "\"example.com:8443\"",
+      "\"8443\"",
+      "L'adresse distante du socket"
+    ],
+    "correctIndex": 0,
+    "explanation": "hostname analyse l'en-tête Host et retire tout suffixe de port. Le gestionnaire envoie donc uniquement example.com malgré le port explicite 8443.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "practical",
+    "question": "Que envoie GET /a%20b?x=1 depuis req.path ?\n\n```\napp.get(\"/a b\", (req, res) => res.send(req.path));\n```",
+    "options": [
+      "\"/a b?x=1\", y compris la chaîne de requête",
+      "\"/a%20b\", le pathname brut sans la requête",
+      "\"/a b\", entièrement décodé sans requête",
+      "Une chaîne vide car le chemin est encodé"
+    ],
+    "correctIndex": 1,
+    "explanation": "req.path est la portion pathname de l'URL courante avec la requête exclue. L'encodage en pourcent est conservé dans cette forme brute.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "practical",
+    "question": "Que envoie ce gestionnaire pour une requête DELETE ?\n\n```\napp.delete(\"/thing\", (req, res) => res.send(req.method));\n```",
+    "options": [
+      "\"delete\" en minuscules",
+      "undefined, car method a besoin de app.all",
+      "\"DELETE\", la méthode depuis la ligne de requête",
+      "Le chemin de route /thing"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.method expose le verbe HTTP en majuscules exactement comme envoyé. Le gestionnaire DELETE renvoie donc DELETE au client.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request",
+      "routing"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "practical",
+    "question": "Que envoie GET /hdr lorsque le client ne fournit aucun en-tête x-token ?\n\n```\napp.get(\"/hdr\", (req, res) => res.send(req.get(\"x-token\") || \"missing\"));\n```",
+    "options": [
+      "La chaîne \"undefined\"",
+      "Un corps 200 vide",
+      "Une erreur 500 de req.get",
+      "\"missing\", car la recherche a renvoyé undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les en-têtes absents se lisent comme undefined, qui est falsy. L'expression de repli envoie donc la réponse littérale missing.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "request"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "practical",
+    "question": "Quel type de contenu et quel corps GET /o envoie-t-il ?\n\n```\napp.get(\"/o\", (req, res) => res.send({ ok: true }));\n```",
+    "options": [
+      "application/json avec le corps {\"ok\":true}",
+      "text/html avec le corps [object Object]",
+      "application/octet-stream avec des octets bruts",
+      "Un 500 car send a besoin d'une chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les arguments objets délèguent au chemin JSON de res.send. La réponse porte un type de contenu JSON et l'objet sérialisé comme corps.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "practical",
+    "question": "Que envoie GET /bin pour ce Buffer ?\n\n```\napp.get(\"/bin\", (req, res) => res.send(Buffer.from([1, 2, 3])));\n```",
+    "options": [
+      "Le texte 1,2,3 avec text/html",
+      "Trois octets bruts avec application/octet-stream",
+      "JSON [1,2,3]",
+      "Un corps vide car Buffer est un objet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les Buffers sont envoyés comme données binaires avec le type octet-stream par défaut. Les trois octets atteignent le client inchangés plutôt que comme un tableau JSON.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "practical",
+    "question": "Quel corps GET /j?callback=fn reçoit-il ?\n\n```\napp.get(\"/j\", (req, res) => res.jsonp({ ok: true }));\n```",
+    "options": [
+      "{\"ok\":true} avec un type de contenu JSON",
+      "Un en-tête Location de redirection nommant fn",
+      "fn({\"ok\":true}) comme JavaScript",
+      "Un corps vide car callback est inconnu ici"
+    ],
+    "correctIndex": 2,
+    "explanation": "jsonp lit le paramètre de requête callback et enveloppe la charge dans un appel à celui-ci. Le corps est donc fn suivi du JSON entre parenthèses.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "json",
+      "query"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "practical",
+    "question": "Quel en-tête de disposition GET /report porte-t-il pour ce gestionnaire ?\n\n```\napp.get(\"/report\", (req, res) => res.download(\"/data/report.csv\"));\n```",
+    "options": [
+      "inline avec le CSV rendu dans la page",
+      "Aucun en-tête de disposition",
+      "Une redirection vers /data/report.csv",
+      "attachment avec le nom de fichier report.csv, invitant à enregistrer"
+    ],
+    "correctIndex": 3,
+    "explanation": "download définit Content-Disposition attachment y compris le nom de base. Les navigateurs enregistrent donc le CSV au lieu d'essayer de l'afficher.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "practical",
+    "question": "Que reçoit une requête avec Accept: application/json ici ?\n\n```\napp.get(\"/item\", (req, res) => {\n  res.format({\n    \"application/json\": () => res.json({ id: 1 }),\n    \"text/html\": () => res.send(\"<p>1</p>\"),\n  });\n});\n```",
+    "options": [
+      "La branche JSON avec le corps {\"id\":1}",
+      "La branche HTML, car elle est listée deuxième",
+      "406 Not Acceptable de format()",
+      "Les deux corps concaténés"
+    ],
+    "correctIndex": 0,
+    "explanation": "format() négocie l'en-tête Accept contre les clés proposées. application/json correspond au premier callback, qui répond avec le corps JSON.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "practical",
+    "question": "Que envoie GET /t après la définition de l'en-tête dans le même gestionnaire ?\n\n```\napp.get(\"/t\", (req, res) => { res.set(\"X-Token\", \"abc\"); res.send(res.get(\"x-token\")); });\n```",
+    "options": [
+      "undefined, car get lit les en-têtes de requête",
+      "\"abc\", relu depuis les en-têtes de réponse",
+      "Un 500 car l'en-tête était déjà défini",
+      "L'en-tête de requête x-token du client à la place"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.set stocke la valeur sur la réponse sortante et res.get la relit sans tenir compte de la casse. Le gestionnaire envoie abc comme corps.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "practical",
+    "question": "Quel en-tête Vary résulte de ces deux appels ?\n\n```\napp.get(\"/v\", (req, res) => { res.vary(\"Accept\"); res.vary(\"Accept-Encoding\"); res.send(\"x\"); });\n```",
+    "options": [
+      "Uniquement Accept-Encoding, écrasé par le second appel",
+      "Accept-Encoding, Accept dans l'ordre inverse",
+      "Accept, Accept-Encoding, accumulés par vary()",
+      "Une valeur Accept en double"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque appel vary() ajoute son champ à l'ensemble Vary existant sans le remplacer. L'en-tête final liste à la fois Accept et Accept-Encoding.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "performance"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "practical",
+    "question": "Que rapporte GET /h dans ce gestionnaire ?\n\n```\napp.get(\"/h\", (req, res) => {\n  const before = res.headersSent;\n  res.send(\"body\");\n  console.log(before);\n});\n```",
+    "options": [
+      "true, car send est mis en file avant la lecture",
+      "undefined, car headersSent n'existe que pour les réponses",
+      "Il lève une erreur car headersSent est en lecture seule",
+      "false, capturé avant l'écriture de tout en-tête"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le drapeau est capturé avant que send() flushe quoi que ce soit, si bien qu'il vaut toujours false à ce moment. Il devient true uniquement lorsque les en-têtes sont réellement écrits.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "practical",
+    "question": "Une requête arrive avec Referer https://a.example/form. Que fait res.redirect(\"back\") ?\n\n```\napp.get(\"/again\", (req, res) => res.redirect(\"back\"));\n```",
+    "options": [
+      "Redirige 302 vers l'URL Referer",
+      "Redirige vers / car back a besoin d'un nom de route",
+      "Envoie 200 avec le corps de la page précédente",
+      "Lève une erreur car back n'est pas un chemin"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cible back se résout via l'en-tête Referer lorsqu'il est présent. Ici le Location 302 pointe de retour vers https://a.example/form.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "practical",
+    "question": "Quel statut et quel corps GET /gone reçoit-il ?\n\n```\napp.get(\"/gone\", (req, res) => res.sendStatus(404));\n```",
+    "options": [
+      "404 avec un corps vide",
+      "404 avec le texte Not Found",
+      "200 avec le texte Not Found",
+      "404 avec un objet d'erreur JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "sendStatus définit le code et utilise la phrase de raison comme corps en texte brut. Les clients voient donc le statut 404 et le texte Not Found.",
+    "docUrl": "https://expressjs.com/en/5x/api/response/",
+    "topics": [
+      "response"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "Que envoie GET /b/x lorsqu'un router est monté deux fois ?\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(\"/a\", r);\napp.use(\"/b\", r);\n```",
+    "options": [
+      "404, car le router a été consommé par /a",
+      "\"a/x\", le premier préfixe de montage",
+      "\"x\", réparti via le second montage",
+      "Une erreur de démarrage pour les montages en double"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le montage enregistre le même middleware router à chaque préfixe sans le consommer. Le montage /b fait donc correspondre /x dans le router et envoie x.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "Que envoie GET /api/other lorsque le router n'a aucune route correspondante ?\n\n```\nconst r = express.Router();\nr.get(\"/known\", (req, res) => res.send(\"known\"));\napp.use(\"/api\", r);\napp.use(\"/api/other\", (req, res) => res.send(\"app fallback\"));\n```",
+    "options": [
+      "404 d'Express, car le préfixe a correspondu au router",
+      "\"known\", l'unique route du router",
+      "Un 500 du montage sans correspondance",
+      "\"app fallback\", après le repli du router"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sans route correspondante dans le router, le contrôle revient à la pile d'application après le montage. La couche /api/other ultérieure traite alors la requête.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "Que envoie POST /items avec cette route router chaînée ?\n\n```\nconst r = express.Router();\nr.route(\"/items\").get((req, res) => res.send(\"list\")).post((req, res) => res.send(\"made\"));\napp.use(\"/api\", r);\n```",
+    "options": [
+      "\"made\", depuis le verbe post sur l'objet route",
+      "\"list\", car get a été chaîné en premier",
+      "404, car route() ne prend en charge que GET",
+      "405 du router"
+    ],
+    "correctIndex": 0,
+    "explanation": "route() crée une Route pour /items et le chaînage y enregistre les verbes. Un POST répartit donc vers le gestionnaire post derrière le montage /api.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "Quelles requêtes déclenchent ce callback param de router ?\n\n```\nconst r = express.Router();\nr.param(\"id\", (req, res, next, id) => { req.seenId = id; next(); });\nr.get(\"/users/:id\", (req, res) => res.send(req.seenId));\nr.get(\"/teams/:name\", (req, res) => res.send(\"team\"));\napp.use(r);\n```",
+    "options": [
+      "Les deux routes, car les callbacks param sont globaux une fois enregistrés",
+      "Uniquement /users/:id, la route du router contenant le paramètre id",
+      "Aucune, car param a besoin d'une application pas d'un router",
+      "Uniquement au démarrage lorsque les routes sont enregistrées"
+    ],
+    "correctIndex": 1,
+    "explanation": "router.param se déclenche avant les routes correspondantes dans ce même router qui déclarent :id. La route teams utilise :name à la place, si bien que le callback ne s'y exécute jamais.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "params"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "Que envoie GET /x avec un montage de router sans chemin ?\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(\"root x\"));\napp.use(r);\n```",
+    "options": [
+      "404, car un préfixe est requis",
+      "\"x\", depuis le préfixe retiré",
+      "\"root x\", monté au préfixe racine",
+      "Une redirection vers /x"
+    ],
+    "correctIndex": 2,
+    "explanation": "Monter sans chemin place le router sur /, si bien que sa route /x correspond au chemin de requête complet et envoie root x.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "Qu'est-ce qui répond à GET /api/boom lorsque le router ne définit aucun gestionnaire d'erreurs ?\n\n```\nconst r = express.Router();\nr.get(\"/boom\", (req, res, next) => next(new Error(\"boom\")));\napp.use(\"/api\", r);\napp.use((err, req, res, next) => res.status(500).send(\"app caught\"));\n```",
+    "options": [
+      "Uniquement la page d'erreur Express par défaut",
+      "404, car les erreurs de router sont avalées",
+      "Le gestionnaire boom du router s'exécute à nouveau",
+      "500 app caught, depuis le middleware d'erreurs de l'application après le montage"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'erreur sort du router via sa couche de montage dans la pile d'application. Le gestionnaire à quatre paramètres de l'application après le montage l'intercepte et envoie app caught.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "Que envoie GET /panel avec cette garde locale au router ?\n\n```\nconst r = express.Router();\nr.use(\"/admin\", (req, res, next) => { req.area = \"admin\"; next(); });\nr.get(\"/admin/panel\", (req, res) => res.send(req.area));\nr.get(\"/panel\", (req, res) => res.send(req.area || \"none\"));\n```",
+    "options": [
+      "\"none\", car la garde ne correspond qu'au sous-chemin /admin",
+      "\"admin\", car le middleware du router s'applique à toutes les routes",
+      "undefined envoyé comme corps vide",
+      "401 de la garde"
+    ],
+    "correctIndex": 0,
+    "explanation": "La garde est montée sur /admin dans le router, si bien que /panel la contourne. req.area n'est jamais défini et le repli none est envoyé.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "middleware"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "Que reçoit GET /Users avec un router sensible à la casse ?\n\n```\nconst r = express.Router({ caseSensitive: true });\nr.get(\"/users\", (req, res) => res.send(\"users\"));\napp.use(\"/api\", r);\napp.use((req, res) => res.status(404).send(\"missing\"));\n```",
+    "options": [
+      "\"users\", car les routers ignorent les options de casse",
+      "404 missing, car /Users diffère en casse",
+      "Une redirection 301 vers /users",
+      "500 de la couche discordante"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option caseSensitive du router rend la correspondance des couches sensible à la casse dans ce router. /Users manque donc la route et retombe sur le gestionnaire 404.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "Que envoie GET /api/posts avec deux routers de ressources séquentiels ?\n\n```\nconst users = express.Router();\nusers.get(\"/users\", (req, res) => res.send(\"users\"));\nconst posts = express.Router();\nposts.get(\"/posts\", (req, res) => res.send(\"posts\"));\napp.use(\"/api\", users, posts);\n```",
+    "options": [
+      "404, car un seul router peut suivre un préfixe",
+      "\"users\", depuis le premier router monté",
+      "\"posts\", retombé du router users dans posts",
+      "Une erreur de démarrage pour plusieurs routers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux routers sont enregistrés comme middlewares sur /api dans l'ordre. Le router users ne trouve pas de route /posts et transmet le contrôle au router posts, qui répond.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "Que envoie GET /api/x depuis l'intérieur du router monté ?\n\n```\nconst r = express.Router();\nr.get(\"/x\", (req, res) => res.send(req.baseUrl + \" \" + req.url));\napp.use(\"/api\", r);\n```",
+    "options": [
+      "\"/api/x /api/x\"",
+      "\" /api/x\" avec un baseUrl vide",
+      "\"/x /api\" inversé",
+      "\"/api /x\", préfixe dans baseUrl et reste dans url"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans le router, req.baseUrl enregistre le préfixe de montage /api et req.url est retiré au reste. Les concaténer reproduit le chemin d'origine.",
+    "docUrl": "https://expressjs.com/en/5x/api/router/",
+    "topics": [
+      "router",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "Que envoie GET /x avec deux gestionnaires d'erreurs chaînés ?\n\n```\napp.get(\"/x\", (req, res, next) => next(new Error(\"first fail\")));\napp.use((err, req, res, next) => next(err));\napp.use((err, req, res, next) => res.status(500).send(\"second handled\"));\n```",
+    "options": [
+      "500 second handled, après la délégation du premier gestionnaire d'erreurs",
+      "500 first fail depuis uniquement le message levé",
+      "404, car la délégation perd l'erreur",
+      "Un blocage, car deux gestionnaires d'erreurs se contredisent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le premier gestionnaire d'erreurs appelle next(err), avançant vers la couche suivante à quatre paramètres. Ce second gestionnaire termine la réponse avec son propre message.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "Quel statut GET /admin envoie-t-il avec cette erreur codée et aucun gestionnaire personnalisé ?\n\n```\napp.get(\"/admin\", (req, res, next) => { const e = new Error(\"no\"); e.status = 403; next(e); });\n```",
+    "options": [
+      "500, car seuls les gestionnaires personnalisés lisent le statut",
+      "403, car le gestionnaire intégré honore err.status",
+      "404, car aucune route n'a correspondu à l'erreur",
+      "200 avec un corps vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sans middleware d'erreurs personnalisé, le gestionnaire final intégré s'exécute et reprend le statut attaché à l'erreur. La réponse utilise donc 403.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "Qu'est-ce qui répond à GET /x lorsque le premier gestionnaire d'erreurs lève une nouvelle erreur ?\n\n```\napp.get(\"/x\", (req, res, next) => next(new Error(\"orig\")));\napp.use((err, req, res, next) => { throw new Error(\"handler fail\"); });\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "500 orig de la première erreur",
+      "Uniquement la page de pile intégrée",
+      "500 handler fail du second gestionnaire d'erreurs",
+      "404 du gestionnaire en échec"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lever dans un gestionnaire d'erreurs crée une nouvelle erreur à cette couche. Le gestionnaire d'erreurs suivant reçoit handler fail et l'envoie comme corps.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "Que envoie GET /thing lorsque le middleware lève l'erreur en premier ?\n\n```\napp.use((req, res, next) => next(Object.assign(new Error(\"blocked\"), { status: 401 })));\napp.get(\"/thing\", (req, res) => res.send(\"thing\"));\n```",
+    "options": [
+      "\"thing\", car les routes s'exécutent avant les contrôles d'erreurs",
+      "\"blocked\" avec le statut 200",
+      "404 car la route a été ignorée silencieusement",
+      "401 du gestionnaire intégré utilisant err.status"
+    ],
+    "correctIndex": 3,
+    "explanation": "next(err) ignore les couches normales y compris la route. Sans gestionnaire d'erreurs personnalisé, le gestionnaire intégré utilise le statut 401 attaché.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "Que envoie GET /missing avec un attrape-tout JSON avant le gestionnaire d'erreurs ?\n\n```\napp.get(\"/here\", (req, res) => res.send(\"here\"));\napp.use((req, res, next) => next(Object.assign(new Error(\"missing\"), { status: 404 })));\napp.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.message }));\n```",
+    "options": [
+      "404 avec le JSON {\"error\":\"missing\"}",
+      "La page HTML 404 d'Express",
+      "500 avec une pile d'appels",
+      "\"here\", car l'attrape-tout correspond à chaque chemin"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'attrape-tout crée une erreur 404 et la transmet. Le gestionnaire final lit err.status et sérialise le message en JSON.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "middleware",
+      "json"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "Que envoie GET /db en production avec ce gestionnaire générique ?\n\n```\napp.get(\"/db\", (req, res, next) => next(new Error(\"dsn leaked in message\")));\napp.use((err, req, res, next) => { console.error(err); res.status(500).send(\"server problem\"); });\n```",
+    "options": [
+      "500 avec le message d'erreur complet et la pile",
+      "500 server problem, tandis que le détail reste dans le journal serveur",
+      "404 server problem",
+      "200 avec l'erreur journalisée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le gestionnaire journalise l'erreur détaillée côté serveur et envoie un message client générique. Les clients apprennent uniquement qu'un problème serveur est survenu.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "logging",
+      "security"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "Que envoie GET /r/boom avec un gestionnaire d'erreurs local au router ?\n\n```\nconst r = express.Router();\nr.get(\"/boom\", () => { throw new Error(\"router boom\"); });\nr.use((err, req, res, next) => res.status(500).send(\"router caught\"));\napp.use(\"/r\", r);\napp.use((err, req, res, next) => res.send(\"app caught\"));\n```",
+    "options": [
+      "\"app caught\", car les gestionnaires d'application l'emportent toujours",
+      "La page d'erreur Express intégrée",
+      "500 router caught, traité d'abord dans le router",
+      "404 car les erreurs levées ignorent les routers"
+    ],
+    "correctIndex": 2,
+    "explanation": "La levée synchrone entre dans la chaîne d'erreurs à la couche du router. Son gestionnaire local à quatre paramètres est rencontré en premier et envoie router caught.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "router"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "Quel statut GET /busy envoie-t-il depuis ce gestionnaire ?\n\n```\napp.get(\"/busy\", (req, res, next) => next(Object.assign(new Error(\"later\"), { status: 503 })));\napp.use((err, req, res, next) => res.set(\"Retry-After\", \"30\").status(err.status || 500).send(\"try later\"));\n```",
+    "options": [
+      "500, car Retry-After écrase le statut",
+      "200 try later",
+      "404 try later",
+      "503 try later avec un en-tête Retry-After"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le gestionnaire chaîne un en-tête Retry-After et le statut pris depuis err.status. Les clients voient 503 try later plus la guidance de réessai.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "Un POST envoie un JSON mal formé avec cet analyseur et ce gestionnaire d'erreurs. Qu'est-ce qui répond ?\n\n```\napp.use(express.json());\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"bad input\"));\n```",
+    "options": [
+      "400 bad input, depuis l'erreur de l'analyseur atteignant le gestionnaire",
+      "La route envoie in avec un corps vide",
+      "500 uniquement du gestionnaire intégré",
+      "Un blocage car les analyseurs avalent les erreurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un JSON mal formé fait transmettre à express.json une SyntaxError portant le statut 400. Le gestionnaire d'erreurs lit ce statut et envoie bad input.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "Que envoie GET /late lorsque le gestionnaire vérifie headersSent avant de déléguer ?\n\n```\napp.get(\"/late\", (req, res, next) => next(new Error(\"late fail\")));\napp.use((err, req, res, next) => {\n  if (res.headersSent) return next(err);\n  res.status(500).send(\"handled early\");\n});\n```",
+    "options": [
+      "Un second 500 ajouté après une première réponse",
+      "500 handled early, car les en-têtes n'avaient pas encore été envoyés",
+      "404 handled early",
+      "Un 200 vide car headersSent court-circuite"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aucun en-tête n'a été écrit lorsque le gestionnaire d'erreurs s'exécute, si bien que headersSent vaut false. Le gestionnaire peut toujours définir le statut 500 et envoyer normalement.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "Quel fichier est servi pour GET /assets/app.css ?\n\n```\napp.use(\"/assets\", express.static(path.join(__dirname, \"public\")));\n```",
+    "options": [
+      "public/assets/app.css",
+      "Aucun fichier, car static ne peut pas être monté sur un chemin",
+      "public/app.css, une fois le préfixe de montage retiré",
+      "app.css depuis la racine du projet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le préfixe /assets est retiré avant que serve-static ne résolve le reste. Il trouve donc app.css directement dans le répertoire racine public.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "mounting"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "Que sert GET /page lorsque seul page.html existe ?\n\n```\napp.use(express.static(\"public\", { extensions: [\"html\"] }));\n```",
+    "options": [
+      "404, car /page n'a pas d'extension",
+      "Une redirection vers /page.html dans tous les cas",
+      "Le listing du répertoire",
+      "page.html via le repli des extensions"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option extensions relance la recherche avec chaque suffixe listé. /page se résout donc vers page.html dans la racine statique.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "Que répond GET /.secret avec les fichiers à point ignorés et une route de repli ?\n\n```\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\napp.get(\"/.secret\", (req, res) => res.send(\"fallback\"));\n```",
+    "options": [
+      "\"fallback\", car ignore agit comme si le fichier était absent",
+      "403 depuis serve-static",
+      "Le contenu de public/.secret",
+      "404 sans consultation du repli"
+    ],
+    "correctIndex": 0,
+    "explanation": "ignore fait passer la requête à la couche suivante au lieu de la rejeter. La route suivante traite donc /.secret et envoie fallback.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "Quels en-têtes GET /app.js porte-t-il avec ce hook setHeaders ?\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"X-Static\", \"yes\") }));\n```",
+    "options": [
+      "Uniquement X-Static, en remplacement de tous les défauts",
+      "X-Static: yes à côté des en-têtes statiques habituels",
+      "Aucun en-tête, car setHeaders remplace le service",
+      "X-Static seulement sur les requêtes POST"
+    ],
+    "correctIndex": 1,
+    "explanation": "setHeaders ajoute des en-têtes applicatifs pour chaque fichier servi sans désactiver les défauts de serve-static. La réponse conserve ses en-têtes de cache habituels et X-Static en plus.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "response",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "Que manque-t-il à GET /app.css avec etag désactivé ?\n\n```\napp.use(express.static(\"public\", { etag: false }));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Length",
+      "L'en-tête validateur ETag",
+      "Le corps du fichier lui-même"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mettre etag à false supprime la génération du validateur pour les fichiers servis. Le corps et les en-têtes de contenu sont toujours envoyés, simplement sans ETag.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "Qu'est-ce qui traite POST /style.css lorsqu'un fichier correspondant existe ?\n\n```\napp.use(express.static(\"public\"));\napp.post(\"/style.css\", (req, res) => res.send(\"posted\"));\n```",
+    "options": [
+      "Le fichier statique, car les fichiers l'emportent pour toutes les méthodes",
+      "405 depuis serve-static",
+      "Une réponse vide du middleware statique",
+      "La route POST, car static ne sert que GET et HEAD"
+    ],
+    "correctIndex": 3,
+    "explanation": "serve-static ignore POST et passe la main. La route POST suivante pour le même chemin s'exécute donc et envoie posted.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "routing"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "Un fichier public/exists existe. Que renvoie GET /exists ?\n\n```\napp.use(express.static(\"public\"));\napp.get(\"/exists\", (req, res) => res.send(\"route\"));\n```",
+    "options": [
+      "Le contenu du fichier, car static a été enregistré en premier et répond",
+      "\"route\", car les routes explicites l'emportent sur les fichiers",
+      "À parts égales la route et le fichier",
+      "404, car le fichier et la route entrent en collision"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le middleware statique s'exécute en premier et termine la réponse lorsqu'un fichier correspond. La route suivante pour le même chemin est masquée tant que le fichier existe.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "Quel Cache-Control GET /app.css porte-t-il ici ?\n\n```\napp.use(express.static(\"public\", { maxAge: 0 }));\n```",
+    "options": [
+      "max-age=31536000 immutable",
+      "max-age=0, imposant une revalidation",
+      "Aucun en-tête de cache",
+      "max-age=3600 par défaut écrasé"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option maxAge est émise sous forme de max-age. Zéro marque la réponse comme immédiatement périmée, les caches doivent donc revalider avant réutilisation.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "performance"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "Que reçoit GET /docs (sans barre oblique finale) lorsque public/docs/index.html existe ?\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "Le fichier index directement avec 200",
+      "404, car le chemin n'est pas une requête de répertoire",
+      "Une redirection vers /docs/, puis l'index à la requête suivante",
+      "Un listing de répertoire"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option redirect par défaut renvoie les requêtes de répertoire sans barre oblique finale vers la forme avec barre. Les liens relatifs de l'index se résolvent alors correctement.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "Que répond GET /dynamic lorsqu'aucun tel fichier n'existe dans public ?\n\n```\napp.use(express.static(\"public\"));\napp.get(\"/dynamic\", (req, res) => res.send(\"dynamic\"));\n```",
+    "options": [
+      "404 depuis serve-static, car fallthrough est désactivé par défaut",
+      "Un corps 200 vide",
+      "L'index.html de public",
+      "\"dynamic\", car static passe la main en cas d'absence par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le fallthrough par défaut laisse les requêtes non correspondantes poursuivre vers les couches suivantes. La route dynamique correspond alors et envoie sa réponse.",
+    "docUrl": "https://expressjs.com/en/starter/static-files.html",
+    "topics": [
+      "static-files",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "Que renvoie GET /user/42 depuis le test de type ?\n\n```\napp.get(\"/user/:id\", (req, res) => res.send(typeof req.params.id));\n```",
+    "options": [
+      "\"string\", car les captures sont du texte",
+      "\"number\", car 42 a l'air numérique",
+      "\"undefined\", car params doit être analysé",
+      "\"object\", car params est un objet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les segments capturés arrivent sous forme de chaînes quel que soit leur contenu. Le test typeof indique donc string pour la capture 42.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "Quel JSON renvoie GET /a/1/b/2 ?\n\n```\napp.get(\"/a/:x/b/:y\", (req, res) => res.json(req.params));\n```",
+    "options": [
+      "{\"x\":\"1\"} avec seulement le premier paramètre",
+      "{\"x\":\"1\",\"y\":\"2\"} avec les deux captures nommées",
+      "{\"0\":\"1\",\"1\":\"2\"} positionnel",
+      "Un tableau [\"1\",\"2\"]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque segment nommé du motif devient une clé. Le gestionnaire sérialise x et y avec leurs valeurs capturées sous forme de chaînes.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing",
+      "json"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "Que renvoie GET /user avec ce segment facultatif ?\n\n```\napp.get(\"/user/{:id}\", (req, res) => res.send(req.params.id || \"anonymous\"));\n```",
+    "options": [
+      "404 car le segment est absent",
+      "Un corps vide",
+      "\"anonymous\", car l'id facultatif est undefined",
+      "La chaîne \"undefined\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Le segment entre accolades peut être omis entièrement, laissant params.id indéfini. L'expression de repli envoie donc anonymous.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "Que renvoie GET /files/x/y/z.txt depuis le joker ?\n\n```\napp.get(\"/files/*splat\", (req, res) => res.send(req.params.splat));\n```",
+    "options": [
+      "\"z.txt\", seulement le dernier segment",
+      "\"*.txt\", le motif de fin restant",
+      "undefined",
+      "\"x/y/z.txt\", tout le reste après /files/"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le joker nommé capture tout le reste, barres obliques comprises. Pour cette URL, ce reste vaut x/y/z.txt.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "Que renvoie GET /q/a+b depuis le terme capturé ?\n\n```\napp.get(\"/q/:term\", (req, res) => res.send(req.params.term));\n```",
+    "options": [
+      "\"a+b\" avec le plus conservé littéralement dans le chemin",
+      "\"a b\" avec le plus décodé en espace",
+      "400 pour le caractère plus",
+      "Un terme vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le décodage du plus s'applique aux données de formulaire et de requête, pas aux segments de chemin. Le terme capturé conserve donc son signe plus intact.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "request",
+      "query"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "Que renvoie GET /user/7?id=99 depuis params ?\n\n```\napp.get(\"/user/:id\", (req, res) => res.send(req.params.id + \"/\" + req.query.id));\n```",
+    "options": [
+      "\"99/7\", car la requête écrase le chemin",
+      "\"7/99\", chaque source dans son propre objet",
+      "\"7/7\", dupliqué depuis params",
+      "undefined/99"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les valeurs de chemin et de requête occupent des objets distincts même à nom égal. Le gestionnaire affiche la capture de chemin 7 suivie de la valeur de requête 99.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "query"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "Que renvoie GET /item/404 avec ce rappel param de garde d'entité ?\n\n```\nconst items = { 1: \"pen\" };\napp.param(\"id\", (req, res, next, id) => {\n  if (!items[id]) return res.status(404).send(\"no item\");\n  next();\n});\napp.get(\"/item/:id\", (req, res) => res.send(items[req.params.id]));\n```",
+    "options": [
+      "200 avec un corps undefined depuis le gestionnaire",
+      "500 depuis la clé manquante",
+      "404 no item, et le gestionnaire ne s'exécute jamais",
+      "\"pen\" depuis une recherche de repli"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le rappel param rejette les ids inconnus en répondant avant d'appeler next(). Le gestionnaire est entièrement ignoré pour cette requête.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "Quel JSON renvoie GET /n/21 après la conversion dans le rappel param ?\n\n```\napp.param(\"id\", (req, res, next, id) => { req.doubled = Number(id) * 2; next(); });\napp.get(\"/n/:id\", (req, res) => res.json({ doubled: req.doubled, type: typeof req.doubled }));\n```",
+    "options": [
+      "{\"doubled\":\"42\",\"type\":\"string\"}",
+      "{\"doubled\":null,\"type\":\"object\"}",
+      "Un 500 car les rappels param ne peuvent pas stocker de nombres",
+      "{\"doubled\":42,\"type\":\"number\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le rappel convertit la capture textuelle avec Number et stocke le résultat sur req. Le gestionnaire sérialise ensuite un 42 numérique avec le type number.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "middleware",
+      "json"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "Que renvoie GET /org/9/todos avec mergeParams activé sur l'enfant ?\n\n```\nconst child = express.Router({ mergeParams: true });\nchild.get(\"/todos\", (req, res) => res.send(req.params.orgId));\napp.use(\"/org/:orgId\", child);\n```",
+    "options": [
+      "\"9\", hérité du paramètre du chemin de montage",
+      "undefined, car les paramètres parents ne sont jamais hérités",
+      "404 car l'enfant n'a pas de route orgId",
+      "Le chemin complet /org/9/todos"
+    ],
+    "correctIndex": 0,
+    "explanation": "mergeParams à true fait passer les paramètres capturés par le chemin de montage dans le routeur enfant. Le gestionnaire voit donc orgId valant 9.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "router",
+      "mounting"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "Que renvoie GET /n/007 depuis la capture contrainte aux chiffres ?\n\n```\napp.get(\"/n/:id(\\d+)\", (req, res) => res.send(req.params.id));\n```",
+    "options": [
+      "\"7\", normalisé comme un nombre",
+      "\"007\", préservé exactement comme texte capturé",
+      "404 car les zéros initiaux sont invalides",
+      "Un corps vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "La contrainte de chiffres correspond et Express stocke le texte brut du segment. Les zéros initiaux survivent car aucune conversion numérique n'est effectuée.",
+    "docUrl": "https://expressjs.com/en/guide/routing.html",
+    "topics": [
+      "params",
+      "routing"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "Quel JSON renvoie GET /s?a[b][c]=1 avec l'analyseur par défaut ?\n\n```\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "{\"a[b][c]\":\"1\"} comme une seule clé plate",
+      "{} car les clés profondes sont supprimées",
+      "{\"a\":{\"b\":{\"c\":\"1\"}}} imbriqué par les crochets",
+      "[\"1\"] comme un tableau"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'analyseur qs étendu par défaut construit des objets imbriqués à partir de la notation à crochets. La valeur se retrouve trois niveaux plus bas sous la forme de la chaîne 1.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "Que renvoie GET /s?tags[]=a&tags[]=b depuis la valeur jointe ?\n\n```\napp.get(\"/s\", (req, res) => res.send((req.query.tags || []).join(\"-\")));\n```",
+    "options": [
+      "\"a\" en ne gardant que le dernier tag",
+      "Une chaîne vide car tags est plat ici",
+      "Un TypeError car join a besoin d'un corps",
+      "\"a-b\" collecté depuis les deux valeurs entre crochets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les crochets vides accumulent les valeurs dans un tableau sous tags. Joindre ce tableau produit a-b pour les deux valeurs soumises.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "Que renvoie GET /s?x=9 avec une fonction d'analyse personnalisée ?\n\n```\napp.set(\"query parser\", () => ({ fixed: 1 }));\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "{\"fixed\":1} renvoyé par l'analyseur personnalisé",
+      "{\"x\":\"9\"} depuis la vraie chaîne de requête",
+      "{} car les analyseurs personnalisés désactivent la requête",
+      "Une erreur au démarrage pour les analyseurs fonction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un analyseur de requête fourni sous forme de fonction remplace entièrement l'analyse intégrée et sa valeur de retour devient req.query. Le gestionnaire sérialise donc l'objet fixed.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "Que renvoie GET /s?page=2 depuis le type et la valeur ?\n\n```\napp.get(\"/s\", (req, res) => res.send(typeof req.query.page + \":\" + req.query.page));\n```",
+    "options": [
+      "\"number:2\"",
+      "\"string:2\", car les valeurs de requête sont du texte",
+      "\"undefined:2\"",
+      "\"object:2\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Les analyseurs produisent des chaînes pour les valeurs scalaires, si bien que typeof indique string même si le texte semble numérique. Le gestionnaire affiche alors string:2.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "Quel JSON renvoie GET /s sans chaîne de requête ?\n\n```\napp.get(\"/s\", (req, res) => res.json(req.query));\n```",
+    "options": [
+      "null",
+      "Une chaîne vide",
+      "{} un objet vide",
+      "Un 500 car query est undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express expose un objet même lorsque l'URL ne porte aucune chaîne de requête. Sa sérialisation donne l'objet vide {} plutôt que null.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "Que renvoie GET /s?active=true depuis le contrôle strict ?\n\n```\napp.get(\"/s\", (req, res) => res.send(req.query.active === true ? \"bool\" : typeof req.query.active));\n```",
+    "options": [
+      "\"bool\", car true s'analyse en booléen",
+      "\"undefined\", car les booléens ont besoin d'un corps",
+      "Un 400 depuis l'analyseur",
+      "\"string\", car la valeur reste du texte"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le texte true n'est pas converti en booléen, la comparaison stricte échoue donc. La branche typeof indique alors string.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "Que renvoie GET /s?q=node&q=express depuis la longueur du tableau ?\n\n```\napp.get(\"/s\", (req, res) => res.send(String(req.query.q.length) + \":\" + req.query.q[1]));\n```",
+    "options": [
+      "\"2:express\", deux valeurs textuelles collectées",
+      "\"5:express\", longueur de la chaîne unique node",
+      "\"1:express\", en ne gardant que la dernière",
+      "Un TypeError car q n'est pas indexable"
+    ],
+    "correctIndex": 0,
+    "explanation": "La répétition de q collecte les deux valeurs dans un tableau de longueur deux. L'index 1 correspond à la seconde soumission, express.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "Que renvoie GET /s?a=1&a=2 avec l'analyseur simple ?\n\n```\napp.set(\"query parser\", \"simple\");\napp.get(\"/s\", (req, res) => res.send(Array.isArray(req.query.a) ? req.query.a.join(\"+\") : req.query.a));\n```",
+    "options": [
+      "\"1\", seule la première valeur conservée",
+      "\"1+2\", querystring collecte aussi les répétitions dans un tableau",
+      "Un objet imbriqué",
+      "Un corps vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le module querystring de Node collecte les clés répétées dans des tableaux comme qs, en différant surtout sur l'imbrication des crochets. Le join donne donc 1+2.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "Un POST /s?q=fromurl porte un corps JSON {\"q\":\"frombody\"}. Que renvoie ce gestionnaire ?\n\n```\napp.use(express.json());\napp.post(\"/s\", (req, res) => res.send(req.query.q + \"/\" + req.body.q));\n```",
+    "options": [
+      "\"frombody/frombody\" fusionné depuis le corps",
+      "\"fromurl/fromurl\"",
+      "\"fromurl/frombody\", requête et corps restant séparés",
+      "Des valeurs undefined car les bases entrent en conflit"
+    ],
+    "correctIndex": 2,
+    "explanation": "req.query est analysé depuis l'URL tandis que req.body vient de l'analyseur JSON. Leur concaténation affiche fromurl d'abord puis frombody.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "Que renvoie GET /s?user[name]=Ada avec l'analyseur simple ?\n\n```\napp.set(\"query parser\", \"simple\");\napp.get(\"/s\", (req, res) => res.send(req.query[\"user[name]\"] || \"flat missing\"));\n```",
+    "options": [
+      "\"Ada\" seulement après imbrication de la clé",
+      "\"flat missing\", car simple supprime les crochets",
+      "Un objet affiché comme [object Object]",
+      "\"Ada\", conservé comme clé plate littérale user[name]"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'analyseur simple n'interprète pas les crochets, la clé complète user[name] porte donc la valeur. La lecture de cette clé littérale renvoie Ada.",
+    "docUrl": "https://expressjs.com/en/5x/api/request/",
+    "topics": [
+      "query",
+      "app"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "Que renvoie un POST JSON lorsque la route est enregistrée avant l'analyseur ?\n\n```\napp.post(\"/in\", (req, res) => res.send(typeof req.body));\napp.use(express.json());\n```",
+    "options": [
+      "\"undefined\", car la route s'est exécutée avant l'analyseur",
+      "\"object\" avec les champs JSON analysés",
+      "Une erreur de syntaxe 400",
+      "La chaîne JSON brute"
+    ],
+    "correctIndex": 0,
+    "explanation": "La route répond avant que la couche d'analyse ne soit atteinte, req.body n'a donc jamais été rempli. typeof indique par conséquent undefined.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "Un corps JSON de 25 octets est envoyé avec une limite de 10 octets. Quel statut prend l'erreur ?\n\n```\napp.use(express.json({ limit: \"10b\" }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"too big\"));\n```",
+    "options": [
+      "200 in, tronqué à 10 octets",
+      "413 too big, depuis l'erreur de limite de l'analyseur",
+      "400 too big",
+      "500 too big car les limites sont des erreurs serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'analyseur abandonne dès que la limite d'octets est dépassée et transmet une erreur 413. Le gestionnaire lit err.status et répond too big avec ce code.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "Que vaut req.body.a pour un POST avec Content-Type application/vnd.api+json et cet analyseur ?\n\n```\napp.use(express.json({ type: \"application/vnd.api+json\" }));\napp.post(\"/in\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined, car seul application/json est analysé",
+      "La chaîne brute du corps",
+      "\"1\" analysé comme JSON sous le type fournisseur",
+      "Une erreur 415 Unsupported Media Type"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option type redéfinit le type de contenu que l'analyseur JSON accepte. Le type fournisseur est donc analysé et body.a vaut la forme texte de 1.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "Un client envoie un corps JSON compressé en gzip {\"a\":5} avec Content-Encoding gzip. Que lit le gestionnaire ?\n\n```\napp.use(express.json());\napp.post(\"/in\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined car les octets gzip ne sont pas du texte JSON",
+      "Une erreur de syntaxe 400 depuis les octets compressés",
+      "La longueur compressée sous forme de nombre",
+      "\"5\", après décompression automatique avant l'analyse"
+    ],
+    "correctIndex": 3,
+    "explanation": "body-parser décompresse les charges gzip par défaut avant l'analyse. Le gestionnaire voit donc l'objet décompressé avec a égal à 5.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json",
+      "performance"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "Que répond un POST JSON lorsque verify lève une erreur ?\n\n```\napp.use(express.json({ verify: () => { throw new Error(\"bad signature\"); } }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
+    "options": [
+      "400 bad signature depuis le gestionnaire d'erreurs",
+      "200 in, car les erreurs de verify sont ignorées",
+      "413 depuis le hook verify",
+      "Un blocage en attente du traitement de la route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une exception dans verify est transmise comme un échec d'analyse, en sautant la route. Le gestionnaire d'erreurs envoie 400 avec le message levé.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "Que devient req.body.name pour {\"name\":\"ada\"} avec ce reviver ?\n\n```\nconst reviver = (k, v) => (k === \"name\" ? String(v).toUpperCase() : v);\napp.use(express.json({ reviver }));\napp.post(\"/in\", (req, res) => res.send(req.body.name));\n```",
+    "options": [
+      "\"ada\" inchangé",
+      "\"ADA\", transformé pendant l'analyse par le reviver",
+      "undefined, car les revivers cassent l'analyse",
+      "Un 500 depuis l'option reviver"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse appelle le reviver pour chaque membre, et la branche name met la valeur en majuscules. Le gestionnaire reçoit donc ADA.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "Que vaut req.body pour un POST text/plain hello avec les deux analyseurs enregistrés ?\n\n```\napp.use(express.json());\napp.use(express.text());\napp.post(\"/in\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "\"object:[object Object]\" depuis l'analyseur JSON",
+      "undefined, car le premier analyseur l'a consommé",
+      "\"string:hello\" depuis l'analyseur texte après le saut de JSON",
+      "Une erreur 415 car les types entrent en conflit"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'analyseur JSON ignore text/plain sans lire le flux et le laisse à express.text. Le gestionnaire signale donc un corps de type chaîne contenant hello.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "Que reçoit ce gestionnaire pour un corps POST abc avec l'analyseur brut ?\n\n```\napp.use(express.raw({ type: \"*/*\" }));\napp.post(\"/in\", (req, res) => res.send(req.body.toString() + \":\" + req.body.length));\n```",
+    "options": [
+      "\"[object Object]:undefined\" depuis un objet analysé",
+      "Une erreur de syntaxe JSON",
+      "undefined car raw a besoin de multipart",
+      "\"abc:3\" depuis un corps Buffer"
+    ],
+    "correctIndex": 3,
+    "explanation": "express.raw laisse les corps correspondants sous forme de Buffer. Sa conversion affiche la charge abc et sa longueur de trois octets.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "Qu'observe verify pour un POST du JSON espacé { \"a\" : 1 } ?\n\n```\nlet seen = 0;\napp.use(express.json({ verify: (req, res, buf) => { seen = buf.length; } }));\napp.post(\"/in\", (req, res) => res.send(String(seen)));\n```",
+    "options": [
+      "11, le nombre d'octets bruts mis en mémoire tampon, espaces compris",
+      "0, car verify s'exécute après le gestionnaire",
+      "7, la longueur du JSON compact",
+      "undefined sous forme de chaîne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le hook verify reçoit le tampon brut intact avant l'analyse, espaces compris. Ce tampon fait onze octets pour la charge décrite.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "Que se passe-t-il pour un POST /form lorsqu'il n'existe qu'un analyseur JSON limité à un chemin ?\n\n```\napp.use(\"/api\", express.json());\napp.post(\"/form\", (req, res) => res.send(typeof req.body));\napp.post(\"/api/form\", (req, res) => res.send(typeof req.body));\n```",
+    "options": [
+      "Les deux gestionnaires indiquent typeof object, l'analyseur s'applique à toute l'application",
+      "Le gestionnaire /form s'exécute sans corps analysé, tandis que /api/form est analysé",
+      "Les deux gestionnaires sont undefined car le montage sur chemin désactive les analyseurs",
+      "Express renvoie 500 sur la route non analysée"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'analyseur est monté uniquement sous /api, les requêtes hors de ce préfixe le sautent donc. Seul le gestionnaire /api/form reçoit un corps rempli.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/body-parser.html",
+    "topics": [
+      "body-parsers",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour un corps JSON tableau [1,2,3] ?\n\n```\napp.use(express.json());\napp.post(\"/arr\", (req, res) => res.send(String(req.body[2])));\n```",
+    "options": [
+      "undefined, car les tableaux sont rejetés en mode strict",
+      "Une erreur de syntaxe 400",
+      "\"3\", en indexant le corps tableau de premier niveau",
+      "\"[object Object]\" depuis un corps objet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le mode strict accepte les tableaux comme corps de premier niveau. L'index 2 du tableau analysé est le nombre 3, envoyé sous sa forme texte.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "Que produit une chaîne JSON \"hello\" envoyée avec strict désactivé ?\n\n```\napp.use(express.json({ strict: false }));\napp.post(\"/s\", (req, res) => res.send(typeof req.body + \":\" + req.body));\n```",
+    "options": [
+      "Une erreur 400 due au mode strict, ici désactivé",
+      "Un objet enveloppant la chaîne",
+      "undefined car les chaînes ont besoin de urlencoded",
+      "\"string:hello\" comme corps primitif"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mettre strict à false lève la règle des conteneurs seulement, la chaîne primitive décodée devient donc req.body. Le gestionnaire en indique le type et le texte.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour le corps {\"a\":1,\"a\":2} ?\n\n```\napp.use(express.json());\napp.post(\"/dup\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "\"2\", le dernier doublon écrase",
+      "\"1\", le premier doublon l'emporte",
+      "Une erreur 400 de clé dupliquée",
+      "\"1,2\" valeurs combinées"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON.parse affecte les membres séquentiellement, le second a remplace donc le premier. Le gestionnaire lit la valeur survivante 2.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "Un POST envoie Content-Type application/json; charset=utf-8 avec le corps {\"a\":7}. Que vaut req.body.a ?\n\n```\napp.use(express.json());\napp.post(\"/c\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "undefined, car le charset bloque la correspondance",
+      "\"7\", analysé malgré le paramètre charset",
+      "Une erreur 415 unsupported media type",
+      "\"application/json\" comme corps"
+    ],
+    "correctIndex": 1,
+    "explanation": "La correspondance de type média ignore les paramètres tels que charset. Le corps est donc analysé et a vaut 7.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers",
+      "request"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "Que répond GET /circ lorsque le gestionnaire envoie un objet circulaire ?\n\n```\napp.get(\"/circ\", (req, res) => { const o = {}; o.self = o; res.json(o); });\napp.use((err, req, res, next) => res.status(500).send(\"json failed\"));\n```",
+    "options": [
+      "200 avec la clé self supprimée",
+      "Un corps JSON tronqué avec le cycle coupé",
+      "500 json failed, levé par stringify et intercepté comme erreur",
+      "Le plantage du processus sans réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON.stringify lève une erreur sur les structures circulaires, et la levée synchrone atteint le middleware d'erreur. Le gestionnaire répond 500 json failed.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "Quel corps GET /me renvoie-t-il pour cet objet avec toJSON ?\n\n```\napp.get(\"/me\", (req, res) => res.json({ name: \"Ada\", toJSON() { return { display: this.name }; } }));\n```",
+    "options": [
+      "{\"name\":\"Ada\"} en ignorant toJSON",
+      "Un objet vide",
+      "Un 500 car les fonctions ne peuvent pas être sérialisées",
+      "{\"display\":\"Ada\"} depuis le résultat de toJSON personnalisé"
+    ],
+    "correctIndex": 3,
+    "explanation": "res.json utilise JSON.stringify, qui appelle toJSON lorsqu'il est présent. Le corps sérialisé ne contient donc que le champ display.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "Un corps JSON arrive précédé d'un BOM UTF-8. Que renvoie ce gestionnaire ?\n\n```\napp.use(express.json());\napp.post(\"/bom\", (req, res) => res.send(String(req.body.ok)));\n```",
+    "options": [
+      "\"true\", car l'analyseur retire d'abord le BOM",
+      "400 malformed JSON à cause du BOM",
+      "undefined car les corps avec BOM sautent l'analyse",
+      "Le caractère BOM comme corps"
+    ],
+    "correctIndex": 0,
+    "explanation": "body-parser retire un BOM initial avant d'appeler JSON.parse. Le champ ok est donc lu normalement comme true.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "Que produit ici un corps JSON entouré d'espaces ?\n\n```\napp.use(express.json());\napp.post(\"/w\", (req, res) => res.send(String(req.body.a)));\n```",
+    "options": [
+      "Une erreur 400 pour le remplissage",
+      "La valeur a analysée, car JSON autorise les espaces autour",
+      "undefined car le remplissage bloque l'analyse",
+      "Le remplissage copié dans un champ chaîne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les espaces insignifiants autour du document sont du JSON valide. L'analyseur accepte le corps rempli et a garde sa valeur habituelle.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour un corps envoyé {\"note\":null} ?\n\n```\napp.use(express.json());\napp.post(\"/n\", (req, res) => res.send(String(req.body.note) + \":\" + (req.body.note === null)));\n```",
+    "options": [
+      "\"undefined:false\", car les membres null sont supprimés",
+      "\"object:true\" pour les null analysés",
+      "\"null:true\", en préservant le null explicite",
+      "Un 400 car null est un JSON invalide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les membres JSON null survivent à l'analyse avec la valeur null. La conversion en chaîne affiche null et la branche d'égalité stricte renvoie true.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": "Comment le corps de GET /flat est-il formaté avec json spaces à 0 ?\n\n```\napp.set(\"json spaces\", 0);\napp.get(\"/flat\", (req, res) => res.json({ a: 1, b: 2 }));\n```",
+    "options": [
+      "Mis en forme sur plusieurs lignes",
+      "Enveloppé comme un appel de rappel enrichi",
+      "Envoyé avec un échappement HTML sur chaque clé",
+      "Compact sur une ligne, sans indentation ajoutée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une valeur json spaces de 0 désactive l'indentation lisible dans stringify. La charge est donc émise de façon compacte sur une seule ligne.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "json",
+      "response",
+      "app"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour un corps de formulaire a[b]=c avec l'analyse plate ?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body[\"a[b]\"] || \"missing\"));\n```",
+    "options": [
+      "\"c\", conservé sous la clé plate littérale a[b]",
+      "\"missing\", car les crochets ne forment jamais de clés",
+      "Un objet affiché comme [object Object]",
+      "Un 400 à cause de la clé entre crochets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode querystring n'interprète pas les crochets, si bien que le nom soumis complet est la clé. La lecture littérale de cette clé renvoie la valeur c.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "Que renvoie POST user[addr][city]=Oslo avec l'analyse étendue ?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(req.body.user.addr.city));\n```",
+    "options": [
+      "undefined, car les formulaires sont toujours plats",
+      "\"Oslo\", imbriqué sur trois niveaux par les crochets",
+      "Le résultat d'une recherche de clé plate à la place",
+      "Le corps entier sérialisé"
+    ],
+    "correctIndex": 1,
+    "explanation": "qs construit des objets imbriqués à partir de chaque paire de crochets. La feuille city est donc accessible à body.user.addr.city.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "Que renvoie POST a[0]=x&a[1]=y depuis le tableau joint ?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(req.body.a.join(\"-\")));\n```",
+    "options": [
+      "\"x\" en ne gardant que l'indice 0",
+      "Une erreur, car a est un objet ici",
+      "\"x-y\" depuis les deux valeurs indexées",
+      "Deux clés plates jointes incorrectement par le gestionnaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les crochets numériques produisent un vrai tableau sous a. La jonction de ses deux entrées donne x-y.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "Que renvoie POST name=John+Doe depuis le champ décodé ?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body.name));\n```",
+    "options": [
+      "\"John+Doe\" avec le plus conservé",
+      "\"JohnDoe\" avec le plus retiré",
+      "Un 400, car le plus est invalide dans les formulaires",
+      "\"John Doe\" avec le plus décodé en espace"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'encodage de formulaire utilise le plus pour les espaces, et l'analyseur l'inverse. Le gestionnaire envoie le nom avec un vrai espace entre les parties.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "Que renvoie POST city=Z%C3%BCrich avec le jeu de caractères par défaut ?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(req.body.city));\n```",
+    "options": [
+      "\"Zürich\" décodé comme texte UTF-8",
+      "\"ZC3BCrich\" avec les échappements laissés littéraux",
+      "Vide, car les octets non ASCII sont supprimés",
+      "Un 400 pour les échappements en pourcentage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le jeu de caractères utf-8 par défaut décode les octets en pourcentage dans le caractère u avec tréma visé. Le gestionnaire envoie donc Zürich.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "Un formulaire poste trois champs avec un parameterLimit de 2. Que répond le serveur ?\n\n```\napp.use(express.urlencoded({ extended: false, parameterLimit: 2 }));\napp.post(\"/f\", (req, res) => res.send(\"ok\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"form rejected\"));\n```",
+    "options": [
+      "200 ok avec le troisième champ supprimé",
+      "413 form rejected depuis l'erreur de limite",
+      "400 form rejected",
+      "Un blocage en attente de paramètres supplémentaires"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le dépassement de parameterLimit interrompt l'analyse avec une erreur de classe 413. Le gestionnaire d'erreurs répond form rejected avec ce statut.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "Que renvoie POST flag&x=1 depuis le contrôle de longueur de flag ?\n\n```\napp.use(express.urlencoded({ extended: false }));\napp.post(\"/f\", (req, res) => res.send(String(req.body.flag.length))); \n```",
+    "options": [
+      "\"undefined\" car flag n'a pas de valeur",
+      "Un TypeError car flag est absent",
+      "\"0\", la longueur de la chaîne vide",
+      "\"4\" en comptant les lettres de flag"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un champ sans valeur s'analyse en chaîne vide, dont la longueur est zéro. Le gestionnaire envoie donc 0 plutôt que d'échouer.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "Que renvoie un POST JSON lorsque seul l'analyseur urlencoded est enregistré ?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(String(req.body && req.body.a)));\n```",
+    "options": [
+      "Le champ a analysé depuis le JSON",
+      "Un 415 depuis l'analyseur urlencoded",
+      "La chaîne JSON brute",
+      "\"undefined\", car l'analyseur de formulaire ignore les corps JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'analyseur urlencoded ne correspond qu'à son propre type de média et laisse le JSON intact. Aucun corps analysé n'existe, si bien que la lecture protégée affiche undefined.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "Quel JSON renvoie POST items[][id]=1&items[][id]=2 avec l'analyse étendue ?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.json(req.body.items));\n```",
+    "options": [
+      "[{\"id\":\"1\"},{\"id\":\"2\"}] comme deux objets dans un tableau",
+      "{\"id\":\"2\"} en ne gardant que le dernier objet",
+      "[\"1\",\"2\"] avec les ids aplatis",
+      "Une clé plate items[][id]"
+    ],
+    "correctIndex": 0,
+    "explanation": "qs lit [] comme un nouvel élément de tableau pour chaque groupe. Les deux soumissions deviennent donc deux objets à un champ, dans l'ordre.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "Que renvoie POST a[b]=c avec Content-Type application/json à travers le seul analyseur urlencoded ?\n\n```\napp.use(express.urlencoded({ extended: true }));\napp.post(\"/f\", (req, res) => res.send(String(req.body && req.body.a)));\n```",
+    "options": [
+      "Un objet {b:\"c\"} sous a",
+      "\"undefined\", car le type de média ne correspond pas",
+      "La chaîne c au niveau supérieur",
+      "Un 400 d'erreur de syntaxe de crochets"
+    ],
+    "correctIndex": 1,
+    "explanation": "La correspondance du Content-Type conditionne l'analyseur avant toute logique de crochets. Un corps typé JSON est ignoré, si bien que la lecture protégée affiche undefined.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "urlencoded",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "Un fichier avatar me.png est posté en multipart. Que renvoie ce gestionnaire ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.originalname));\n```",
+    "options": [
+      "undefined, car single masque les noms de fichiers",
+      "Le nom de fichier généré par le serveur sur disque",
+      "\"me.png\", le nom d'origine fourni par le client",
+      "Une chaîne vide depuis le stockage en mémoire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avec le stockage en mémoire, les métadonnées du fichier enregistrent toujours originalname depuis les en-têtes de partie. Le gestionnaire renvoie donc me.png au client.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "Deux photos a.jpg et b.jpg sont postées dans le champ photos. Que renvoie ceci ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.array(\"photos\"), (req, res) => res.send(req.files.map((f) => f.originalname).join(\",\")));\n```",
+    "options": [
+      "\"a.jpg\" en ne gardant que le premier fichier",
+      "Un objet à clés affiché comme [object Object]",
+      "Une erreur, car array a besoin de fields()",
+      "\"a.jpg,b.jpg\" dans l'ordre de soumission"
+    ],
+    "correctIndex": 3,
+    "explanation": "array collecte chaque fichier du champ photos dans req.files dans l'ordre d'arrivée. Le mappage de originalname et la jonction donnent les deux noms.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "Un fichier de couverture front.png est posté avec l'upload fields. Que renvoie ceci ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.fields([{ name: \"avatar\" }, { name: \"cover\" }]), (req, res) => res.send(req.files.cover[0].originalname));\n```",
+    "options": [
+      "\"front.png\" depuis le groupe cover",
+      "undefined, car fields renvoie un tableau plat",
+      "Le nom du fichier avatar",
+      "Un 500 à cause des noms de champs mélangés"
+    ],
+    "correctIndex": 0,
+    "explanation": "fields groupe les fichiers sous leurs noms de champ, chaque groupe étant un tableau. L'entrée cover contient donc front.png à l'indice zéro.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "Un formulaire multipart ne poste que le champ texte title=Hello. Que renvoie ceci ?\n\n```\nconst upload = multer();\napp.post(\"/note\", upload.none(), (req, res) => res.send(req.body.title));\n```",
+    "options": [
+      "undefined, car none() désactive l'analyse",
+      "\"Hello\" depuis les champs texte analysés",
+      "Une erreur 400 de champ inattendu",
+      "La chaîne du corps multipart brut"
+    ],
+    "correctIndex": 1,
+    "explanation": "none() exécute l'analyse multipart pour les champs texte sans attendre de fichiers. Le champ title aboutit sur req.body et est renvoyé.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "Un PDF est posté vers un filtre images uniquement qui renvoie une erreur. Que répond le serveur ?\n\n```\nconst upload = multer({ fileFilter: (req, file, cb) => cb(new Error(\"images only\")) });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(\"accepted\"));\napp.use((err, req, res, next) => res.status(400).send(err.message));\n```",
+    "options": [
+      "200 accepted, car les filtres ne font que journaliser",
+      "Le fichier silencieusement ignoré avec accepted envoyé",
+      "400 images only depuis le gestionnaire d'erreurs",
+      "413 depuis l'erreur du filtre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Appeler le rappel fileFilter avec une erreur la transmet au-delà de la route. Le gestionnaire d'erreurs envoie donc 400 images only.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "error-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "Le filtre ignore un fichier texte avec cb(null, false). Que renvoie le gestionnaire ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage(), fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith(\"image/\")) });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file ? req.file.originalname : \"no file\"));\n```",
+    "options": [
+      "Le nom du fichier texte, car l'ignoration est indicative",
+      "Une erreur 400 depuis le filtre",
+      "Un corps 200 vide",
+      "\"no file\", car l'upload ignoré laisse req.file indéfini"
+    ],
+    "correctIndex": 3,
+    "explanation": "cb(null, false) écarte le fichier sans lever d'erreur, si bien que single laisse req.file à undefined. Le gestionnaire se replie alors sur le message no file.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "validation"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "Quel nom de fichier ce gestionnaire renvoie-t-il avec ce stockage sur disque ?\n\n```\nconst storage = multer.diskStorage({\n  destination: \"uploads\",\n  filename: (req, file, cb) => cb(null, \"fixed.png\"),\n});\nconst upload = multer({ storage });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.filename));\n```",
+    "options": [
+      "\"fixed.png\" généré par le rappel filename",
+      "Le nom d'origine du client, toujours",
+      "Un nom multer aléatoire ignorant les rappels",
+      "undefined, car les noms sur disque restent côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rappel filename choisit le nom stocké pour chaque upload. req.file.filename reflète donc la valeur fixed.png qu'il a fournie.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "Un fichier de trois octets abc est uploadé avec le stockage en mémoire. Que renvoie ceci ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"doc\"), (req, res) => res.send(String(req.file.size) + \":\" + req.file.buffer.toString()));\n```",
+    "options": [
+      "\"undefined:abc\" sans taille",
+      "\"3:abc\" depuis les métadonnées size et buffer",
+      "\"0:abc\" car la mémoire fixe size plus tard",
+      "Un 500, car buffer est indisponible"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le stockage en mémoire expose à la fois le nombre d'octets et le tampon de contenu. Le gestionnaire envoie donc 3:abc pour cet upload.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "Un client déclare image/png pour une partie dont les octets sont du texte brut. Que rapporte req.file.mimetype ?\n\n```\nconst upload = multer({ storage: multer.memoryStorage() });\napp.post(\"/u\", upload.single(\"avatar\"), (req, res) => res.send(req.file.mimetype));\n```",
+    "options": [
+      "text/plain reniflé depuis les octets réels",
+      "application/octet-stream normalisé par multer",
+      "\"image/png\" tel que déclaré par l'en-tête de partie du client",
+      "Une erreur, car déclaration et octets divergent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multer fait confiance au mimetype de partie déclaré plutôt que de renifler le contenu. Le gestionnaire reçoit donc image/png même si les octets sont du texte.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour un upload stocké sous dest uploads ?\n\n```\nconst upload = multer({ dest: \"uploads/\" });\napp.post(\"/u\", upload.single(\"doc\"), (req, res) => res.send(String(req.file.path.startsWith(\"uploads/\"))));\n```",
+    "options": [
+      "\"false\", car dest ne s'applique qu'aux réponses",
+      "Le répertoire temporaire du système à la place",
+      "Un 500, car dest a besoin d'un diskStorage explicite",
+      "\"true\", le chemin stocké commence par le répertoire dest"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le raccourci dest configure un stockage sur disque dans ce répertoire avec des noms générés. req.file.path commence donc par uploads/.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/multer.html",
+    "topics": [
+      "file-upload",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "Que renvoie GET /list?page=abc avec ce gestionnaire ?\n\n```\napp.get(\"/list\", query(\"page\").isInt(), (req, res) => {\n  const errors = validationResult(req);\n  if (!errors.isEmpty()) return res.status(400).send(\"bad page\");\n  res.send(\"listed\");\n});\n```",
+    "options": [
+      "400 bad page, car abc n'est pas une chaîne entière",
+      "\"listed\", car les valeurs de requête échappent à la validation",
+      "500 depuis la chaîne isInt",
+      "Une redirection vers la page 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le validateur de requête enregistre un échec pour la valeur page non entière. Le gestionnaire voit des erreurs non vides et répond 400 bad page.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "query"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "Que renvoie GET /u/not-a-uuid avec cette chaîne param ?\n\n```\napp.get(\"/u/:id\", param(\"id\").isUUID(), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"uuid ok\" : \"bad id\");\n});\n```",
+    "options": [
+      "\"uuid ok\", car les paramètres sont de confiance",
+      "\"bad id\", car la valeur n'est pas un UUID",
+      "404 depuis le routeur",
+      "Un 500, car param a besoin de body()"
+    ],
+    "correctIndex": 1,
+    "explanation": "param() cible le segment id capturé, qui échoue ici au contrôle UUID. Le gestionnaire branche donc vers la réponse bad id.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "params"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "Une requête arrive sans l'en-tête x-token. Que renvoie ceci ?\n\n```\napp.get(\"/h\", header(\"x-token\").notEmpty(), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"has token\" : \"no token\");\n});\n```",
+    "options": [
+      "\"has token\", car les en-têtes absents passent notEmpty",
+      "401 depuis express-validator lui-même",
+      "\"no token\", car l'en-tête absent est vide",
+      "Un blocage, car header() a besoin d'un analyseur"
+    ],
+    "correctIndex": 2,
+    "explanation": "header() valide contre les en-têtes de requête, et un x-token absent échoue à notEmpty. Le gestionnaire rapporte no token via la branche des erreurs.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "request"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "Un POST envoie {\"password\":\"secret\",\"confirm\":\"nope\"}. Que renvoie ceci ?\n\n```\napp.post(\"/pw\", body(\"confirm\").custom((value, { req }) => value === req.body.password), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"match\" : \"mismatch\");\n});\n```",
+    "options": [
+      "\"match\", car confirm existe comme champ",
+      "400 automatique depuis custom()",
+      "Un 500, car custom ne peut pas lire les champs voisins",
+      "\"mismatch\", car le contrôle personnalisé compare à password"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le validateur personnalisé reçoit les métadonnées de requête et compare confirm au champ password. Les valeurs différentes échouent, si bien que le gestionnaire envoie mismatch.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "Un POST n'envoie ni email ni phone. Que renvoie ceci ?\n\n```\napp.post(\"/contact\", oneOf([body(\"email\").isEmail(), body(\"phone\").isMobilePhone()]), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"contact ok\" : \"need contact\");\n});\n```",
+    "options": [
+      "\"need contact\", car aucune alternative ne passe",
+      "\"contact ok\", car oneOf passe à vide",
+      "Seule l'erreur email en 500",
+      "Une redirection, car oneOf saute le middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "oneOf exige qu'au moins une chaîne alternative passe. Avec les deux champs absents, chaque alternative échoue et le gestionnaire envoie need contact.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "Un POST envoie name \"  Ada  \" (avec des espaces). Que renvoie ceci ?\n\n```\napp.post(\"/n\", body(\"name\").trim().isLength({ min: 3 }), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? req.body.name : \"bad name\");\n});\n```",
+    "options": [
+      "\"bad name\", car la longueur brute inclut les espaces",
+      "\"Ada\", rogné avant validation et stockage sur req.body",
+      "La chaîne rembourrée non rognée",
+      "Un 500 depuis l'ordre de trim"
+    ],
+    "correctIndex": 1,
+    "explanation": "trim s'exécute en premier dans la chaîne, nettoyant la valeur avant le contrôle de longueur et modifiant req.body. Le gestionnaire envoie donc le Ada nettoyé.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "Que renvoie ce gestionnaire pour un age posté \"41\" sous forme de chaîne ?\n\n```\napp.post(\"/age\", body(\"age\").toInt(), (req, res) => res.send(typeof req.body.age + \":\" + req.body.age));\n```",
+    "options": [
+      "\"string:41\", car les sanitiseurs ne convertissent jamais",
+      "\"undefined:41\"",
+      "\"number:41\", converti par le sanitiseur toInt",
+      "Une erreur de validation, car toInt a besoin d'abord de isInt"
+    ],
+    "correctIndex": 2,
+    "explanation": "toInt est un sanitiseur qui réécrit le champ en nombre sur place. Le gestionnaire rapporte donc le type number avec la valeur 41.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "Un POST avec un corps JSON vide atteint cette chaîne facultative. Que renvoie ceci ?\n\n```\napp.post(\"/opt\", body(\"nickname\").optional().isLength({ min: 2 }), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"ok\" : \"bad nickname\");\n});\n```",
+    "options": [
+      "\"bad nickname\", car l'absence échoue à isLength",
+      "400 depuis la chaîne elle-même",
+      "Un 500, car nickname est undefined",
+      "\"ok\", car optional saute la chaîne pour les champs absents"
+    ],
+    "correctIndex": 3,
+    "explanation": "optional court-circuite les étapes restantes lorsque le champ est undefined. Aucune erreur n'est enregistrée, si bien que le gestionnaire envoie ok.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation",
+      "json"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "Un POST envoie {\"email\":\"nope\",\"age\":\"x\"}. Quel nombre renvoie ceci ?\n\n```\napp.post(\"/v\", body(\"email\").isEmail(), body(\"age\").isInt(), (req, res) => {\n  res.send(String(validationResult(req).array().length));\n});\n```",
+    "options": [
+      "\"2\", une erreur par chaîne en échec",
+      "\"1\", arrêt au premier échec",
+      "\"0\", car les tableaux collectent les succès",
+      "Un 500, car deux chaînes entrent en conflit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque chaîne enregistre son propre échec sauf intervention de bail. Avec les deux champs invalides, le tableau d'erreurs a une longueur de deux.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "Un POST envoie {\"age\":\"12\"} avec ce schéma. Que renvoie le gestionnaire ?\n\n```\nconst schema = { age: { isInt: { options: { min: 18 } } } };\napp.post(\"/s\", checkSchema(schema), (req, res) => {\n  res.send(validationResult(req).isEmpty() ? \"adult\" : \"underage\");\n});\n```",
+    "options": [
+      "\"adult\", car les options du schéma sont indicatives",
+      "\"underage\", car 12 viole la règle min 18",
+      "Un 500, car checkSchema a besoin d'une base de données",
+      "\"12\" renvoyant le champ brut en écho"
+    ],
+    "correctIndex": 1,
+    "explanation": "checkSchema compile la règle déclarative en une chaîne, et 12 échoue au minimum. Le gestionnaire prend donc la branche underage.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "Que renvoie GET /c pour typeof req.cookies sans cookie-parser ?\n\n```\napp.get(\"/c\", (req, res) => res.send(typeof req.cookies));\n```",
+    "options": [
+      "\"object\" analysé par le cœur d'Express",
+      "\"string\" avec l'en-tête brut",
+      "\"undefined\", car aucun middleware analyseur n'a tourné",
+      "Un 500, car les cookies ont besoin d'un secret"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express n'analyse pas lui-même les cookies, si bien que la propriété reste indéfinie. Seul cookie-parser peuple req.cookies comme un objet.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "Quel Max-Age apparaît lorsque maxAge vaut 60000 millisecondes ?\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"theme\", \"dark\", { maxAge: 60000 }); res.send(\"set\"); });\n```",
+    "options": [
+      "Max-Age=60000 traité comme des secondes",
+      "Aucun Max-Age, seulement Expires",
+      "En-tête mal formé rejeté par Express",
+      "Max-Age=60, converti depuis les millisecondes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express interprète maxAge en millisecondes et émet Max-Age en secondes. Soixante mille millisecondes deviennent donc Max-Age=60.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "Une route de déconnexion appelle clearCookie(\"sid\", { path: \"/\" }) pour un cookie défini avec path \"/app\". Que se passe-t-il dans le navigateur ?\n\n```\n// login earlier: res.cookie(\"sid\", \"x\", { path: \"/app\" });\napp.post(\"/logout\", (req, res) => { res.clearCookie(\"sid\", { path: \"/\" }); res.send(\"bye\"); });\n```",
+    "options": [
+      "Un autre cookie de chemin racine expire, et le sid de /app survit",
+      "Le cookie /app est supprimé",
+      "Les deux cookies sont supprimés par le seul nom",
+      "Express fusionne les chemins et supprime les deux"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les cookies sont indexés par nom plus chemin et domaine. Effacer le chemin / ne correspond pas au cookie /app stocké, si bien que l'original reste dans le navigateur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "Que renvoie GET /c après que ce cookie a fait un aller-retour dans le navigateur ?\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"label\", \"a b;c\"); res.send(\"set\"); });\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => res.send(req.cookies.label));\n```",
+    "options": [
+      "\"a\" tronqué à l'espace",
+      "\"a b;c\" décodé de retour au texte d'origine",
+      "La forme encodée en pourcentage sur le fil",
+      "undefined, car les points-virgules cassent l'analyse"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.cookie encode la valeur en pourcentage pour l'en-tête et cookie-parser la décode au retour. Le gestionnaire voit donc le texte d'origine a b;c.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "Une requête porte Cookie: theme=dark; lang=en. Que renvoie ceci ?\n\n```\napp.use(cookieParser());\napp.get(\"/c\", (req, res) => res.send(req.cookies.lang));\n```",
+    "options": [
+      "\"dark\", le premier cookie",
+      "undefined, car un seul cookie s'analyse",
+      "\"en\", lu depuis l'objet cookies analysé",
+      "La chaîne d'en-tête brute"
+    ],
+    "correctIndex": 2,
+    "explanation": "cookie-parser divise l'en-tête en un objet par nom de cookie. L'entrée lang vaut donc en indépendamment de theme.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "Un navigateur suit un lien depuis un autre site vers GET /home. Quels cookies arrivent lorsque sid vaut SameSite=Strict ?\n\n```\nres.cookie(\"sid\", \"x\", { sameSite: \"strict\" });\n```",
+    "options": [
+      "Les cookies Strict sont envoyés lors des navigations GET de premier niveau",
+      "Strict se comporte comme Lax et l'envoie",
+      "La requête échoue avant l'examen des cookies",
+      "Le sid strict est retenu lors de cette navigation intersite"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strict retient les cookies lors des requêtes intersites, même pour les GET de premier niveau. La requête d'arrivée ne porte donc aucun cookie sid.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "Quels drapeaux apparaissent dans Set-Cookie pour ce cookie renforcé en HTTPS ?\n\n```\napp.get(\"/set\", (req, res) => { res.cookie(\"sid\", \"x\", { httpOnly: true, secure: true, sameSite: \"lax\" }); res.send(\"set\"); });\n```",
+    "options": [
+      "Les attributs HttpOnly, Secure et SameSite=Lax",
+      "Seulement le nom et la valeur",
+      "Expires, car secure implique une persistance",
+      "Domain=.example pour élargir la portée"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque option correspond à son attribut dans l'en-tête Set-Cookie. La réponse porte donc HttpOnly, Secure et SameSite=Lax ensemble.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "security"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "Le cookie ci-dessous est défini un lundi. Quand est-il encore envoyé après le redémarrage du navigateur ?\n\n```\nres.cookie(\"theme\", \"dark\", { maxAge: 7 * 24 * 60 * 60 * 1000 });\n```",
+    "options": [
+      "Jamais ; les cookies meurent avec la session du navigateur",
+      "Jusqu'à sept jours, comme un cookie persistant",
+      "Seulement tant que l'onglet qui l'a défini reste ouvert",
+      "Jusqu'au redémarrage du serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un maxAge d'une semaine en fait un cookie persistant stocké par le navigateur. Il survit aux redémarrages jusqu'au passage de l'instant d'expiration.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "response",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "Une réponse en HTTP clair définit ce cookie. Que fait un navigateur moderne ?\n\n```\nres.cookie(\"__Host-sid\", \"x\", { path: \"/\" });\n```",
+    "options": [
+      "Le stocke, car le préfixe est cosmétique",
+      "Le stocke mais le renomme en sid",
+      "Le rejette, car __Host- exige Secure",
+      "Le rétrograde en cookie de session"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le contrat __Host- exige Secure, Path=/ et aucun Domain. L'absence de Secure en HTTP amène le navigateur à refuser entièrement le cookie.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "Un cookie utilisateur signé valide arrive avec le secret de l'analyseur configuré. Que renvoie ceci ?\n\n```\napp.use(cookieParser(\"s3cret\"));\napp.get(\"/me\", (req, res) => res.send(String(req.signedCookies.user)));\n```",
+    "options": [
+      "undefined, car les cookies signés ont besoin de sessions",
+      "false, car la vérification échoue toujours après signature",
+      "La chaîne de signature brute",
+      "La valeur utilisateur vérifiée depuis req.signedCookies"
+    ],
+    "correctIndex": 3,
+    "explanation": "Avec le même secret, cookie-parser vérifie la signature et expose la valeur de confiance dans signedCookies. Le gestionnaire envoie cette valeur utilisateur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cookie-parser.html",
+    "topics": [
+      "cookies",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "Quel fichier est rendu pour cet appel lorsque view engine vaut pug ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.set(\"views\", \"/srv/views\");\napp.get(\"/admin\", (req, res) => res.render(\"users/list\"));\n```",
+    "options": [
+      "/srv/views/users/list.pug en préservant le sous-répertoire",
+      "/srv/views/list.pug à la racine",
+      "Une route nommée users/list",
+      "Aucun fichier, car les barres obliques exigent un encodage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de vue conservent leurs sous-répertoires relatifs sous la racine views. users/list se résout donc en /srv/views/users/list.pug.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "Aucun réglage de moteur de vue n'existe. Que se passe-t-il sur res.render(\"index\") ?\n\n```\napp.get(\"/\", (req, res, next) => res.render(\"index\", {}, (err) => next(err)));\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "index.json est rendu comme HTML",
+      "500 avec un message de moteur par défaut absent depuis l'erreur du rappel",
+      "Un 404 pour le module de moteur absent",
+      "Une page 200 vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un nom sans extension et sans moteur par défaut ne peut pas déterminer comment rendre. Le rappel reçoit cette erreur et le gestionnaire la transmet.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "Les deux répertoires views contiennent home.pug. Quel fichier sert GET / ?\n\n```\napp.set(\"views\", [\"/srv/a\", \"/srv/b\"]);\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "/srv/b/home.pug, car les répertoires ultérieurs l'emportent",
+      "Les deux rendus et concaténés",
+      "/srv/a/home.pug, car les répertoires sont cherchés dans l'ordre du tableau",
+      "Une erreur au démarrage pour noms de vue dupliqués"
+    ],
+    "correctIndex": 2,
+    "explanation": "La recherche parcourt le tableau views depuis la première entrée et s'arrête au premier résultat. Le modèle du répertoire a masque donc celui de b.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "Quel statut et quel corps GET /card envoie-t-il avec la forme de rendu par rappel ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/card\", (req, res) => {\n  res.render(\"card\", { title: \"Hi\" }, (err, html) => res.status(201).send(html));\n});\n```",
+    "options": [
+      "200, car render ignore le statut manuel",
+      "Un 200 automatique plus un second corps 201",
+      "500, car les rappels ne peuvent pas fixer le statut",
+      "201 avec le HTML de la carte rendue envoyé par le rappel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fournir un rappel transfère la responsabilité de l'envoi au code applicatif. Le gestionnaire fixe lui-même 201 et envoie la chaîne HTML reçue.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "La forme par rappel reçoit une erreur pour un modèle absent. Que renvoie ce gestionnaire ?\n\n```\napp.get(\"/gone\", (req, res) => {\n  res.render(\"missing\", {}, (err, html) => {\n    if (err) return res.status(500).send(\"template missing\");\n    res.send(html);\n  });\n});\n```",
+    "options": [
+      "500 template missing depuis la branche du rappel",
+      "Une page 200 vierge",
+      "La page d'erreur par défaut d'Express",
+      "404 automatique depuis render"
+    ],
+    "correctIndex": 0,
+    "explanation": "Avec un rappel, les échecs de recherche arrivent sous forme de err au lieu d'une réponse automatique. La branche envoie son propre message 500 template missing.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "Le fichier de mise en page indique que html/body contient block content, et index.pug l'étend avec p Hello. Que renvoie GET / ?\n\n```\n// views/index.pug: extends layout  /  block content  /    p Hello\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "Seule la ligne littérale p Hello sans balisage",
+      "Une page HTML complète avec Hello dans le bloc body de la mise en page",
+      "Un 500, car Express n'a aucun concept de mise en page",
+      "Le fichier de mise en page seul sans le contenu du bloc"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'héritage est géré par le moteur Pug : index remplit le bloc de la mise en page. Express rend index et le client reçoit la page complète composée.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "Le processus est lancé depuis /srv alors que views est réglé relativement à views. Quel répertoire est cherché ?\n\n```\napp.set(\"views\", \"views\");\napp.set(\"view engine\", \"pug\");\n```",
+    "options": [
+      "Le répertoire du fichier d'entrée",
+      "node_modules/views",
+      "/srv/views, résolu par rapport au répertoire de travail",
+      "Aucun répertoire, car des views relatives sont invalides"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs relatives de views se résolvent depuis process.cwd() à l'exécution. Un lancement dans /srv cherche donc les modèles dans /srv/views.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "Le modèle index.pug contient h1= title. Que montre GET / ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\", { title: \"Welcome\" }));\n```",
+    "options": [
+      "Un titre vide, car render abandonne les options",
+      "Le texte littéral = title",
+      "Un 500 sauf si title figure aussi dans app.locals",
+      "Welcome dans le h1 depuis les locaux de rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options passées à res.render deviennent des locaux de modèle. Le moteur substitue title dans le titre, ce qui donne Welcome.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "locals"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "Un client demande /page?view=../secret. Quel est le problème de sécurité de ce gestionnaire ?\n\n```\napp.get(\"/page\", (req, res) => res.render(req.query.view));\n```",
+    "options": [
+      "Le nom traversant se résout hors du répertoire views, laissant les clients choisir des modèles involontaires",
+      "Aucun ; Express retire tous les segments de points des noms de vue",
+      "Les vues de requête rendent toujours du JSON au lieu de modèles",
+      "Le gestionnaire échoue en 500 en sécurité sur toute entrée"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de vue sont joints comme des chemins, si bien que les fragments ../ remontent hors de la racine views. Accepter une entrée brute de requête laisse des tiers rendre des fichiers que l'application n'a jamais voulu exposer.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "security",
+      "query"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "Quel Content-Type le client observe-t-il pour un GET / réussi ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "application/json avec un corps HTML",
+      "text/html; charset=utf-8 avec la page rendue",
+      "Aucun en-tête Content-Type",
+      "text/plain, car les modèles sont du texte de balisage"
+    ],
+    "correctIndex": 1,
+    "explanation": "res.render traite sa sortie comme un document HTML et fixe le type correspondant. Les clients reçoivent donc text/html; charset=utf-8.",
+    "docUrl": "https://expressjs.com/en/guide/using-template-engines.html",
+    "topics": [
+      "views",
+      "response"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "Que rend GET / avec ce moteur enregistré ?\n\n```\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, \"tmpl:\" + opts.title));\napp.set(\"view engine\", \"tmpl\");\napp.get(\"/\", (req, res) => res.render(\"home\", { title: \"News\" }));\n```",
+    "options": [
+      "Une erreur require pour le package tmpl absent",
+      "Le contenu du fichier home.tmpl non traité",
+      "\"tmpl:News\" produit par le moteur personnalisé",
+      "Un corps vide, car les moteurs ont besoin d'Express 4"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'enregistrement associe l'extension tmpl à la fonction fournie. Le moteur reçoit les locaux de rendu et sa chaîne de rappel devient la réponse.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "Un module exportant .__express est enregistré pour .up. À travers quoi page.up est-il rendu ?\n\n```\nconst upEngine = { __express: (file, opts, cb) => cb(null, \"UP:\" + opts.word) };\napp.engine(\"up\", upEngine.__express);\napp.set(\"view engine\", \"up\");\napp.get(\"/\", (req, res) => res.render(\"page\", { word: \"hi\" }));\n```",
+    "options": [
+      "Express ignore les propriétés __express",
+      "Un repli vers le rendu texte",
+      "Une erreur au démarrage pour les moteurs objets",
+      "La fonction __express, envoyant UP:hi"
+    ],
+    "correctIndex": 3,
+    "explanation": "La propriété __express contient l'implémentation appelable du moteur. Son enregistrement pour l'extension up achemine le rendu de page.up à travers elle.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "Le package pug est installé mais app.engine n'a jamais été appelé. Qu'est-ce qui rend index.pug ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "Le moteur pug, chargé en requérant le package pug",
+      "Rien jusqu'à un enregistrement",
+      "Une copie brute du source du modèle",
+      "Du JSON construit depuis le fichier modèle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Express résout les moteurs non enregistrés en requérant un module nommé pour l'extension. Le package pug installé fournit __express pour le rendu.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "Le moteur lit le contenu hi et le met en majuscules dans son rappel. Que renvoie GET / ?\n\n```\napp.engine(\"up\", (file, opts, cb) => fs.readFile(file, \"utf8\", (e, data) => cb(e, data.toUpperCase())));\napp.set(\"view engine\", \"up\");\napp.get(\"/\", (req, res) => res.render(\"note\"));\n```",
+    "options": [
+      "\"hi\", car les moteurs ne peuvent pas transformer la sortie",
+      "\"HI\" depuis la chaîne transformée du rappel",
+      "Un 500, car un travail supplémentaire dans le rappel est invalide",
+      "Une sortie vide, car les lectures sont asynchrones"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le moteur contrôle l'assemblage de la sortie, transformations comprises, avant le rappel. Express envoie la chaîne HI du rappel comme corps de page.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "Qu'est-ce qui rend page.hbs lorsque hbs est enregistré sur un adaptateur handlebars ?\n\n```\napp.engine(\"hbs\", hbsEngine);\napp.get(\"/\", (req, res) => res.render(\"page.hbs\", { name: \"Ada\" }));\n```",
+    "options": [
+      "Le moteur pug par défaut s'il a été configuré ailleurs plus tôt",
+      "Une erreur require, car les extensions ne peuvent pas être explicites",
+      "Le moteur hbs enregistré sélectionné par l'extension .hbs",
+      "Le contenu statique du fichier page.hbs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une extension explicite dans le nom de vue sélectionne le moteur enregistré pour elle. Le rendu passe donc par l'adaptateur hbs avec le local Ada.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "Que le moteur observe-t-il dans options.settings pour ce rendu ?\n\n```\napp.set(\"view engine\", \"tmpl\");\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, opts.settings[\"view engine\"]));\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "undefined, car les réglages restent sur l'app",
+      "Le chemin de route /",
+      "Une erreur à l'accès aux settings",
+      "\"tmpl\" lu depuis l'objet settings injecté"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express fusionne les réglages applicatifs dans les options du moteur sous settings. Le moteur peut donc relire view engine comme tmpl.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "Aucun package xyz n'existe et aucun moteur n'est enregistré. Que répond GET / ?\n\n```\napp.get(\"/\", (req, res, next) => res.render(\"page.xyz\", {}, (err) => next(err)));\napp.use((err, req, res, next) => res.status(500).send(\"engine missing\"));\n```",
+    "options": [
+      "500 engine missing après que l'échec require atteint le rappel",
+      "Le modèle rendu comme texte brut",
+      "200 avec le contenu brut du fichier",
+      "404 pour l'extension inconnue"
+    ],
+    "correctIndex": 0,
+    "explanation": "La résolution du moteur tente de requérir un module xyz et échoue. Le rappel reçoit cette erreur, le gestionnaire la transmet, et le middleware d'erreurs répond.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "Un moteur termine son travail avec setTimeout avant de rappeler. Que reçoit le client ?\n\n```\napp.engine(\"slow\", (file, opts, cb) => setTimeout(() => cb(null, \"slow done\"), 20));\napp.set(\"view engine\", \"slow\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "Une réponse vide immédiate",
+      "\"slow done\" dès que le rappel se déclenche",
+      "Un 500, car les moteurs doivent être synchrones",
+      "Le chemin du fichier modèle comme corps"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les moteurs peuvent terminer de façon asynchrone tant qu'ils rappellent éventuellement. Express attend le rappel et envoie slow done à son arrivée.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "En production avec la mise en cache des vues activée, quel drapeau de cache ce moteur reçoit-il ?\n\n```\nprocess.env.NODE_ENV = \"production\";\napp.engine(\"tmpl\", (file, opts, cb) => cb(null, String(opts.cache)));\napp.set(\"view engine\", \"tmpl\");\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"undefined\" car le cache reste sur Express",
+      "\"false\" jusqu'à l'arrivée d'une seconde requête",
+      "\"true\", signalant que les modèles compilés peuvent être réutilisés",
+      "Un 500, car le cache exige une adhésion du moteur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La production active par défaut la mise en cache des vues dans Express, ce qui se reflète dans les options du moteur. Le rappel rapporte donc true pour ce rendu.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views",
+      "performance"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "Un adaptateur ejs depuis consolidate est enregistré pour .ejs. Qu'est-ce qui rend GET / ?\n\n```\nimport consolidate from \"consolidate\";\napp.engine(\"ejs\", consolidate.ejs);\napp.set(\"view engine\", \"ejs\");\napp.get(\"/\", (req, res) => res.render(\"index\", { name: \"Ada\" }));\n```",
+    "options": [
+      "Une erreur require, car consolidate n'est pas pug",
+      "Du JSON, car consolidate sérialise les locaux",
+      "Une page vide, car les adaptateurs ont besoin d'envois manuels",
+      "Le modèle EJS rendu à travers l'adaptateur consolidé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Consolidate fournit une fonction uniforme compatible __express pour EJS. Son enregistrement permet à Express de rendre index.ejs avec les locaux fournis.",
+    "docUrl": "https://expressjs.com/en/advanced/developing-template-engines.html",
+    "topics": [
+      "template-engines",
+      "views"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "Le modèle home.pug contient p= site. Que montre GET / ?\n\n```\napp.set(\"view engine\", \"pug\");\napp.locals.site = \"Docs\";\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"Docs\" fusionné depuis app.locals",
+      "Un paragraphe vide",
+      "Un 500 pour l'option de rendu absente",
+      "Le texte littéral = site"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les locaux applicatifs sont fusionnés dans chaque rendu par défaut. Le modèle reçoit donc site comme Docs sans intervention du gestionnaire.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "Le modèle contient span= role. L'en-tête de requête x-role: editor arrive. Que s'affiche ?\n\n```\napp.use((req, res, next) => { res.locals.role = req.get(\"x-role\"); next(); });\napp.get(\"/\", (req, res) => res.render(\"badge\"));\n```",
+    "options": [
+      "Vide, car le middleware ne peut pas fixer de locaux",
+      "\"editor\" copié dans res.locals avant la route",
+      "La ligne d'en-tête brute",
+      "Un 500, car role n'est pas une option de rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le middleware copie l'en-tête sur les locaux de réponse avant le rendu du gestionnaire. Le modèle affiche donc editor.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "Le modèle affiche title. Les trois couches fixent des valeurs différentes. Laquelle s'affiche ?\n\n```\napp.locals.title = \"App\";\napp.use((req, res, next) => { res.locals.title = \"Response\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { title: \"Render\" }));\n```",
+    "options": [
+      "\"App\" depuis la couche la plus basse",
+      "\"Response\" parce que le middleware s'exécute en dernier",
+      "\"Render\" depuis les options de rendu explicites gagnant la fusion",
+      "Les trois concaténées"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'ordre de fusion place les options de rendu au-dessus de res.locals au-dessus d'app.locals. La valeur explicite Render l'emporte donc pour title.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "Le modèle affiche theme. Le middleware fixe light et les options de rendu fixent dark. Que s'affiche ?\n\n```\napp.use((req, res, next) => { res.locals.theme = \"light\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { theme: \"dark\" }));\n```",
+    "options": [
+      "\"light\", car res.locals écrase les options de rendu",
+      "Une valeur vide issue du conflit",
+      "Une erreur 500 de local dupliqué",
+      "\"dark\", car les options de rendu fusionnent en dernier"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options de rendu explicites siègent au sommet de la pile de fusion. Leur valeur theme remplace celle des locaux de réponse pour ce rendu.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "Deux requêtes GET /count séquentielles arrivent. Que montre la seconde ?\n\n```\napp.use((req, res, next) => { res.locals.n = (res.locals.n || 0) + 1; next(); });\napp.get(\"/count\", (req, res) => res.send(String(res.locals.n)));\n```",
+    "options": [
+      "\"1\", car res.locals est recréé par requête",
+      "\"2\", accumulé entre requêtes",
+      "undefined à la seconde requête",
+      "Un 500 depuis des locaux partagés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les locaux de réponse ne persistent pas entre requêtes. Le middleware part chaque fois d'un objet neuf, si bien que le compteur calcule toujours 1.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "Un premier GET /rename fixe site à New. Que montre le prochain GET / dans le modèle ?\n\n```\napp.locals.site = \"Old\";\napp.get(\"/rename\", (req, res) => { app.locals.site = \"New\"; res.send(\"renamed\"); });\napp.get(\"/\", (req, res) => res.render(\"home\"));\n```",
+    "options": [
+      "\"Old\" gelé au démarrage",
+      "\"New\" car app.locals est l'objet partagé vivant",
+      "Vide, car les mutations cassent le rendu",
+      "Un 403, car les gestionnaires ne peuvent pas écrire app.locals"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le gestionnaire modifie l'objet partagé app.locals, et les rendus ultérieurs fusionnent son contenu courant. Le modèle home affiche donc New.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "app",
+      "views"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "Le modèle contient p= shout(word). Que montre GET / ?\n\n```\napp.locals.shout = (s) => s.toUpperCase();\napp.set(\"view engine\", \"pug\");\napp.get(\"/\", (req, res) => res.render(\"yell\", { word: \"hey\" }));\n```",
+    "options": [
+      "Un 500, car les fonctions ne peuvent pas être des locaux",
+      "Le texte source littéral de la fonction",
+      "\"HEY\" depuis l'appel de l'assistant app.locals",
+      "Un paragraphe vide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les locaux peuvent porter des fonctions, et les modèles les reçoivent comme toute autre valeur. L'appel de shout avec hey produit HEY dans la sortie.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "app"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "Le modèle affiche late. Que montre GET /a avec des locaux fixés après la route ?\n\n```\napp.get(\"/a\", (req, res) => res.render(\"page\"));\napp.use((req, res, next) => { res.locals.late = \"too late\"; next(); });\n```",
+    "options": [
+      "\"too late\", car l'ordre des middlewares est flexible",
+      "\"page\" comme nom de modèle affiché",
+      "Une redirection vers le middleware",
+      "Vide ou erreur du moteur, car le rendu a déjà eu lieu avant le middleware"
+    ],
+    "correctIndex": 3,
+    "explanation": "La route rend et termine la réponse avant que le middleware ultérieur puisse s'exécuter. Son local tardif n'atteint donc jamais ce modèle.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "middleware",
+      "views"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "Le middleware fixe res.locals.theme à dark. Quel corps GET /api envoie-t-il ?\n\n```\napp.use((req, res, next) => { res.locals.theme = \"dark\"; next(); });\napp.get(\"/api\", (req, res) => res.send(\"plain\"));\n```",
+    "options": [
+      "\"plain\" seulement, les locaux n'affectent pas le texte de res.send",
+      "{\"theme\":\"dark\"} ajouté automatiquement",
+      "La valeur theme à la place de plain",
+      "Un 500, car les locaux ont besoin d'une vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "res.send contourne le pipeline de modèles auquel les locaux existent. Le corps est exactement la chaîne plain bien que theme soit stocké.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "response"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "Le modèle affiche theme et user. Les options de rendu ne fournissent que user. Que s'affiche d'autre ?\n\n```\napp.use((req, res, next) => { res.locals.theme = \"dark\"; next(); });\napp.get(\"/\", (req, res) => res.render(\"page\", { user: \"Ada\" }));\n```",
+    "options": [
+      "Des erreurs theme, car les options de rendu remplacent tous les locaux",
+      "\"dark\" hérité de res.locals aux côtés d'Ada depuis les options",
+      "Seul Ada, theme effacé par la fusion",
+      "Une chaîne JSON fusionnée affichée brute"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les couches fusionnent plutôt qu'elles ne remplacent, si bien que les locaux de réponse persistent sous les options de rendu. Le modèle voit à la fois theme dark et user Ada.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "locals",
+      "views",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "Quel Cache-Control GET /app.css porte-t-il avec un maxAge d'une heure ?\n\n```\napp.use(express.static(\"public\", { maxAge: 3600000 }));\n```",
+    "options": [
+      "max-age=3600000 secondes",
+      "Aucun Cache-Control",
+      "max-age=3600 converti depuis les millisecondes",
+      "max-age=60 pour une minute"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option est en millisecondes tandis que la directive est en secondes. Une heure apparaît donc sous forme de max-age=3600 sur la réponse.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "performance"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "Un bundle hashé app-9f2.js est servi avec un cache immutable fixé via setHeaders. Que contient son Cache-Control ?\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"Cache-Control\", \"public, max-age=31536000, immutable\") }));\n```",
+    "options": [
+      "max-age=0 exigeant une revalidation",
+      "no-store",
+      "Seul un ETag et aucune directive",
+      "public, max-age=31536000, immutable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le crochet écrit la politique immutable durable visée pour les fichiers empreints. Les clients peuvent garder ce bundle caché par URL sans revalidation.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "Un GET répété envoie If-Modified-Since égal au Last-Modified du fichier. Quel statut revient ?\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "304 Not Modified sans corps",
+      "200 avec le fichier complet à nouveau",
+      "404, car les en-têtes conditionnels ont besoin de routes",
+      "412 Precondition Failed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le validateur correspond à l'heure de modification stockée, prouvant la copie du client à jour. La réponse statique renvoie donc un 304 sans corps.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "request",
+      "performance"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "Un asset de rapport propre à l'utilisateur reçoit un cache private via setHeaders. Quelle directive est envoyée ?\n\n```\napp.use(\"/reports\", express.static(\"private-reports\", { setHeaders: (res) => res.set(\"Cache-Control\", \"private, no-cache\") }));\n```",
+    "options": [
+      "public, max-age=31536000 pour les caches partagés",
+      "private, no-cache, limitant le stockage au navigateur avec revalidation",
+      "immutable pendant un an",
+      "Aucune directive, car les rapports sont dynamiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le crochet marque la réponse comme private et revalidable. Les caches partagés ne doivent pas stocker cet asset de rapport utilisateur pour d'autres.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "security",
+      "performance"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "Que exige une politique d'asset revalidante no-cache lors de la réutilisation ?\n\n```\napp.use(express.static(\"public\", { setHeaders: (res) => res.set(\"Cache-Control\", \"no-cache\") }));\n```",
+    "options": [
+      "Le navigateur supprime immédiatement la copie stockée",
+      "Servir la copie pour toujours sans contrôles",
+      "Un contrôle conditionnel avec l'origine avant réutilisation de la copie stockée",
+      "Un nouveau nom de fichier URL à chaque requête"
+    ],
+    "correctIndex": 2,
+    "explanation": "no-cache autorise le stockage mais exige une revalidation avant usage. Les validateurs rendent ce contrôle peu coûteux avec une requête conditionnelle.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "GET /.env arrive avec dotfiles ignoré et une route finale 404. Que répond le serveur ?\n\n```\napp.use(express.static(\"public\", { dotfiles: \"ignore\" }));\napp.use((req, res) => res.status(404).send(\"not here\"));\n```",
+    "options": [
+      "Le contenu de public/.env",
+      "403 depuis le réglage ignore",
+      "Un listing de répertoire",
+      "404 not here, car le fichier a été traité comme absent"
+    ],
+    "correctIndex": 3,
+    "explanation": "ignore fait passer serve-static sur les dotfiles au lieu de les servir. La route attrape-tout répond donc avec son 404.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "security"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "Le client envoie Accept-Encoding: gzip et public/app.js.gz existe aussi. Que envoie express.static ?\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "app.js tel quel, car static ne négocie pas de variantes",
+      "app.js.gz avec Content-Encoding gzip automatiquement",
+      "Un 406, car gzip a été demandé",
+      "Les deux fichiers concaténés"
+    ],
+    "correctIndex": 0,
+    "explanation": "serve-static ne sélectionne pas de variantes d'encodage depuis les fichiers voisins. Le app.js brut est servi en codage identité sauf intervention de couches de compression.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "request"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "Un client média envoie Range: bytes=0-3 pour un fichier texte statique. Que revient ?\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "200 avec le fichier entier",
+      "206 Partial Content avec les quatre premiers octets et Content-Range",
+      "416 toujours, car les ranges ont besoin de routes",
+      "Une redirection vers l'URL du fichier"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'envoi de fichiers statiques honore nativement les requêtes de range. Le client reçoit une réponse 206 ne portant que la tranche d'octets demandée.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "streaming",
+      "request"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "Que reçoit une requête HEAD pour /app.css depuis le middleware statique ?\n\n```\napp.use(express.static(\"public\"));\n```",
+    "options": [
+      "Un 404, car les routes HEAD ne sont pas enregistrées",
+      "Le corps CSS complet comme GET",
+      "Les en-têtes y compris la longueur, sans octets de corps",
+      "Une redirection vers la représentation GET"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le service statique répond à HEAD en calculant les mêmes en-têtes que GET tout en supprimant les octets de charge. Les clients peuvent sonder taille et validateurs à peu de frais.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "static-files",
+      "request"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "Après déploiement, le HTML référence app-77.css au lieu d'app-11.css. Que récupèrent les clients à long cache ?\n\n```\n<link rel=\"stylesheet\" href=\"/app-11.css\">\n<!-- changes at deploy to -->\n<link rel=\"stylesheet\" href=\"/app-77.css\">\n```",
+    "options": [
+      "Le app-11.css périmé pour toujours, car les caches ignorent le HTML",
+      "Un 404, car les URL hashées expirent instantanément",
+      "Les deux feuilles de style à la fois",
+      "La nouvelle URL app-77.css sans copie cachée conflictuelle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Changer le nom de fichier change la clé de cache. Les clients récupèrent la nouvelle URL hashée à neuf tandis que les anciennes entrées vieillissent simplement sans usage.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/serve-static.html",
+    "topics": [
+      "static-assets",
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "Aucun identifiant n'est attaché par le middleware amont. Que envoie GET /private ?\n\n```\nconst requireAuth = (req, res, next) => req.user ? next() : res.status(401).send(\"login required\");\napp.get(\"/private\", requireAuth, (req, res) => res.send(\"private data\"));\n```",
+    "options": [
+      "401 login required, et le gestionnaire ne s'exécute jamais",
+      "\"private data\", les gardes s'exécutent après les gestionnaires",
+      "403 forbidden",
+      "Une redirection avec un corps vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "La garde termine les requêtes non authentifiées avant l'exécution du gestionnaire protégé. Les clients reçoivent donc 401 login required au lieu de toute donnée privée.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "Que affiche ce contrôle après le hachage d'un mot de passe ?\n\n```\nimport bcrypt from \"bcrypt\";\nconst hash = await bcrypt.hash(\"correct horse\", 12);\nconsole.log(hash === \"correct horse\", hash.startsWith(\"$2\"));\n```",
+    "options": [
+      "true true, les hachages répètent leur entrée",
+      "false true, inégal au texte clair avec un préfixe d'identifiant bcrypt",
+      "false false, la sortie bcrypt n'a aucun préfixe",
+      "Il lève une erreur, car hash est synchrone uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le hachage bcrypt produit une chaîne crypt modulaire commençant par $2, jamais le texte clair. L'égalité échoue tandis que le contrôle de préfixe réussit.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "Un jeton candidat a une longueur différente du secret. Que doit faire cette comparaison ?\n\n```\nimport { timingSafeEqual } from \"node:crypto\";\napp.post(\"/check\", (req, res) => {\n  const ok = req.body.token.length === SECRET.length && timingSafeEqual(Buffer.from(req.body.token), Buffer.from(SECRET));\n  res.send(ok ? \"ok\" : \"no\");\n});\n```",
+    "options": [
+      "Lever une erreur, car timingSafeEqual accepte toutes les longueurs",
+      "Envoyer ok quand les préfixes correspondent",
+      "Envoyer no via la garde de longueur avant la comparaison à temps constant",
+      "Planter le worker en cas de discordance"
+    ],
+    "correctIndex": 2,
+    "explanation": "timingSafeEqual exige des tampons de même longueur, si bien que la garde de longueur court-circuite d'abord. Les candidats inégaux répondent donc no sans lever d'erreur.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "Un éditeur authentifié atteint une route réservée aux administrateurs. Quel statut est envoyé ?\n\n```\nconst requireRole = (role) => (req, res, next) => !req.user ? res.status(401).send(\"login\") : req.user.role === role ? next() : res.status(403).send(\"forbidden\");\napp.get(\"/admin\", (req, res) => res.send(\"admin panel\"));\n```",
+    "options": [
+      "200 admin panel, car authentifié signifie autorisé",
+      "401 login, car les contrôles de rôle sont une authentification",
+      "Une redirection vers /admin",
+      "403 forbidden, identité connue mais rôle insuffisant"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'utilisateur est authentifié mais n'a pas le rôle administrateur. L'autorisation arrête donc la requête en 403 au lieu d'exécuter le gestionnaire.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "Un jeton d'accès expiré arrive à ce contrôle d'API. Que répond le serveur ?\n\n```\napp.get(\"/data\", (req, res) => {\n  const user = verifyAccessToken(req.get(\"authorization\"));\n  if (!user) return res.status(401).send(\"token expired\");\n  res.send(\"data\");\n});\n```",
+    "options": [
+      "401 token expired, invitant un flux de rafraîchissement",
+      "200 data, car l'expiration est indicative",
+      "403 forbidden pour les jetons expirés",
+      "500 depuis le vérificateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "La vérification rejette les jetons expirés, et le gestionnaire le traduit en 401. Les clients savent ainsi rafraîchir plutôt que réessayer le même jeton.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "Le mot de passe passe mais le second facteur est en attente. Que envoie ceci ?\n\n```\napp.post(\"/login\", (req, res) => {\n  req.session.mfaPending = true;\n  res.redirect(\"/verify-code\");\n});\n```",
+    "options": [
+      "Une session pleinement authentifiée immédiatement",
+      "Une redirection vers l'étape de saisie du code sans terminer la connexion",
+      "La page d'accueil protégée",
+      "Un 500, car MFA a besoin de passport"
+    ],
+    "correctIndex": 1,
+    "explanation": "La session enregistre que seule la première étape est terminée. La redirection vers la saisie du code garde l'accès protégé fermé jusqu'à la vérification du second facteur.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "sessions",
+      "security"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "Un rappel de fournisseur crée req.user Ada. Que envoie ce gestionnaire ?\n\n```\napp.get(\"/auth/callback\", (req, res) => res.send(\"welcome \" + req.user.name));\n```",
+    "options": [
+      "Un welcome vide, car OAuth a besoin de mots de passe",
+      "401, car les rappels sautent l'authentification",
+      "\"welcome Ada\" depuis l'utilisateur peuplé par le fournisseur",
+      "Une boucle de redirection vers le rappel"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'authentification déléguée attache le profil fournisseur vérifié à la requête. Le gestionnaire du rappel peut donc saluer Ada par son nom.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "passport",
+      "security"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "Des identifiants Basic décodent vers le mauvais mot de passe en HTTPS. Que doit répondre ceci ?\n\n```\napp.get(\"/basic\", (req, res) => {\n  const ok = checkBasic(req.get(\"authorization\"));\n  if (!ok) return res.status(401).set(\"WWW-Authenticate\", \"Basic\").send(\"auth required\");\n  res.send(\"inside\");\n});\n```",
+    "options": [
+      "200 inside pour tout identifiant fourni",
+      "403, car Basic est une autorisation",
+      "Une redirection vers HTTPS",
+      "401 auth required avec un défi WWW-Authenticate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les identifiants échoués reçoivent un défi 401 pour que les clients puissent redemander. Le gestionnaire n'atteint jamais la réponse protégée inside.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "Un jeton de réinitialisation déjà consommé est représenté. Que envoie ceci ?\n\n```\napp.post(\"/reset\", (req, res) => {\n  const used = consumeResetToken(req.body.token);\n  res.send(used ? \"password reset\" : \"invalid token\");\n});\n```",
+    "options": [
+      "\"invalid token\", les jetons à usage unique meurent après consommation",
+      "\"password reset\" à nouveau, les jetons sont réutilisables",
+      "Un 500 depuis la double consommation",
+      "Une redirection de connexion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les jetons de réinitialisation sont des identifiants à usage unique, si bien que la consommation les invalide. Rejouer le même jeton échoue donc au contrôle.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "Que devient l'identifiant de session dans ce gestionnaire de connexion ?\n\n```\napp.post(\"/login\", (req, res) => {\n  req.session.regenerate(() => { req.session.userId = 7; res.send(\"logged in\"); });\n});\n```",
+    "options": [
+      "Il reste fixe depuis la navigation anonyme",
+      "Il est régénéré à neuf avant le stockage de userId, déjouant la fixation",
+      "Il est supprimé et jamais remplacé",
+      "Il devient la valeur userId 7"
+    ],
+    "correctIndex": 1,
+    "explanation": "La régénération émet un nouvel identifiant de session à la frontière de privilège. Le gestionnaire ne stocke userId qu'après l'existence de cette session neuve.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "authentication",
+      "sessions",
+      "security"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "Que doit s'exécuter avant cette route pour que req.login existe ?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\napp.use(passport.initialize());\napp.post(\"/login\", (req, res) => req.login({ id: 1 }, () => res.send(\"in\")));\n```",
+    "options": [
+      "passport.session() seul, initialize est facultatif",
+      "Seul express.json(), les sessions sont sans rapport",
+      "passport.initialize(), qui installe req.login sur la requête",
+      "Rien ; req.login est intégré à Express"
+    ],
+    "correctIndex": 2,
+    "explanation": "initialize augmente les requêtes avec les méthodes Passport dont login. Enregistré en amont, il permet au gestionnaire d'établir une connexion de session.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "middleware",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "Un navigateur avec une session de connexion demande /me. Qu'est-ce qui peuple req.user ici ?\n\n```\napp.use(passport.initialize());\napp.use(passport.session());\napp.get(\"/me\", (req, res) => res.send(req.user ? req.user.name : \"anon\"));\n```",
+    "options": [
+      "Le gestionnaire de route lui-même interrogeant la session",
+      "La stratégie locale se réexécutant silencieusement",
+      "express.json() lisant un cookie",
+      "passport.session() désérialisant l'identifiant stocké dans req.user"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le middleware de session résout l'identifiant sérialisé stocké à la connexion en objet utilisateur. Le gestionnaire lit donc le nom restauré.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "Des identifiants locaux valides arrivent à cette route. Que reçoit le client ?\n\n```\napp.post(\"/login\", passport.authenticate(\"local\", { session: false }), (req, res) => res.send(\"token for \" + req.user.id));\n```",
+    "options": [
+      "Un corps 200 nommant l'identifiant utilisateur authentifié, sans connexion de session",
+      "Une redirection vers une page d'échec",
+      "401 parce que session false désactive l'authentification",
+      "Un nouveau hachage de mot de passe dans la réponse"
+    ],
+    "correctIndex": 0,
+    "explanation": "session false vérifie les identifiants pour cette requête seulement et transmet req.user. Le gestionnaire répond directement au lieu d'établir une session de connexion.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "Mauvais mot de passe, rappel de vérification done(null, false), aucune redirection d'échec configurée. Que répond le serveur ?\n\n```\napp.post(\"/login\", passport.authenticate(\"local\"));\n```",
+    "options": [
+      "307 vers /login automatiquement",
+      "401 Unauthorized depuis le traitement d'échec par défaut de Passport",
+      "200 avec un utilisateur vide",
+      "500 depuis l'utilisateur false"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sans options de redirection, Passport termine lui-même les échecs en 401. L'utilisateur false de verify déclenche cette réponse par défaut.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "response"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "Que fait ce rappel personnalisé en cas de succès ?\n\n```\napp.post(\"/login\", (req, res, next) => {\n  passport.authenticate(\"local\", (err, user, info) => {\n    if (!user) return res.status(401).json({ error: info.message });\n    res.json({ id: user.id });\n  })(req, res, next);\n});\n```",
+    "options": [
+      "Il ne peut pas inspecter les échecs, car les redirections sont obligatoires",
+      "Il connecte l'utilisateur dans une session automatiquement",
+      "Il renvoie l'identifiant utilisateur en JSON en cas de succès et un message 401 en cas d'échec",
+      "Il lève une erreur, car les rappels ont besoin de stratégies"
+    ],
+    "correctIndex": 2,
+    "explanation": "La forme par rappel confie le contrôle de chaque résultat au code applicatif. Le succès envoie le JSON d'identifiant tandis que l'échec envoie sa propre charge 401.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "json"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "Quelle valeur finit stockée dans la session à la connexion avec ce sérialiseur ?\n\n```\npassport.serializeUser((user, done) => done(null, user.id));\n```",
+    "options": [
+      "L'objet utilisateur complet y compris le hachage du mot de passe",
+      "Le mot de passe brut",
+      "Rien ; les sérialiseurs ne font que journaliser",
+      "Seul user.id comme valeur compacte de session"
+    ],
+    "correctIndex": 3,
+    "explanation": "serializeUser choisit ce qui persiste entre requêtes. Stocker l'identifiant garde les sessions petites et évite de fuir des champs sensibles du dossier dans les cookies ou les magasins.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "security"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "Après l'exécution de la déconnexion, que voit GET /me pour req.user ?\n\n```\napp.post(\"/logout\", (req, res) => req.logout(() => res.send(\"out\")));\napp.get(\"/me\", (req, res) => res.send(req.user ? \"in\" : \"anon\"));\n```",
+    "options": [
+      "\"anon\", car la déconnexion a effacé l'état Passport de la session",
+      "Toujours \"in\" jusqu'à la fermeture du navigateur",
+      "Un 500, car la déconnexion supprime les utilisateurs",
+      "L'identifiant sérialisé affiché directement"
+    ],
+    "correctIndex": 0,
+    "explanation": "req.logout retire les données de connexion Passport de la session. passport.session() n'a donc rien à restaurer à la requête suivante.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "sessions",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "Cet ordre d'enregistrement est utilisé sur une API. Que produit une connexion valide ?\n\n```\napp.use(passport.initialize());\napp.post(\"/login\", passport.authenticate(\"local\", { session: false }), (req, res) => res.send(\"stateless ok\"));\n```",
+    "options": [
+      "Un cookie de session pour les requêtes suivantes",
+      "200 stateless ok sans création de session de connexion",
+      "401, car initialize seul ne peut pas authentifier",
+      "Une redirection vers /login"
+    ],
+    "correctIndex": 1,
+    "explanation": "session false convient aux API à jetons : les identifiants se vérifient par requête et aucun état de session n'est écrit. initialize fournit toujours la tuyauterie de requête.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "Le rappel de vérification ne trouve aucun utilisateur correspondant et appelle done(null, false, { message: \"bad creds\" }). Que peut envoyer un rappel personnalisé ?\n\n```\n// inside custom authenticate callback:\nres.status(401).json({ error: info.message });\n```",
+    "options": [
+      "Rien ; info ne porte aucun message",
+      "200 avec l'utilisateur false",
+      "401 avec {\"error\":\"bad creds\"} depuis l'objet info",
+      "Une redirection, car info en force une"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le troisième argument de verify devient info dans les rappels personnalisés. Les gestionnaires peuvent faire surface de son message dans leur propre format d'erreur.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "Une stratégie OAuth se termine et fixe req.user. Que envoie cette route ?\n\n```\napp.get(\"/auth/google/callback\", passport.authenticate(\"google\", { session: false }), (req, res) => res.send(\"hello \" + req.user.displayName));\n```",
+    "options": [
+      "401, car OAuth a besoin d'un mot de passe local",
+      "Le jeton d'accès du fournisseur comme corps",
+      "Une boucle de redirection vers Google",
+      "Une salutation avec le displayName du fournisseur depuis req.user"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une authentification OAuth réussie peuple req.user depuis le profil du fournisseur. Le gestionnaire salue l'utilisateur par ce displayName.",
+    "docUrl": "https://expressjs.com/en/resources/middleware.html",
+    "topics": [
+      "passport",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "Avec rolling true et un cookie d'une heure, que devient l'expiration sur chaque réponse active ?\n\n```\napp.use(session({ secret: \"s\", rolling: true, cookie: { maxAge: 3600000 } }));\n```",
+    "options": [
+      "Chaque réponse redémarre la fenêtre d'une heure à partir de maintenant",
+      "L'expiration reste fixe depuis la première connexion",
+      "Les cookies deviennent permanents",
+      "Les sessions sont détruites par requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "rolling réémet le compte à rebours d'expiration sur chaque réponse. Les utilisateurs actifs repoussent sans cesse l'échéance tandis que les inactifs expirent.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "Qu'y a-t-il de différent dans la première réponse ici par rapport à une configuration de session par défaut ?\n\n```\napp.use(session({ secret: \"s\", saveUninitialized: false }));\napp.get(\"/login\", (req, res) => { req.session.userId = 5; res.send(\"in\"); });\n```",
+    "options": [
+      "Aucun cookie n'est jamais fixé pour les utilisateurs connectés",
+      "Le cookie est fixé maintenant, car modifier la session la rend digne d'être sauvegardée",
+      "La connexion échoue sans saveUninitialized",
+      "L'identifiant de session est affiché dans le corps"
+    ],
+    "correctIndex": 1,
+    "explanation": "saveUninitialized false ne retient que les sessions intactes. Écrire userId marque la session modifiée, si bien qu'Express la persiste et fixe le cookie.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "Deux requêtes d'un même navigateur atteignent ce compteur. Que envoie la seconde ?\n\n```\napp.use(session({ secret: \"s\", resave: false, saveUninitialized: false }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(req.sessionID.slice(0, 8) + \":\" + req.session.count); });\n```",
+    "options": [
+      "Un nouveau préfixe aléatoire et un compte de 1 à chaque fois",
+      "Un préfixe vide, car les identifiants changent par requête",
+      "Le même préfixe d'identifiant de session avec un compte de 2",
+      "Un 500, car sessionID a besoin du magasin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le navigateur renvoie le cookie de session, si bien qu'express-session charge le même enregistrement. Le préfixe d'identifiant se répète et le compte incrémenté atteint 2.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "request"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "Après l'achèvement de cette destruction dans la même requête, que vaut req.session ?\n\n```\napp.get(\"/out\", (req, res) => req.session.destroy(() => res.send(typeof req.session)));\n```",
+    "options": [
+      "Toujours l'ancien objet avec ses données",
+      "Un objet vide avec le même identifiant",
+      "Une chaîne tunnel vers le magasin",
+      "\"undefined\", car destroy retire la session de la requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "destroy supprime l'enregistrement du magasin et annule req.session. Au rappel, le gestionnaire rapporte donc undefined pour les lectures suivantes.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "request"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "Une mutation est suivie d'une redirection. Pourquoi ce code appelle-t-il d'abord save ?\n\n```\napp.post(\"/theme\", (req, res) => {\n  req.session.theme = \"dark\";\n  req.session.save(() => res.redirect(\"/home\"));\n});\n```",
+    "options": [
+      "Il attend l'écriture au magasin pour que la requête redirigée lise dark de façon fiable",
+      "save() chiffre la valeur du thème",
+      "C'est décoratif ; les redirections font toujours courir une course",
+      "save() régénère l'identifiant de session"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cible de redirection lit la session immédiatement après la navigation. Sauvegarder d'abord garantit que le magasin contient dark avant le chargement de cette requête suivante.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "response",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "Les secrets ont été tournés vers [\"newSecret\", \"oldSecret\"]. Que devient un cookie signé avec oldSecret ?\n\n```\napp.use(session({ secret: [\"newSecret\", \"oldSecret\"], resave: false, saveUninitialized: false }));\n```",
+    "options": [
+      "Il est rejeté et l'utilisateur se déconnecte",
+      "Il se vérifie toujours pendant la rotation, tandis que les nouveaux cookies se signent avec newSecret",
+      "Il est re-signé côté client automatiquement",
+      "Deux cookies sont fixés par réponse"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les tableaux de secrets sont essayés pour la vérification, permettant une rotation phasée. Les sessions existantes survivent tandis que les cookies rafraîchis passent au nouveau secret.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "security",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "Un navigateur visite en HTTP clair un site utilisant ce cookie de session secure. Que arrive à la requête suivante ?\n\n```\napp.use(session({ secret: \"s\", cookie: { secure: true } }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "Le compte s'incrémente normalement en HTTP",
+      "Le serveur rétrograde secure en clair automatiquement",
+      "Le cookie Secure n'est pas envoyé en HTTP, si bien que chaque requête repart d'une nouvelle session à 1",
+      "Express lève une erreur sur les lectures de session insécures"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les navigateurs refusent d'envoyer les cookies Secure sur les origines http. Sans l'identifiant de retour, chaque visite crée une session neuve et le compteur recommence.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "Que accomplit touch() pour cette session rarement modifiée ?\n\n```\napp.use(session({ secret: \"s\", resave: false }));\napp.get(\"/ping\", (req, res) => { req.session.touch(); res.send(\"pong\"); });\n```",
+    "options": [
+      "Il supprime les données de session",
+      "Il tourne l'identifiant de session",
+      "Il déconnecte l'utilisateur en sécurité",
+      "Il rafraîchit l'expiration stockée de la session sans changer ses données"
+    ],
+    "correctIndex": 3,
+    "explanation": "touch augmente le TTL du magasin pour l'enregistrement existant. Les données restent intactes tandis que leur durée de vie côté serveur s'étend.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "Que envoie et fixe la première visite à ce compteur ?\n\n```\napp.use(session({ secret: \"s\", saveUninitialized: false }));\napp.get(\"/n\", (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "Corps 1 avec un cookie de session, car la session a été modifiée",
+      "Corps 0 sans cookie, car non initialisée",
+      "Corps undefined avec un cookie",
+      "Un 500, car count démarre à undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Assigner count modifie la session neuve, qui est donc sauvegardée malgré saveUninitialized false. La réponse porte à la fois le corps 1 et le nouveau cookie.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "Une Date stockée dans la session est relue à la requête suivante depuis un magasin sérialisant. Quel type arrive ?\n\n```\napp.get(\"/set\", (req, res) => { req.session.when = new Date(); res.send(\"stored\"); });\napp.get(\"/get\", (req, res) => res.send(typeof req.session.when));\n```",
+    "options": [
+      "\"object\" avec les méthodes Date intactes",
+      "\"string\", car la sérialisation du magasin via JSON transforme les Dates en texte",
+      "undefined, car les Dates ne peuvent pas être stockées",
+      "Un horodatage numérique automatique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les magasins serveur sérialisent les charges de session, typiquement en JSON. Les instances de classe comme Date revivent en chaînes simples sauf arrangement de revivers personnalisés.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/session.html",
+    "topics": [
+      "sessions",
+      "json"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "Un simple GET arrive depuis Origin https://a.example avec cors() par défaut. Quel en-tête répond ?\n\n```\napp.use(cors());\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "Aucun en-tête CORS pour les requêtes simples",
+      "Access-Control-Allow-Origin: https://a.example réfléchi",
+      "Access-Control-Allow-Origin: *",
+      "Une redirection de preflight"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration par défaut autorise toute origine avec la valeur générique. Les réponses GET intersites simples portent donc Access-Control-Allow-Origin: *.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "Une configuration avec identifiants et une origine autorisée répond à un fetch depuis cette origine. Quels en-têtes apparaissent ?\n\n```\napp.use(cors({ origin: \"https://app.example\", credentials: true }));\n```",
+    "options": [
+      "Origine générique plus identifiants interdits par les navigateurs",
+      "Aucun en-tête CORS, car les identifiants désactivent CORS",
+      "Seul un en-tête Vary",
+      "Access-Control-Allow-Origin: https://app.example et Access-Control-Allow-Credentials: true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le mode avec identifiants exige une origine concrète renvoyée en écho. La paire d'en-têtes permet au navigateur d'exposer la réponse au script avec identifiants.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "Une fonction d'origine rejette https://evil.example via une erreur de rappel. Que voit le navigateur ?\n\n```\nconst corsFn = cors({ origin: (origin, cb) => origin === \"https://ok.example\" ? cb(null, true) : cb(new Error(\"denied\")) });\napp.use(corsFn);\n```",
+    "options": [
+      "Un chemin d'erreur sans autorisation, si bien que le navigateur bloque la lecture",
+      "Access-Control-Allow-Origin: * en repli",
+      "L'origine malveillante renvoyée en écho pour débogage",
+      "Un succès de preflight 204 quand même"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les erreurs de rappel sautent les en-têtes d'autorisation et passent dans la gestion d'erreurs. Sans octroi allow-origin correspondant, le script du navigateur ne peut pas lire les réponses.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "Un preflight annonce l'en-tête de requête X-Token avec cette configuration. Que répond allow-headers ?\n\n```\napp.use(cors({ allowedHeaders: [\"Content-Type\", \"X-Token\"] }));\n```",
+    "options": [
+      "Seul Content-Type, les en-têtes personnalisés jamais autorisés",
+      "Access-Control-Allow-Headers listant Content-Type et X-Token",
+      "Les en-têtes demandés renvoyés en écho sans octroi",
+      "Aucune gestion de preflight du tout"
+    ],
+    "correctIndex": 1,
+    "explanation": "La liste blanche allowedHeaders est renvoyée dans l'octroi de preflight. Le navigateur peut alors envoyer X-Token sur la vraie requête intersite.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "Un preflight DELETE arrive avec les méthodes configurées. Quel octroi inclut DELETE ?\n\n```\napp.use(cors({ methods: [\"GET\", \"DELETE\"] }));\n```",
+    "options": [
+      "Seul GET est jamais octroyé",
+      "DELETE est toujours rejeté par les règles de preflight",
+      "Access-Control-Allow-Methods inclut GET et DELETE",
+      "Les méthodes se lisent depuis le gestionnaire de route"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'option methods alimente Access-Control-Allow-Methods dans la réponse de preflight. DELETE passe donc la négociation avant l'envoi de la vraie requête.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "Quelle durée de cache de preflight s'applique avec maxAge 600 ?\n\n```\napp.use(cors({ maxAge: 600 }));\n```",
+    "options": [
+      "600 millisecondes de mise en cache de preflight",
+      "Aucune mise en cache possible pour les preflights",
+      "Expiration du cookie de session de 600 secondes",
+      "Access-Control-Max-Age: 600 secondes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le navigateur met en cache cet octroi de preflight pendant six cents secondes. Les appels répétés dans cette fenêtre sautent le voyage aller-retour OPTIONS.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "Cette réponse fixe X-Request-Id. Que doit ajouter la configuration pour que le JS du navigateur le lise en intersite ?\n\n```\napp.use(cors({ exposedHeaders: [\"X-Request-Id\"] }));\napp.get(\"/x\", (req, res) => { res.set(\"X-Request-Id\", \"r1\"); res.send(\"x\"); });\n```",
+    "options": [
+      "L'octroi exposedHeaders déjà présent le renvoie dans Access-Control-Expose-Headers",
+      "Rien ; tous les en-têtes sont lisibles en intersite",
+      "credentials true seul expose tout",
+      "Une redirection vers une copie same-origin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les en-têtes de réponse personnalisés sont masqués en intersite sauf exposition. Cette configuration met X-Request-Id sur liste blanche pour permettre au code fetch de lire la valeur r1.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "Un fetch avec identifiants utilise une configuration d'origine générique. Que se passe-t-il dans le navigateur ?\n\n```\napp.use(cors({ origin: \"*\", credentials: true }));\n```",
+    "options": [
+      "Les identifiants fonctionnent avec le générique dans les navigateurs modernes",
+      "Le navigateur rejette la réponse pour les lectures avec identifiants, car le générique y est invalide",
+      "Express réécrit * vers l'origine de la requête",
+      "Les cookies sont retirés côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les réponses avec identifiants doivent nommer une origine concrète, jamais *. Les navigateurs bloquent donc la lecture par script de cette réponse générique avec identifiants.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "cookies",
+      "security"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "Un cors réfléchissant l'origine répond à une requête. Quelle valeur Vary protège les caches partagés ?\n\n```\napp.use(cors({ origin: true, credentials: true }));\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "Aucun Vary nécessaire pour les origines réfléchies",
+      "Vary: Cookie à la place",
+      "Vary: Origin ajouté par le middleware cors",
+      "Cache-Control private forcé par cors"
+    ],
+    "correctIndex": 2,
+    "explanation": "Réfléchir des origines par requête rend les réponses propres à l'origine. cors ajoute Vary: Origin pour que les caches stockent chaque variante séparément.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "performance",
+      "response"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "Avec preflightContinue true, qui répond à un preflight OPTIONS ?\n\n```\napp.use(cors({ preflightContinue: true }));\napp.options(\"*splat\", (req, res) => res.status(200).send(\"custom options\"));\n```",
+    "options": [
+      "Le middleware cors le termine en 204 dans tous les cas",
+      "Express renvoie 404, car OPTIONS ne peut pas être routé",
+      "Le prochain gestionnaire GET s'exécute",
+      "Le contrôle passe ensuite pour que le gestionnaire OPTIONS personnalisé réponde"
+    ],
+    "correctIndex": 3,
+    "explanation": "preflightContinue empêche cors de terminer les preflights. Les routes OPTIONS applicatives peuvent alors fabriquer des réponses de preflight personnalisées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/cors.html",
+    "topics": [
+      "cors",
+      "routing",
+      "response"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "Quel en-tête GET / porte-t-il avec helmet() par défaut ?\n\n```\napp.use(helmet());\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Un Content-Security-Policy parmi les en-têtes de durcissement par défaut",
+      "Seul un en-tête Server avec la version de Node",
+      "Aucun en-tête, car helmet n'agit qu'au démarrage",
+      "Set-Cookie pour la session helmet"
+    ],
+    "correctIndex": 0,
+    "explanation": "helmet par défaut applique son lot y compris un en-tête Content-Security-Policy. Chaque réponse de route enregistrée ensuite porte ces défauts.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "Que envoie X-Frame-Options avec frameguard deny ?\n\n```\napp.use(helmet({ frameguard: { action: \"deny\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "ALLOWALL",
+      "DENY, refusant l'encadrement partout",
+      "SAMEORIGIN malgré deny",
+      "Aucun en-tête, car deny désactive les contrôles d'encadrement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'action deny correspond à la directive DENY. Les navigateurs refusent donc de rendre cette page dans tout cadre.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "Quelle valeur Strict-Transport-Security résulte de cette configuration en HTTPS ?\n\n```\napp.use(helmet({ hsts: { maxAge: 31536000, includeSubDomains: true } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "max-age=0 désactivant HSTS",
+      "Seul includeSubDomains sans âge",
+      "max-age=31536000; includeSubDomains",
+      "Les redirections remplacent entièrement l'en-tête"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les nombres et drapeaux deviennent la liste de directives telle quelle. Les navigateurs épinglent HTTPS pendant un an y compris les sous-domaines.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "Quel Referrer-Policy cette configuration envoie-t-elle ?\n\n```\napp.use(helmet({ referrerPolicy: { policy: \"no-referrer\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "unsafe-url envoyant les référents complets",
+      "origin-when-cross-origin par écrasement par défaut",
+      "Aucun en-tête, car les objets de politique le désactivent",
+      "no-referrer supprimant la divulgation du référent"
+    ],
+    "correctIndex": 3,
+    "explanation": "La politique configurée est émise telle quelle. Les navigations depuis cette page n'envoient aucun en-tête Referer.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "Qu'est-ce qui manque à GET / lorsque CSP est explicitement désactivée ?\n\n```\napp.use(helmet({ contentSecurityPolicy: false }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Seul l'en-tête Content-Security-Policy, les autres restent",
+      "Tous les en-têtes helmet sont retirés",
+      "Seul X-Frame-Options reste",
+      "Le corps de la réponse est supprimé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Désactiver une protection retire juste son en-tête. Les autres défauts Helmet s'appliquent toujours à la réponse.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "Quelle politique d'ouvreur cet arrangement fixe-t-il ?\n\n```\napp.use(helmet({ crossOriginOpenerPolicy: { policy: \"same-origin\" } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Cross-Origin-Opener-Policy: unsafe-none",
+      "Cross-Origin-Opener-Policy: same-origin",
+      "Access-Control-Allow-Origin: *",
+      "Aucun en-tête d'ouvreur, car Helmet n'a pas de COOP"
+    ],
+    "correctIndex": 1,
+    "explanation": "La valeur de politique configurée est émise comme Cross-Origin-Opener-Policy. Les poignées d'ouvreur intersites sont donc coupées pour cette page.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "Que envoie ce réglage dnsPrefetchControl ?\n\n```\napp.use(helmet({ dnsPrefetchControl: { allow: false } }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "X-DNS-Prefetch-Control: on",
+      "Aucun en-tête, car false désactive Helmet",
+      "X-DNS-Prefetch-Control: off",
+      "Un en-tête de redirection DNS"
+    ],
+    "correctIndex": 2,
+    "explanation": "allow false se traduit par la valeur off. Les navigateurs s'abstiennent alors des recherches DNS spéculatives pour les liens de la page.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "Quel en-tête est absent lorsque noSniff est désactivé ?\n\n```\napp.use(helmet({ noSniff: false }));\napp.get(\"/\", (req, res) => res.send(\"home\"));\n```",
+    "options": [
+      "Content-Type",
+      "Content-Security-Policy disparaît toujours aussi",
+      "Date",
+      "X-Content-Type-Options"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fixer noSniff à false retire juste l'en-tête nosniff. La protection contre le reniflage MIME est donc absente tandis que les autres défauts restent.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "response"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "La page porte CSP script-src self et un bloc script en ligne. Que se passe-t-il dans le navigateur ?\n\n```\napp.use(helmet({ contentSecurityPolicy: { directives: { scriptSrc: [\"'self'\"] } } }));\napp.get(\"/\", (req, res) => res.send(\"<script>alert(1)</script>\"));\n```",
+    "options": [
+      "Le navigateur bloque le script en ligne sous la politique",
+      "Le script en ligne s'exécute, car le balisage est de confiance",
+      "Express retire les balises script côté serveur",
+      "Une réponse 500 remplace la page"
+    ],
+    "correctIndex": 0,
+    "explanation": "script-src self interdit l'exécution en ligne sans nonce ni hachage autorisé. Le navigateur refuse d'exécuter le bloc en ligne.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "views"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "Une route lève une erreur après l'exécution de helmet en premier. Que deviennent les en-têtes de durcissement sur la réponse d'erreur ?\n\n```\napp.use(helmet());\napp.get(\"/boom\", () => { throw new Error(\"boom\"); });\n```",
+    "options": [
+      "Les en-têtes disparaissent, car les erreurs sautent le middleware",
+      "Ils ont déjà été fixés par helmet avant la route, si bien que la réponse d'erreur les conserve",
+      "Express régénère tous les en-têtes sur les erreurs",
+      "Seul le statut change, empoisonnant le reste"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les en-têtes sont écrits sur la réponse au passage du middleware. Une erreur atteignant les gestionnaires ultérieurs porte donc toujours les valeurs Helmet fixées plus tôt.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "helmet",
+      "security",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "Une troisième requête arrive dans la même fenêtre avec max 2. Que répond le serveur ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "200 ok, les fenêtres sont indicatives",
+      "503 depuis l'épuisement de la limite",
+      "429 Too Many Requests sans exécuter le gestionnaire",
+      "Une redirection pour réessayer plus tard"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux premières requêtes consomment le seau, si bien que la troisième est rejetée avant le gestionnaire. Les clients voient la réponse 429 par défaut.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "Avec skipFailedRequests, trois requêtes en échec suivent un max de 2. Que devient la troisième ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, skipFailedRequests: true });\napp.get(\"/x\", limiter, (req, res) => res.status(500).send(\"broken\"));\n```",
+    "options": [
+      "429, car les échecs comptent toujours",
+      "200 ok, car le limiteur l'a laissée passer comme un succès",
+      "Un blocage sur des requêtes non comptées",
+      "Le gestionnaire s'exécute toujours et envoie 500, quota intact malgré les échecs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les réponses en erreur sont exclues du comptage avec cette option. La troisième requête atteint donc le gestionnaire et renvoie à nouveau son 500.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "Le quota est épuisé et le gestionnaire personnalisé s'exécute. Que reçoit le client ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 1, handler: (req, res) => res.status(429).json({ error: \"slow down\" }) });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "429 JSON {\"error\":\"slow down\"} depuis le gestionnaire",
+      "Texte brut Too Many Requests",
+      "200 ok avec un en-tête d'avertissement",
+      "Une redirection vers /slow"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le gestionnaire remplace le corps de rejet par défaut. Les clients épuisés reçoivent sa forme JSON avec le statut 429.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "Deux appareils partagent l'utilisateur 7 et le seau est indexé sur l'identifiant utilisateur. Que subit la troisième requête combinée ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, keyGenerator: (req) => String(req.userId) });\n```",
+    "options": [
+      "Rien ; les appareils ont des budgets séparés malgré un seul utilisateur",
+      "429 pour le compte utilisateur sur les deux appareils",
+      "Un seau neuf, car les IP diffèrent",
+      "Seul le second appareil est limité"
+    ],
+    "correctIndex": 1,
+    "explanation": "Indexer sur l'identifiant utilisateur regroupe tous les appareils dans un seul budget. La troisième requête combinée le dépasse et est rejetée.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "Que porte la première réponse pour son compteur de budget restant ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 5, standardHeaders: true });\napp.get(\"/x\", limiter, (req, res) => res.send(res.get(\"RateLimit-Remaining\") || \"none\"));\n```",
+    "options": [
+      "\"none\", car les en-têtes arrivent seulement sur 429",
+      "\"5\", intact jusqu'aux échecs",
+      "\"4\", une requête consommée du budget de cinq",
+      "Un horodatage brut de réinitialisation à la place"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les en-têtes standard sont fixés lors de l'exécution du limiteur, avant le gestionnaire. Après consommation d'une sur cinq, le restant vaut 4.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "Une fenêtre d'une seconde expire entre les requêtes. Que devient un client max-1 ensuite ?\n\n```\nconst limiter = rateLimit({ windowMs: 1000, limit: 1 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Toujours bloqué jusqu'au redémarrage",
+      "Bloqué pendant une minute par un recul par défaut",
+      "La limite double à chaque fenêtre",
+      "De nouveau autorisé, car la fenêtre du compteur s'est réinitialisée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fenêtres fixes effacent les compteurs à l'expiration. Une fois la seconde écoulée, le même client repart d'un budget neuf.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "Les connexions échouées comptent avec skipSuccessfulRequests. Que se passe-t-il à la troisième tentative fausse avec max 2 ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 2, skipSuccessfulRequests: true });\napp.post(\"/login\", limiter, (req, res) => res.status(401).send(\"bad credentials\"));\n```",
+    "options": [
+      "429, car deux tentatives échouées ont consommé le budget",
+      "401 à nouveau, car les succès ont été sautés",
+      "200 ok après ignorance des échecs",
+      "Un cookie de verrouillage au lieu d'un statut"
+    ],
+    "correctIndex": 0,
+    "explanation": "Seuls les succès sont exemptés, si bien que chaque échec 401 incrémente le compteur. La troisième tentative est bridée en 429 avant les contrôles d'identifiants.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "Que reçoit la toute première requête avec limit 0 ?\n\n```\nconst limiter = rateLimit({ windowMs: 60000, limit: 0 });\napp.get(\"/x\", limiter, (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "200 ok, zéro signifie illimité",
+      "429 immédiatement, budget épuisé dès le départ",
+      "500 depuis la validation invalide de la limite",
+      "Une redirection, car zéro désactive les routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une limite de zéro ne laisse aucune allocation dans la fenêtre. Même la première requête est rejetée en 429.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "response"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "Un limiteur de connexion plus strict autorise cinq tentatives par fenêtre. Que répond la sixième ?\n\n```\nconst loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true });\napp.post(\"/login\", loginLimiter, (req, res) => res.send(\"trying\"));\n```",
+    "options": [
+      "Un autre contrôle d'identifiants avec 200 trying",
+      "Un défi captcha inséré par le limiteur",
+      "429 avant l'exécution du gestionnaire de connexion",
+      "Des réponses ralenties avec délais"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les limites par route plus strictes brident fermement la devinette d'identifiants. La sixième tentative dans la fenêtre n'atteint jamais la logique de connexion.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "Deux instances partagent un seul magasin adossé à Redis. Que voit la seconde instance pour un client épuisé ?\n\n```\nconst limiterA = rateLimit({ store: redisStore, windowMs: 60000, limit: 1 });\nconst limiterB = rateLimit({ store: redisStore, windowMs: 60000, limit: 1 });\n```",
+    "options": [
+      "Un budget neuf, car les processus diffèrent",
+      "Des limites doublées dues à la fusion des en-têtes",
+      "Une erreur au démarrage pour magasins partagés",
+      "Le compteur partagé, si bien que le client est déjà à sa limite"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les deux limiteurs lisent et écrivent le même compteur Redis. Les budgets à l'échelle du parc tiennent donc quel que soit l'instance recevant la requête.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "rate-limiting",
+      "deployment",
+      "clustering"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "Un gestionnaire construit du SQL en concaténant req.query.id. Quelle attaque l'entrée \"1 OR 1=1\" permet-elle ?\n\n```\nconst sql = \"SELECT * FROM users WHERE id = \" + req.query.id;\ndb.query(sql);\n```",
+    "options": [
+      "Une injection SQL modifiant la clause WHERE pour vider tous les utilisateurs",
+      "Rien ; la concaténation échappe les valeurs",
+      "Seulement une requête plus lente",
+      "Une paramétrisation automatique par le pilote"
+    ],
+    "correctIndex": 0,
+    "explanation": "La charge devient partie de la grammaire SQL au lieu d'une seule valeur. Les requêtes construites en chaîne donnent aux attaquants le contrôle de la logique de l'instruction.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "validation",
+      "query"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "Le modèle est h1= name et un utilisateur soumet une balise script comme name. Que est rendu ?\n\n```\napp.get(\"/\", (req, res) => res.render(\"hello\", { name: req.query.name }));\n```",
+    "options": [
+      "Un élément script exécutable dans la page",
+      "Le script affiché comme texte inerte échappé par l'auto-échappement",
+      "Un 500 pour les crochets angulaires dans les données",
+      "Du HTML brut, car render implique la confiance"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'interpolation façon Pug échappe les métacaractères HTML par défaut. Le balisage soumis s'affiche donc comme texte au lieu de s'exécuter.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "Que fait cette redirection sur liste blanche avec next=https://evil.example ?\n\n```\napp.get(\"/go\", (req, res) => {\n  const next = req.query.next;\n  if (!next || !next.startsWith(\"/\") || next.startsWith(\"//\")) return res.status(400).send(\"bad next\");\n  res.redirect(next);\n});\n```",
+    "options": [
+      "Redirige quand même vers l'origine malveillante",
+      "Redirige localement après retrait du domaine",
+      "La rejette en 400, car seuls les chemins locaux passent",
+      "Lève une erreur, car redirect a besoin d'URL absolues"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les contrôles de chemin local rejettent les cibles absolues et relatives au protocole avant la redirection. L'URL malveillante échoue à la liste blanche et reçoit un 400.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "response",
+      "query"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "Un corps JSON de 5 Mo est posté vers un analyseur à limite 10 kb. Que répond le serveur ?\n\n```\napp.use(express.json({ limit: \"10kb\" }));\napp.post(\"/in\", (req, res) => res.send(\"in\"));\napp.use((err, req, res, next) => res.status(err.status || 500).send(\"rejected\"));\n```",
+    "options": [
+      "200 in après troncature silencieuse",
+      "400 rejected pour taille",
+      "La route s'exécute avec un objet partiel",
+      "413 rejected depuis la limite de l'analyseur"
+    ],
+    "correctIndex": 3,
+    "explanation": "La limite d'octets interrompt tôt les charges surdimensionnées avec une erreur 413. Le gestionnaire fait surface de ce statut au lieu d'analyser une entrée illimitée.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "body-parsers",
+      "json"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "Une requête HTTP atteint une application de production derrière un middleware de redirection. Que est envoyé ?\n\n```\napp.use((req, res, next) => req.secure ? next() : res.redirect(301, \"https://\" + req.get(\"host\") + req.originalUrl));\n```",
+    "options": [
+      "Un 301 vers la même URL en https",
+      "La réponse en HTTP clair",
+      "Un 500, car secure est faux",
+      "Un cookie marquant la rétrogradation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les requêtes insécures sont renvoyées vers TLS en préservant chemin et requête. Seul le trafic sécurisé poursuit vers les gestionnaires applicatifs.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment",
+      "request"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "Un POST forgé intersite arrive à une application de session SameSite=Strict. Que voit le gestionnaire ?\n\n```\n// session cookie set with sameSite: \"strict\"\napp.post(\"/transfer\", (req, res) => res.send(req.session.userId ? \"moved\" : \"anonymous\"));\n```",
+    "options": [
+      "L'userId de la victime, permettant le transfert forgé",
+      "Aucun cookie de session, si bien que le gestionnaire le traite comme anonyme",
+      "Un jeton CSRF attaché automatiquement",
+      "Un 403 généré par le cœur d'Express"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cookies Strict sont retenus sur les POST intersites. L'autorité ambiante n'atteint jamais le gestionnaire, si bien que le transfert forgé ne peut pas chevaucher la session.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "npm audit signale un avis critique dans une dépendance installée. Quelle est la réponse sûre ?\n\n```\n$ npm audit\n3 vulnerabilities (1 critical, 2 moderate)\n```",
+    "options": [
+      "Ignorer les avis sans exposition réseau",
+      "Supprimer package-lock.json pour les masquer",
+      "Corriger ou mettre à jour les packages affectés et réauditer",
+      "Redémarrer le serveur pour effacer les avis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le code vulnérable connu en production est un risque corrigeable. Mettre à jour les packages signalés retire l'exposition au lieu de redémarrer autour d'elle.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "Que fait ce gestionnaire paramétré avec id \"1 OR 1=1\" ?\n\n```\napp.get(\"/user\", async (req, res) => {\n  const rows = await db.query(\"SELECT * FROM users WHERE id = ?\", [req.query.id]);\n  res.json(rows);\n});\n```",
+    "options": [
+      "Exécute la clause OR injectée renvoyant tous les utilisateurs",
+      "Lève une erreur de syntaxe au niveau du pilote",
+      "Échappe en doublant les guillemets automatiquement",
+      "Traite la chaîne entière comme une seule valeur d'id, ne correspondant à aucun utilisateur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le pilote lie la valeur séparément du texte SQL. La chaîne malveillante ne peut être comparée que comme donnée, si bien qu'aucune ligne ne lui correspond.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "query",
+      "validation"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "Ce gestionnaire renvoie l'entrée brute de requête comme HTML. Quel est le risque ?\n\n```\napp.get(\"/hi\", (req, res) => res.send(\"<h1>Hello \" + req.query.name + \"</h1>\"));\n```",
+    "options": [
+      "XSS réfléchi : un nom forgé peut injecter un script exécutable",
+      "Aucun, car send échappe les chaînes",
+      "Seulement des réponses plus grandes pour les noms longs",
+      "Une protection CSP automatique depuis Express"
+    ],
+    "correctIndex": 0,
+    "explanation": "Concaténer une entrée non échappée dans du HTML permet aux attaquants de sortir du titre. Les victimes suivant un lien forgé exécutent le script injecté dans l'origine.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "response",
+      "query"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "Les réponses annoncent X-Powered-By: Express parce que rien ne le désactive. Quelle information fuit ?\n\n```\napp.get(\"/\", (req, res) => res.send(\"ok\"));\n```",
+    "options": [
+      "Les secrets de session",
+      "Des indices d'empreinte du framework que les attaquants utilisent pour cibler les problèmes connus",
+      "Les chaînes de connexion à la base de données",
+      "Les mots de passe des utilisateurs dans les en-têtes"
+    ],
+    "correctIndex": 1,
+    "explanation": "La bannière powered-by nomme la pile gratuitement. La retirer est une hygiène triviale qui nie aux attaquants une empreinte instantanée.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-security.html",
+    "topics": [
+      "security",
+      "app",
+      "response"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "Le modèle dans la sous-application affiche title. Le parent l'a fixé après le montage. Que s'affiche ?\n\n```\nconst admin = express();\nadmin.set(\"view engine\", \"pug\");\nadmin.get(\"/\", (req, res) => res.render(\"dash\"));\napp.use(\"/admin\", admin);\napp.locals.title = \"ParentTitle\";\n```",
+    "options": [
+      "Vide, car les sous-applications ignorent les locaux du parent",
+      "Une erreur au démarrage pour locaux tardifs",
+      "\"ParentTitle\" hérité à travers le lien de réglages au montage",
+      "Le nom littéral de l'application à la place"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le montage relie les recherches de configuration de la sous-application au parent. Les valeurs fixées ensuite sur le parent sont visibles du rendu enfant.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "Que renvoie GET /admin/who depuis req.app ?\n\n```\nconst admin = express();\nadmin.set(\"name\", \"admin-sub\");\napp.set(\"name\", \"parent\");\nadmin.get(\"/who\", (req, res) => res.send(req.app.get(\"name\")));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"parent\", car req.app est toujours l'application extérieure",
+      "undefined, car les sous-applications masquent les réglages",
+      "Le chemin de montage /admin",
+      "\"admin-sub\", l'application dont la couche s'exécute"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans la route de la sous-application, req.app pointe vers la sous-application. Son propre réglage name l'emporte donc sur la valeur du parent.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "Que est journalisé lorsque cette sous-application est montée ?\n\n```\nadmin.on(\"mount\", (parent) => console.log(parent === app));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "true une fois, avec l'application parente passée au gestionnaire",
+      "Rien ; les événements mount sont propres au routeur",
+      "false à chaque requête",
+      "Une erreur, car on() a besoin d'un serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le montage émet l'événement une seule fois sur l'enfant avec la référence parente. L'égalité stricte avec app journalise donc true.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "app"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "GET /admin/unknown ne correspond à rien dans la sous-application. Que répond le serveur ?\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\napp.use((req, res) => res.status(404).send(\"parent missing\"));\n```",
+    "options": [
+      "La page 404 intégrée de la sous-application immédiatement",
+      "\"parent missing\", après passage à travers le montage",
+      "\"panel\" comme attrape-tout",
+      "Un blocage, car le passthrough est désactivé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les requêtes de sous-application sans correspondance rendent le contrôle à la pile parente. L'attrape-tout ultérieur produit alors sa réponse 404.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "Le middleware de journalisation parent est enregistré avant le montage. Quel en-tête la réponse de la sous-application porte-t-elle ?\n\n```\napp.use((req, res, next) => { res.set(\"X-Parent\", \"seen\"); next(); });\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "Aucun en-tête, les sous-applications sautent le middleware parent",
+      "Seulement sur les réponses en passthrough",
+      "X-Parent: seen fixé avant l'envoi vers l'intérieur",
+      "Un en-tête dupliqué des deux applications"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le middleware parent antérieur s'exécute avant que la couche de montage transmette le contrôle à la sous-application. Son en-tête survit dans la réponse de la sous-application.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "Le middleware est enregistré après le montage et la sous-application répond. Quel en-tête manque ?\n\n```\nconst admin = express();\nadmin.get(\"/panel\", (req, res) => res.send(\"panel\"));\napp.use(\"/admin\", admin);\napp.use((req, res, next) => { res.set(\"X-Late\", \"no\"); next(); });\n```",
+    "options": [
+      "X-Late est présent, l'ordre ne compte jamais",
+      "Les deux en-têtes apparaissent",
+      "La requête fait 404 au middleware tardif",
+      "X-Late manque, car la réponse s'est terminée dans la sous-application"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sous-application termine la réponse sans appeler next() vers l'extérieur, si bien que les couches parentes ultérieures ne s'exécutent jamais. X-Late est donc absent de cette réponse.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "middleware",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "Deux sous-applications siègent à /admin et /shop. Que répond GET /shop/cart ?\n\n```\nconst shop = express();\nshop.get(\"/cart\", (req, res) => res.send(\"cart\")); app.use(\"/shop\", shop);\nconst admin = express();\nadmin.get(\"/cart\", (req, res) => res.send(\"admin cart\")); app.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"cart\" expédié dans la sous-application shop par préfixe",
+      "\"admin cart\" depuis la première sous-application enregistrée",
+      "404, car une seule sous-application peut être montée",
+      "Une fusion des deux paniers"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'envoi par préfixe sélectionne l'application shop pour /shop/cart. Sa route relative /cart gère alors le reste retiré.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "Une sous-application est montée sans chemin. Que renvoie GET /home ?\n\n```\nconst site = express();\nsite.get(\"/home\", (req, res) => res.send(\"home\"));\napp.use(site);\n```",
+    "options": [
+      "404, car les sous-applications exigent des préfixes",
+      "\"home\" monté à la racine expédiant les chemins complets",
+      "Une redirection vers /site/home",
+      "La route index du parent à la place"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le montage sans chemin place la sous-application à /, si bien que ses routes voient les chemins de requête complets. /home correspond donc directement.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "La sous-application écrase title localement. Que montre son modèle ?\n\n```\nconst admin = express();\nadmin.locals.title = \"Admin\";\napp.locals.title = \"Parent\";\nadmin.set(\"view engine\", \"pug\");\nadmin.get(\"/\", (req, res) => res.render(\"dash\"));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"Parent\", car les parents écrasent toujours les enfants",
+      "Vide, car les locaux ne peuvent pas écraser",
+      "\"Admin\" depuis les locaux propres de la sous-application gagnant localement",
+      "Une erreur au démarrage pour titres dupliqués"
+    ],
+    "correctIndex": 2,
+    "explanation": "La sous-application en cours d'exécution fusionne sa propre couche de locaux pour ses rendus. Sa valeur Admin masque donc le défaut parent hérité.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "locals",
+      "views"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "Que renvoie GET /admin/panel/x depuis l'intérieur de la sous-application ?\n\n```\nconst admin = express();\nadmin.get(\"/panel/x\", (req, res) => res.send(req.baseUrl + \"|\" + req.path));\napp.use(\"/admin\", admin);\n```",
+    "options": [
+      "\"/admin/panel/x|/admin/panel/x\"",
+      "\"|/admin/panel/x\" sans montage enregistré",
+      "\"/panel/x|/admin\" inversé",
+      "\"/admin|/panel/x\" avec préfixe en baseUrl et reste en path"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans la sous-application, baseUrl enregistre le préfixe de montage et path est le reste retiré. La concaténation avec une barre affiche /admin|/panel/x.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "sub-apps",
+      "mounting",
+      "request"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "Que journalise le middleware monté à /api pour GET /api exactement ?\n\n```\napp.use(\"/api\", (req, res, next) => { console.log(JSON.stringify(req.url)); next(); });\napp.get(\"/api\", (req, res) => res.send(\"root\"));\n```",
+    "options": [
+      "\"/\" le reste retiré",
+      "\"\" chaîne vide",
+      "\"/api\" non retiré",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Retirer le préfixe /api de l'URL de montage exacte laisse une seule barre oblique. Le journal affiche donc le reste barre oblique entre guillemets.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "Le middleware monté appelle next(), puis une route parente s'exécute. Quel chemin la route voit-elle ?\n\n```\napp.use(\"/api\", (req, res, next) => next());\napp.get(\"/api/items\", (req, res) => res.send(req.url));\n```",
+    "options": [
+      "\"/items\" toujours retiré hors du montage",
+      "\"/api/items\" restauré après avoir quitté la couche montée",
+      "\"/api\" seulement",
+      "Une url vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le retrait ne s'applique que dans la couche montée. Les routes parentes ensuite correspondent et observent à nouveau le chemin complet d'origine.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "request",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "Que répond GET /apiary avec un montage à /api et un attrape-tout ?\n\n```\napp.use(\"/api\", (req, res) => res.send(\"api zone\"));\napp.use((req, res) => res.send(\"outside\"));\n```",
+    "options": [
+      "\"api zone\" car les préfixes sont textuels",
+      "Un 404 depuis le moteur de correspondance du montage",
+      "\"outside\", car /apiary franchit la frontière de segment",
+      "\"apiary\" renvoyé en écho depuis le chemin"
+    ],
+    "correctIndex": 2,
+    "explanation": "La correspondance de montage exige une frontière de segment après le préfixe. /apiary est un nom frère, si bien que le contrôle tombe sur l'attrape-tout extérieur.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "Que renvoie GET /b/x avec un montage en tableau ?\n\n```\napp.use([\"/a\", \"/b\"], (req, res) => res.send(\"zone:\" + req.baseUrl));\n```",
+    "options": [
+      "404, car les tableaux ne peuvent pas monter de middleware",
+      "\"zone:/a\" toujours avec la première entrée",
+      "Une erreur pour les montages multi-chemins",
+      "\"zone:/b\" expédié sous le second montage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque entrée du tableau enregistre la couche pour son préfixe. Le montage /b correspond et enregistre /b comme baseUrl.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "Des montages imbriqués /api puis /v1 atteignent un gestionnaire. Quels baseUrl et url journalise-t-il ?\n\n```\nconst v1 = express.Router();\nv1.get(\"/x\", (req, res) => res.send(req.baseUrl + \"|\" + req.url));\nconst api = express.Router();\napi.use(\"/v1\", v1);\napp.use(\"/api\", api);\n```",
+    "options": [
+      "\"/api/v1|/x\" préfixes accumulés et reste",
+      "\"/v1|/api/x\" montage le plus interne seul",
+      "\"|/api/v1/x\" sans baseUrl",
+      "\"/api|/v1/x\" premier montage seul"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque montage ajoute à baseUrl tout en retirant son propre préfixe de url. Le gestionnaire le plus interne voit donc /api/v1 et /x.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "router",
+      "request"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "Une route /api lève une erreur et un gestionnaire d'erreurs monté par chemin existe. Que répond le serveur ?\n\n```\napp.get(\"/api/boom\", () => { throw new Error(\"api\"); });\napp.use(\"/api\", (err, req, res, next) => res.send(\"api handler\"));\napp.use((err, req, res, next) => res.send(\"global handler\"));\n```",
+    "options": [
+      "\"global handler\" car les montages par chemin sautent les erreurs",
+      "\"api handler\" limité au sous-arbre /api",
+      "La page d'erreur intégrée",
+      "404 not found"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'erreur naît sous le montage /api, si bien que sa couche d'erreur limitée correspond en premier. Ce gestionnaire envoie sa réponse api handler.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "Que renvoie GET /org/42/members avec ce montage paramétré ?\n\n```\nconst child = express.Router({ mergeParams: true });\nchild.get(\"/members\", (req, res) => res.send(req.params.orgId));\napp.use(\"/org/:orgId\", child);\n```",
+    "options": [
+      "undefined, car les montages ne peuvent pas capturer",
+      "404, car la route enfant n'a pas l'identifiant",
+      "\"42\" porté vers l'intérieur par mergeParams",
+      "La chaîne du chemin complet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le motif de montage capture orgId, et mergeParams expose les captures parentes à l'enfant. Le gestionnaire envoie donc 42.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "params",
+      "router"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "Deux montages partagent /api et le premier appelle next(). Que est envoyé pour GET /api/x ?\n\n```\napp.use(\"/api\", (req, res, next) => next());\napp.use(\"/api\", (req, res) => res.send(\"second mount\"));\n```",
+    "options": [
+      "404, car les montages dupliqués entrent en conflit",
+      "\"first mount\" depuis le corps de l'appel next()",
+      "Une réponse fusionnée des deux",
+      "\"second mount\" atteint par passthrough"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'ordre d'enregistrement exécute le premier montage, qui délègue ensuite. La seconde couche /api correspond alors et envoie sa réponse.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "Les réglages par défaut s'appliquent. Que répond GET /api/x pour un montage /API ?\n\n```\napp.use(\"/API\", (req, res) => res.send(\"zone\"));\napp.use((req, res) => res.send(\"outside\"));\n```",
+    "options": [
+      "\"zone\" car la correspondance par défaut ignore la casse",
+      "\"outside\" car la casse du montage doit correspondre",
+      "Un 301 vers /API/x",
+      "500 depuis la couche discordante"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les couches correspondent sans tenir compte de la casse sauf activation du réglage. La requête en minuscules entre donc dans le montage en majuscules.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "routing",
+      "app"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "Un montage est déclaré avec une barre oblique finale. Que répond GET /api/x ?\n\n```\napp.use(\"/api/\", (req, res) => res.send(\"zone:\" + req.url));\n```",
+    "options": [
+      "404, car les barres obliques finales invalident les montages",
+      "\"zone:/x\", traité comme le montage /api avec reste retiré",
+      "\"zone:/api/x\" non retiré par la barre",
+      "Une redirection vers /api/x"
+    ],
+    "correctIndex": 1,
+    "explanation": "La barre finale est normalisée pour la correspondance de montage à peu près comme le préfixe simple. Les requêtes sous /api sont expédiées vers l'intérieur avec /x comme reste.",
+    "docUrl": "https://expressjs.com/en/guide/using-middleware.html",
+    "topics": [
+      "mounting",
+      "middleware",
+      "request"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "Dans Express 5, que répond-on lorsque ce gestionnaire de route asynchrone rejette ?\n\n```\napp.get(\"/down\", async (req, res) => { throw Object.assign(new Error(\"upstream down\"), { status: 503 }); });\napp.use((err, req, res, next) => res.status(err.status || 500).send(err.message));\n```",
+    "options": [
+      "Une connexion pendante",
+      "200 avec un corps vide",
+      "503 upstream down depuis le gestionnaire d'erreurs",
+      "404, car les routes asynchrones sautent la correspondance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Express 5 capture la promesse rejetée et la transmet. Le gestionnaire d'erreurs lit le statut 503 attaché et le message.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "Dans Express 4, un gestionnaire asynchrone rejette sans catch attaché. Que devient la requête ?\n\n```\napp.get(\"/x\", async (req, res) => { await Promise.reject(new Error(\"nope\")); });\n```",
+    "options": [
+      "Express 4 envoie la page d'erreur 500 intégrée",
+      "La transmission d'Express 5 s'applique rétroactivement",
+      "Le gestionnaire est réessayé automatiquement",
+      "Aucune réponse n'est pilotée par Express, laissant un rejet non géré"
+    ],
+    "correctIndex": 3,
+    "explanation": "Express 4 n'observe jamais les promesses renvoyées, si bien que rien ne convertit ce rejet en réponse. La requête cale tandis que Node signale le rejet non géré.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "Que répond-on lorsque le catch enchaîné transmet cet échec ?\n\n```\napp.get(\"/feed\", (req, res, next) => {\n  loadFeed().then((data) => res.json(data)).catch(next);\n});\napp.use((err, req, res, next) => res.status(502).send(\"feed failed\"));\n```",
+    "options": [
+      "502 feed failed depuis le gestionnaire d'erreurs",
+      "200 avec un JSON undefined",
+      "Une requête pendante attendant loadFeed pour toujours",
+      "404, car les chaînes then sautent les routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "catch(next) passe la raison du rejet dans la chaîne d'erreurs. Le gestionnaire répond donc 502 feed failed.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "L'appel base de données attendu rejette dans ce catch délibéré. Que envoie ceci ?\n\n```\napp.get(\"/items\", async (req, res) => {\n  try { res.json(await db.all()); }\n  catch { res.status(503).send(\"db unavailable\"); }\n});\n```",
+    "options": [
+      "La page de rejet transmise d'Express 5",
+      "503 db unavailable géré localement",
+      "200 avec une liste vide",
+      "Un plantage depuis l'await non rattrapé"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le catch local intercepte le rejet avant que la transmission d'Express ne compte. Le gestionnaire répond délibérément 503 db unavailable.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "Promise.all rejette parce que le second chargeur échoue. Que envoie Express 5 ?\n\n```\napp.get(\"/both\", async (req, res) => {\n  const [a, b] = await Promise.all([loadA(), Promise.reject(new Error(\"b failed\"))]);\n  res.json({ a, b });\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "200 avec seul a chargé",
+      "Une réponse JSON partielle",
+      "500 b failed, transmis depuis le Promise.all rejeté",
+      "404 parce qu'un chargeur a manqué"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promise.all rejette avec la raison en échec et l'await la lance. Express 5 transmet ce rejet au gestionnaire d'erreurs.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "L'await se résout avec succès dans ce gestionnaire Express 5. Que envoie-t-il ?\n\n```\napp.get(\"/slow\", async (req, res) => { const v = await pause(10).then(() => 42); res.send(String(v)); });\n```",
+    "options": [
+      "Un 200 vide immédiat avant l'await",
+      "Un 500, car les gestionnaires asynchrones ne peuvent pas envoyer",
+      "next() passe à un 404",
+      "\"42\" après la résolution de la valeur attendue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attendre met en pause seulement la logique du gestionnaire, pas le cycle de vie de la réponse. Une fois la valeur résolue, le gestionnaire envoie 42 normalement.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "response"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "Un throw simple dans cette fonction asynchrone devient quoi dans Express 5 ?\n\n```\napp.get(\"/t\", async (req, res) => { throw new Error(\"async throw\"); });\napp.use((err, req, res, next) => res.status(500).send(err.message));\n```",
+    "options": [
+      "Une promesse rejetée transmise au gestionnaire d'erreurs envoyant async throw",
+      "Un plantage synchrone au démarrage",
+      "Une erreur avalée avec une requête pendante",
+      "Un 404 pour la route lançante"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lancer dans une fonction asynchrone rejette sa promesse. Express 5 observe ce rejet et le gestionnaire d'erreurs envoie le message.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "Le catch transmet explicitement une erreur mappée. Que répond le serveur ?\n\n```\napp.get(\"/pay\", async (req, res, next) => {\n  try { await charge(); res.send(\"charged\"); }\n  catch (e) { next(Object.assign(new Error(\"payment failed\"), { status: 402 })); }\n});\napp.use((err, req, res, next) => res.status(err.status || 500).send(err.message));\n```",
+    "options": [
+      "200 charged malgré l'échec",
+      "402 payment failed depuis le gestionnaire d'erreurs mappé",
+      "500 depuis l'erreur de débit brute",
+      "Un blocage, car next venait d'un catch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le catch convertit l'échec en erreur de domaine avec le statut 402. next(err) la livre au gestionnaire, qui envoie ce code et ce message.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "Le second await séquentiel lance. Que répond-on dans Express 5 ?\n\n```\napp.get(\"/seq\", async (req, res) => {\n  const a = await stepOne();\n  const b = await stepTwo(a);\n  res.send(b);\n});\napp.use((err, req, res, next) => res.status(500).send(\"step failed\"));\n```",
+    "options": [
+      "Le résultat de la première étape envoyé quand même",
+      "200 avec un corps vide",
+      "500 step failed depuis le rejet transmis",
+      "Une redirection, car les awaits redémarrent le routage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un lancer à n'importe quel await rejette la promesse du gestionnaire à ce point. Express 5 le transmet, si bien que le gestionnaire d'erreurs envoie step failed.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "Les lignes se résolvent depuis la requête attendue. Quel corps GET /rows envoie-t-il ?\n\n```\napp.get(\"/rows\", async (req, res) => { const rows = await db.query(\"SELECT 1\"); res.json(rows); });\n```",
+    "options": [
+      "Une promesse en attente sérialisée en {}",
+      "Un 500, car le JSON a besoin de rappels",
+      "La chaîne de requête renvoyée en écho",
+      "Les lignes résolues en JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "Await donne la vraie valeur des lignes avant l'exécution de res.json. La réponse porte donc le résultat de la requête sérialisé en JSON.",
+    "docUrl": "https://expressjs.com/en/guide/error-handling.html",
+    "topics": [
+      "async-handlers",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "Le fichier note.txt contient head. Quel corps GET /f envoie-t-il ?\n\n```\napp.get(\"/f\", (req, res) => {\n  fs.createReadStream(\"note.txt\").pipe(res, { end: false });\n  res.end(\"-tail\");\n});\n```",
+    "options": [
+      "\"head-tail\" avec la fin manuelle ajoutée après le flux",
+      "\"head\" seulement, car pipe a terminé la réponse",
+      "Un corps vide",
+      "Une erreur d'écriture après fin"
+    ],
+    "correctIndex": 0,
+    "explanation": "end: false maintient la réponse ouverte après l'écoulement du fichier. Le res.end suivant ajoute -tail, produisant head-tail.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "Quel corps s'assemble à partir de ces écritures ?\n\n```\napp.get(\"/w\", (req, res) => { res.write(\"one-\"); res.write(\"two\"); res.end(); });\n```",
+    "options": [
+      "\"two\" en ne gardant que la dernière écriture",
+      "\"one-two\" fragments concaténés",
+      "Un tableau affiché comme one-,two",
+      "Un 500, car write a besoin de pipe"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque écriture ajoute un fragment au flux sortant dans l'ordre. Le client reçoit one-two comme corps complet.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "Une écriture a lieu après end dans ce gestionnaire. Que surface ?\n\n```\napp.get(\"/late\", (req, res) => { res.end(\"done\"); res.write(\"late\"); });\napp.use((err, req, res, next) => console.log(err.code));\n```",
+    "options": [
+      "\"donelate\" comme un seul corps",
+      "Une seconde réponse 200",
+      "ERR_STREAM_WRITE_AFTER_END journalisé depuis l'écrivable terminé",
+      "Rien, les écritures tardives sont abandonnées silencieusement"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'écrivable est déjà terminé lorsque l'écriture tardive est tentée. Node lève l'erreur de flux write-after-end de façon synchrone dans la gestion.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "flushHeaders s'exécute avant l'écriture différée. Que observe d'abord le client ?\n\n```\napp.get(\"/events\", async (req, res) => {\n  res.flushHeaders();\n  await pause(50);\n  res.write(\"data: ready\\n\\n\");\n  res.end();\n});\n```",
+    "options": [
+      "Les en-têtes seulement après l'écriture de corps de 50 ms",
+      "Un délai d'expiration, car les en-têtes ont besoin d'un corps",
+      "Des erreurs d'encodage chunked",
+      "Statut et en-têtes immédiatement, puis la trame de données"
+    ],
+    "correctIndex": 3,
+    "explanation": "flushHeaders valide le bloc d'en-têtes avant l'existence de tout corps. Les clients établissent le flux aussitôt et reçoivent la trame 50 ms plus tard.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "Un EventSource se connecte à ce point de terminaison. Quelle donnée de message arrive ?\n\n```\napp.get(\"/sse\", (req, res) => {\n  res.set(\"Content-Type\", \"text/event-stream\");\n  res.write(\"data: hello\\n\\n\");\n});\n```",
+    "options": [
+      "Un événement message avec la donnée hello",
+      "Rien, car res.write n'a pas de JSON",
+      "Une trame d'erreur HTTP",
+      "Le texte littéral data: hello comme HTML de page"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le champ data plus la ligne vide forment une trame SSE. EventSource expédie donc un message dont la donnée est hello.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "Dans quel ordre ces lignes de journal s'impriment-elles sous contre-pression ?\n\n```\napp.get(\"/bp\", (req, res) => {\n  if (!res.write(\"chunk\")) res.once(\"drain\", () => { console.log(\"drained\"); res.end(); });\n  console.log(\"after write\");\n});\n```",
+    "options": [
+      "drained avant after write toujours",
+      "after write en premier, drained seulement lorsque le tampon se vide",
+      "Aucune ligne, car l'écriture a échoué",
+      "Une erreur au lieu de la gestion drain"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le journal synchrone s'exécute immédiatement après le retour false de write. L'écouteur drain se déclenche plus tard, une fois l'espace du socket retrouvé.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "Le client se déconnecte en plein flux. Que accomplit ce nettoyage ?\n\n```\nconst src = fs.createReadStream(\"big.bin\");\nreq.on(\"close\", () => src.destroy());\nsrc.pipe(res);\n```",
+    "options": [
+      "Il tente d'écrire pour toujours vers le socket mort",
+      "Il redémarre le téléchargement automatiquement",
+      "Il détruit le flux de fichier, arrêtant les lectures disque inutiles",
+      "Il convertit la réponse en redirection"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'écouteur close démantèle le producteur lorsque le consommateur disparaît. La lecture du fichier s'arrête au lieu de brûler des ressources sur une réponse morte.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "performance"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "La source échoue avant l'envoi de tout octet et le gestionnaire l'écoute. Que répond le serveur ?\n\n```\napp.get(\"/f\", (req, res) => {\n  const s = makeFailingStream();\n  s.on(\"error\", () => res.status(500).send(\"stream failed\"));\n  s.pipe(res);\n});\n```",
+    "options": [
+      "200 avec un corps vide",
+      "Un blocage, car pipe masque les erreurs",
+      "404 depuis le passthrough statique",
+      "500 stream failed depuis l'écouteur d'erreur de la source"
+    ],
+    "correctIndex": 3,
+    "explanation": "pipe ne transmet pas les erreurs de la source, si bien que l'écouteur explicite compte. Sans octet écrit, il peut toujours répondre proprement 500.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "Deux écritures partent sans Content-Length fixé. Que réassemble le client ?\n\n```\napp.get(\"/c\", (req, res) => { res.write(\"ab\"); res.end(\"cd\"); });\n```",
+    "options": [
+      "\"abcd\" depuis le décodage du transfert chunked",
+      "\"ab\" comme corps tronqué",
+      "Un cadrage JSON {\"0\":\"ab\"}",
+      "Une erreur, car la longueur est requise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les réponses de longueur inconnue utilisent l'encodage chunked. Le client joint de façon transparente ab et cd en abcd.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "Une transformation met en majuscules les fragments pipés. Quel corps GET /up envoie-t-il pour l'entrée a puis b ?\n\n```\nimport { Transform } from \"node:stream\";\nconst up = new Transform({ transform(c, e, cb) { cb(null, c.toString().toUpperCase()); } });\napp.get(\"/up\", (req, res) => Readable.from([\"a\", \"b\"]).pipe(up).pipe(res));\n```",
+    "options": [
+      "\"ab\" inchangé par les transformations",
+      "\"AB\" après la mise en majuscules de chaque fragment par le flux de transformation",
+      "Seul \"A\" depuis le premier fragment",
+      "Un 500, car les chaînes pipe sont invalides"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les flux se composent en pipant à travers la transformation vers res. Chaque fragment est mis en majuscules avant livraison, donnant AB.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "streaming",
+      "response"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "Le pair direct est un proxy et X-Forwarded-For liste 203.0.113.9, 10.0.0.1. Avec trust proxy à 2, que vaut req.ip ?\n\n```\napp.set(\"trust proxy\", 2);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "10.0.0.1, seul le saut le plus proche est de confiance",
+      "L'adresse du socket du pair direct",
+      "203.0.113.9, les deux sauts transmis de confiance vers l'extérieur jusqu'au client",
+      "Une valeur vide, car 2 dépasse la chaîne"
+    ],
+    "correctIndex": 2,
+    "explanation": "Faire confiance à deux sauts traverse les deux entrées transmises jusqu'au client d'origine. req.ip se résout donc en 203.0.113.9.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "Une confiance personnalisée n'accepte que 10.0.0.5 comme pair direct. Un pair différent envoie X-Forwarded-For. Que vaut req.ip ?\n\n```\napp.set(\"trust proxy\", (addr) => addr === \"10.0.0.5\");\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "L'adresse du client transmis quand même",
+      "undefined",
+      "La valeur X-Forwarded-Host",
+      "L'adresse du pair direct, car le saut n'est pas de confiance"
+    ],
+    "correctIndex": 3,
+    "explanation": "La fonction rejette ce pair, si bien que les données transmises sont ignorées. req.ip retombe sur l'adresse réelle du pair socket.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "Derrière un seul proxy HTTPS de confiance, que renvoie ceci ?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/p\", (req, res) => res.send(req.protocol + \":\" + req.secure));\n```",
+    "options": [
+      "\"https:true\" depuis X-Forwarded-Proto",
+      "\"http:false\" depuis le socket local",
+      "\"https:false\" mixte des en-têtes et du socket",
+      "Un 500, car protocol a besoin de TLS localement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un saut de confiance rend le proto transmis autoritaire. protocol et secure décrivent donc tous deux la requête HTTPS externe.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "Le proxy ne fixe pas X-Forwarded-For. Que rapporte req.ip avec trust proxy activé ?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "L'adresse de l'utilisateur final devinée depuis les cookies",
+      "Le pair socket du proxy, 10.0.0.1 dans ce déploiement",
+      "Une chaîne vide",
+      "Le nom d'hôte du serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "La confiance ne peut pas inventer les en-têtes absents. Sans chaîne transmise, le pair direct du proxy est la seule adresse cliente qu'Express ait.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "Un client internet direct forge X-Forwarded-For 198.51.100.7 et trust proxy vaut true. Que vaut req.ip ?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "Le vrai pair socket, usurpation empêchée",
+      "Le dernier proxy de la chaîne prouvé par TLS",
+      "198.51.100.7, la valeur forgée crue par la confiance globale",
+      "undefined, car les clients directs ne peuvent pas le fixer"
+    ],
+    "correctIndex": 2,
+    "explanation": "La confiance globale accepte les en-têtes transmis fournis par le client tels quels. C'est pourquoi l'exposition directe avec true laisse les clients usurper leur adresse apparente.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "security"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "Un proxy de confiance transmet deux adresses. Que produit la jonction de req.ips ?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ips\", (req, res) => res.send(req.ips.join(\",\")));\n```",
+    "options": [
+      "Seul req.ip répété deux fois",
+      "Les pairs socket y compris le serveur Express",
+      "Une liste triée alphabétiquement",
+      "La chaîne transmise le plus proche en premier telle qu'envoyée par les proxies"
+    ],
+    "correctIndex": 3,
+    "explanation": "req.ips expose la chaîne transmise analysée dans l'ordre des proxies. La joindre reproduit les sauts les plus proches de l'application en premier.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "Une fonction de confiance journalise son argument addr. Que reçoit-elle pour le premier saut ?\n\n```\napp.set(\"trust proxy\", (addr, hop) => { console.log(addr, hop); return hop === 0; });\n```",
+    "options": [
+      "L'adresse du pair socket direct au saut 0",
+      "La valeur de l'en-tête Host",
+      "Le client d'origine depuis l'entrée XFF la plus à gauche",
+      "L'adresse d'écoute du serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'évaluation commence au pair socket et remonte vers l'extérieur. Le saut zéro est donc l'adresse de connexion directe sur laquelle la fonction statue.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "app"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "Une URL https externe est construite derrière un proxy de terminaison de confiance. Quel schéma apparaît ?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/link\", (req, res) => res.send(req.protocol + \"://\" + req.get(\"host\") + \"/done\"));\n```",
+    "options": [
+      "http depuis le socket proxy-vers-application",
+      "https depuis le proto transmis",
+      "ftp, car le proxy termine les verbes HTTP",
+      "Un schéma vide avant les deux-points"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le proto transmis de confiance pilote req.protocol bien que le saut local soit clair. Les liens générés utilisent donc le schéma public https.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request",
+      "response"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "Que rapporte le pair socket pendant que req.ip montre le client derrière un proxy de confiance ?\n\n```\napp.get(\"/both\", (req, res) => res.send(req.socket.remoteAddress + \"/\" + req.ip));\n```",
+    "options": [
+      "Le client des deux côtés de la barre",
+      "Adresse du serveur en premier, proxy ensuite",
+      "Pair proxy en premier, client transmis ensuite",
+      "Les deux undefined derrière les proxies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le socket nomme toujours qui s'est connecté, tandis que req.ip applique la confiance pour présenter le client. La paire se lit donc proxy/client.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "X-Forwarded-For arrive avec des espaces : \" 203.0.113.9 , 10.0.0.1 \". En confiance totale, que vaut req.ip ?\n\n```\napp.set(\"trust proxy\", true);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "\" 203.0.113.9 \" avec les espaces préservés",
+      "10.0.0.1, car les espaces inversent la confiance",
+      "undefined, car l'en-tête est mal formé",
+      "\"203.0.113.9\" rogné depuis le début de la chaîne"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'analyse des transmissions rogne les espaces autour des entrées séparées par des virgules. L'adresse du client en ressort donc propre en 203.0.113.9.",
+    "docUrl": "https://expressjs.com/en/guide/behind-proxies.html",
+    "topics": [
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "Quelle branche démarre l'application dans ce point d'entrée de cluster ?\n\n```\nimport cluster from \"node:cluster\";\nif (cluster.isPrimary) { cluster.fork(); } else { startServer(); }\n```",
+    "options": [
+      "Les workers exécutent startServer, le primaire ne fait que forker",
+      "Les deux branches exécutent startServer dans chaque processus",
+      "Le primaire sert les requêtes pendant que les workers forkent",
+      "Rien ne s'exécute, car cluster a besoin de PM2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le primaire forke exclusivement les enfants, et chaque worker prend la branche else. startServer s'exécute donc seulement dans les workers.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "Une machine signale 4 processeurs. Combien de workers cette boucle de fork crée-t-elle ?\n\n```\nimport os from \"node:os\";\nfor (let i = 0; i < os.cpus().length; i++) cluster.fork();\n```",
+    "options": [
+      "Un worker au total",
+      "Quatre workers, un par processeur signalé",
+      "Huit workers d'après les bornes de boucle",
+      "Aucun worker, car cpus a besoin de drapeaux"
+    ],
+    "correctIndex": 1,
+    "explanation": "La borne de boucle est le nombre de processeurs signalé par le système. Sur un signalement de 4 cœurs, elle forke quatre processus workers.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "Un compteur mémoire s'incrémente par requête entre workers de cluster sans affinité. Qu'est-ce qui est peu fiable ?\n\n```\nlet count = 0;\napp.get(\"/n\", (req, res) => res.send(String(++count)));\n```",
+    "options": [
+      "Le compteur monte de façon monotone sur toutes les requêtes",
+      "Express lève une erreur sur les nombres partagés",
+      "Les réponses successives peuvent répéter de petits nombres, car les workers séparés détiennent des compteurs séparés",
+      "Le primaire fusionne les compteurs automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque worker possède sa variable count, et le noyau peut remettre des requêtes consécutives à des workers différents. Les totaux monotones exigent un magasin partagé.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "Un worker envoie un message IPC ready après l'écoute. Que journalise le primaire ?\n\n```\n// worker: process.send({ ready: true });\n// primary:\ncluster.on(\"message\", (worker, msg) => console.log(\"worker\", worker.id, msg.ready));\n```",
+    "options": [
+      "Rien, l'IPC a besoin de HTTP",
+      "Une erreur de fork, car send est propre au worker",
+      "Le chemin de requête du dernier client",
+      "L'identifiant du worker et true depuis son message ready"
+    ],
+    "correctIndex": 3,
+    "explanation": "process.send livre l'objet par le canal IPC à l'écouteur de messages du primaire. Le journal affiche l'identifiant du worker avec la disponibilité true.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "Les workers écoutent tous sur le port 3000. Que peuvent montrer des réponses GET /pid répétées ?\n\n```\napp.get(\"/pid\", (req, res) => res.send(String(process.pid)));\n```",
+    "options": [
+      "Des pids de workers différents dans le temps, le noyau distribuant les connexions",
+      "Toujours le pid du primaire",
+      "Un 409, car un seul pid peut se lier",
+      "Des corps vides depuis des sockets partagés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tous les workers acceptent depuis le socket partagé, si bien que des connexions consécutives peuvent atterrir sur des processus différents. Le pid varie donc entre identifiants de worker.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "Que exécute pm2 start app.js -i 4 ?\n\n```\n$ pm2 start app.js -i 4\n```",
+    "options": [
+      "Un processus avec quatre observateurs",
+      "Quatre instances clusterisées de app.js",
+      "Quatre redémarrages séquentiels puis sortie",
+      "Un test de quatre suites"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le drapeau -i fixe le nombre d'instances en mode cluster. PM2 forke donc quatre copies supervisées du script d'entrée Express.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "Un worker s'arrête avec le code 1. Que fait ce gestionnaire primaire ?\n\n```\ncluster.on(\"exit\", (worker, code) => { if (code !== 0) cluster.fork(); });\n```",
+    "options": [
+      "L'ignore et réduit la capacité",
+      "Redémarre les tables de routage Express",
+      "Forke un worker de remplacement pour la capacité plantée",
+      "Arrête immédiatement le primaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les sorties non nulles signalent des plantages dignes de remplacement. Le gestionnaire forke un worker neuf pour restaurer la taille du parc.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "Les sessions vivent dans Redis partagé par tous les workers. Que fait le compteur entre workers ?\n\n```\napp.get(\"/n\", async (req, res) => { req.session.count = (req.session.count || 0) + 1; res.send(String(req.session.count)); });\n```",
+    "options": [
+      "Se réinitialise à chaque changement de worker",
+      "Double par worker",
+      "Lève une erreur, car les sessions ne peuvent pas se clusteriser",
+      "S'incrémente de façon cohérente, car l'état de session vient du magasin partagé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le magasin adossé à Redis centralise les enregistrements de session hors mémoire des workers. Tout worker chargeant la session poursuit le même compte.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "sessions",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "Un worker exécute une longue boucle synchrone. Que devient-il pour les autres workers ?\n\n```\napp.get(\"/burn\", (req, res) => { const end = Date.now() + 5000; while (Date.now() < end) {} res.send(\"burned\"); });\n```",
+    "options": [
+      "Seul le worker qui brûle cale tandis que les autres continuent d'accepter les requêtes",
+      "Tous les workers gèlent également",
+      "Le primaire tue la boucle automatiquement",
+      "Les requêtes sont mises en file dans la mémoire du primaire"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaque worker a sa propre boucle d'événements, si bien que le travail bloquant sature un cœur de processus. Les workers frères continuent de servir sur les leurs.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering",
+      "performance"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "Dans un processus worker forké, qu'affiche ceci ?\n\n```\nimport cluster from \"node:cluster\";\nconsole.log(cluster.isWorker, cluster.isPrimary);\n```",
+    "options": [
+      "true true",
+      "true false pour isWorker et isPrimary",
+      "false true seulement dans les workers",
+      "Des valeurs undefined dans les workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les workers signalent isWorker true et isPrimary false. Le primaire inverse cette paire.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "clustering"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "SIGTERM arrive avec une requête lente active. Que laisse faire ce gestionnaire ?\n\n```\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n});\n```",
+    "options": [
+      "La requête lente est interrompue instantanément",
+      "Le processus s'arrête avant la comptabilité du rappel close",
+      "Les nouvelles connexions s'arrêtent, tandis que la requête active se termine avant la sortie",
+      "Rien, car SIGTERM a besoin d'un drapeau"
+    ],
+    "correctIndex": 2,
+    "explanation": "server.close() draine les connexions établies et ne sort qu'ensuite. La requête lente en cours se termine au lieu d'être coupée.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "La disponibilité bascule au début de l'arrêt. Que envoie GET /ready ensuite ?\n\n```\nlet draining = false;\nprocess.on(\"SIGTERM\", () => { draining = true; server.close(); });\napp.get(\"/ready\", (req, res) => res.status(draining ? 503 : 200).send(draining ? \"draining\" : \"ready\"));\n```",
+    "options": [
+      "200 ready pour toujours jusqu'à la mort du processus",
+      "404, car les routes ready disparaissent aux signaux",
+      "Une redirection vers /health",
+      "503 draining pour que les répartiteurs cessent de router ici"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le drapeau bascule la disponibilité avant la fermeture de l'écouteur. Les répartiteurs de charge cessent donc d'envoyer du nouveau travail pendant le drainage.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "proxy"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "Deux SIGTERM arrivent rapidement. Que accomplit cette garde ?\n\n```\nlet shuttingDown = false;\nprocess.on(\"SIGTERM\", () => {\n  if (shuttingDown) return;\n  shuttingDown = true;\n  server.close(() => process.exit(0));\n});\n```",
+    "options": [
+      "Le nettoyage s'exécute une fois ; le signal répété devient un no-op",
+      "Elle bloque le second signal au niveau du système",
+      "Les deux fermetures s'exécutent en courses sûrement quand même",
+      "Elle convertit le second signal en SIGKILL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le booléen rend l'arrêt idempotent. Un signal dupliqué ne peut pas démarrer une seconde séquence de fermeture concurrente.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "Le drainage dépasse cinq secondes dans cette configuration. Que se passe-t-il ensuite ?\n\n```\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => process.exit(0));\n  setTimeout(() => { server.closeAllConnections(); process.exit(1); }, 5000);\n});\n```",
+    "options": [
+      "Le minuteur est annulé par close automatiquement",
+      "Les connexions restantes sont détruites et le processus sort en 1",
+      "L'arrêt s'étend indéfiniment",
+      "La requête lente est réessayée ailleurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'échéance force le démantèlement lorsque le drainage élégant cale. Les sockets actifs sont détruits et le code de sortie 1 signale le chemin forcé.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "Ctrl-C dans un terminal envoie SIGINT à cette application. Qu'est-ce qui s'exécute ?\n\n```\nprocess.on(\"SIGINT\", () => server.close(() => process.exit(0)));\n```",
+    "options": [
+      "Rien, les terminaux tuent en -9 par défaut",
+      "Un redémarrage Express avec des routes neuves",
+      "La même séquence de fermeture élégante que la gestion SIGTERM",
+      "Les fichiers statiques sont envoyés aux clients"
+    ],
+    "correctIndex": 2,
+    "explanation": "SIGINT déclenche le gestionnaire enregistré. Le serveur draine puis sort en 0 tout comme les arrêts pilotés par l'orchestrateur.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "Une réponse en cours est en attente lorsque close démarre. Que reçoit son client ?\n\n```\n// handler will res.send(\"done\") after its async work\nserver.close(() => console.log(\"drained\"));\n```",
+    "options": [
+      "Une connexion réinitialisée sans octets",
+      "done ajouté après la sortie du processus",
+      "Un 503 généré par close lui-même",
+      "La réponse done complète, puis le journal drained"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les connexions existantes sont autorisées à se terminer pendant le drainage. Le rappel ne journalise qu'après l'envoi de cette réponse.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "response"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "Dans quel ordre apparaissent ces lignes de journal d'arrêt avec les pools fermés dans le rappel ?\n\n```\nserver.close(async () => { await pool.end(); console.log(\"pool closed\"); process.exit(0); });\nconsole.log(\"closing http\");\n```",
+    "options": [
+      "closing http en premier, pool closed après l'achèvement du drainage",
+      "pool closed avant closing http",
+      "Les deux simultanément",
+      "Aucune, car pool.end bloque la sortie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le journal synchrone s'exécute au début de close, et le rappel attend les connexions. Il ne ferme le pool et ne sort qu'ensuite.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "Pendant le drainage, la vivacité reste levée tandis que la disponibilité échoue. Que voient les sondes ?\n\n```\napp.get(\"/live\", (req, res) => res.send(\"alive\"));\napp.get(\"/ready\", (req, res) => res.status(draining ? 503 : 200).send(\"state\"));\n```",
+    "options": [
+      "Les deux échouent, causant des kills de redémarrage immédiats",
+      "Live renvoie 200 alive tandis que ready renvoie 503",
+      "Les deux renvoient 200 jusqu'à la sortie",
+      "Ready renvoie 200 tandis que live échoue"
+    ],
+    "correctIndex": 1,
+    "explanation": "La vivacité répond à la santé d'un processus encore en mouvement, tandis que la disponibilité gate le trafic. Les séparer empêche les orchestrateurs de tuer prématurément une instance en drainage.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "Un nouveau client se connecte juste après le début de server.close(). Que lui arrive-t-il ?\n\n```\nserver.close();\n```",
+    "options": [
+      "Il est accepté comme un keep-alive neuf",
+      "Il attend dans le backlog pour toujours",
+      "L'écouteur fermé refuse la nouvelle connexion",
+      "Il est promu en socket de worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "close() ferme immédiatement le socket d'écoute. Les nouvelles tentatives de connexion sont donc refusées tandis que les anciennes se drainent.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "Le nettoyage se termine et cette ligne s'exécute. Quel statut de sortie la plateforme observe-t-elle ?\n\n```\nserver.close(() => process.exit(0));\n```",
+    "options": [
+      "1, car l'arrêt est une erreur",
+      "Aucun code explicite, aléatoire selon le signal",
+      "143 depuis la propagation SIGTERM",
+      "0 pour un arrêt délibéré terminé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un exit(0) explicite après un nettoyage réussi rapporte le succès. Les plateformes distinguent par ce statut les drainages planifiés des plantages.",
+    "docUrl": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "topics": [
+      "graceful-shutdown",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "Que apparaît après l'exécution du générateur avec --view=ejs pour myapp ?\n\n```\n$ npx express-generator --view=ejs myapp\n```",
+    "options": [
+      "Un dossier myapp incluant bin/www, app.js, les routes et les vues EJS",
+      "Seul un server.js avec http brut",
+      "Une erreur, car npx ne peut pas récupérer les générateurs",
+      "Une définition d'image Docker"
+    ],
+    "correctIndex": 0,
+    "explanation": "La CLI crée le répertoire du projet avec la mise en page conventionnelle et les vues EJS de départ. Le point d'entrée exécutable et les fichiers de câblage font partie de cet échafaudage.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "Une application fraîchement générée tourne. Que renvoie GET /stylesheets/style.css ?\n\n```\n// scaffolded with the default CSS option\n```",
+    "options": [
+      "404, les applications générées n'ont aucune feuille de style",
+      "200 avec la feuille de style de départ de public/stylesheets",
+      "500, car le CSS a besoin d'un préprocesseur",
+      "Un modèle Pug rendu comme CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'échafaudage inclut une feuille de style par défaut sous public. Le middleware statique la sert au chemin stylesheets dès le départ.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-files",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "Une page d'accueil échafaudée en pug rend son titre. Que affiche GET / ?\n\n```\n// routes/index.js passes title: \"Express\" to res.render(\"index\")\n```",
+    "options": [
+      "Le source littéral du modèle",
+      "Du JSON {\"title\":\"Express\"}",
+      "Express comme titre de page depuis la vue de départ",
+      "Un 500, car pug a besoin d'un câblage manuel app.engine"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le générateur pré-câble le moteur Pug et la route index. Le modèle de départ affiche le titre Express qu'il reçoit.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "La génération avec --css=sass se termine. Quel démarrage supplémentaire le projet contient-il ?\n\n```\n$ npx express-generator --css=sass styled\n```",
+    "options": [
+      "Seulement des fichiers CSS bruts renommés",
+      "Un schéma de base de données pour les styles",
+      "Des styles en ligne injectés par le cœur d'Express",
+      "L'outillage Sass et les sources .scss de départ pour le pipeline de feuilles de style"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'option css installe le support de préprocesseur correspondant au choix. Les sources Sass et les dépendances arrivent dans l'échafaudage.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "Le générateur s'exécute dans un répertoire ayant déjà app.js et des fichiers en conflit. Qu'est-ce qui protège le travail sans --force ?\n\n```\n$ npx express-generator existing-app\n```",
+    "options": [
+      "La génération refuse ou saute les fichiers conflictuels sauf forçage",
+      "Les conflits sont écrasés silencieusement quand même",
+      "Express fusionne les fichiers automatiquement",
+      "Le répertoire est supprimé d'abord"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les contrôles d'existence gardent les cibles non vides par défaut. Les fichiers écrits à la main survivent sauf passage délibéré de --force par l'opérateur.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "La sortie du namespace DEBUG est activée sur une application générée. Que montre npm start ?\n\n```\n$ DEBUG=myapp:* npm start\n```",
+    "options": [
+      "Seules les exceptions non rattrapées",
+      "Les lignes de débogage des namespaces myapp câblés dans bin/www et app.js",
+      "Un rapport de minification de production",
+      "Le texte d'aide du générateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'échafaudage utilise le package debug avec des journaliseurs nommés par namespace. Activer le namespace du projet fait surface de ses lignes de débogage de démarrage et HTTP.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "Premier git status dans un projet généré après npm install. Qu'est-ce qui garde node_modules dehors ?\n\n```\n$ git status --short\n```",
+    "options": [
+      "Rien, Express committe node_modules",
+      "Git ignore tous les dossiers par défaut",
+      "Le .gitignore généré exclut node_modules",
+      "package-lock.json masque les arbres installés"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échafaudage livre des règles d'ignore pour les dépendances installées. node_modules reste donc non suivi dans un dépôt neuf.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "Le routes/users.js généré est monté à /users. Que renvoie GET /users/ fraîchement depuis l'échafaudage ?\n\n```\n// routes/users.js starter handler\n```",
+    "options": [
+      "Une liste d'utilisateurs adossée à une base de données",
+      "404, car les routes users ont d'abord besoin d'authentification",
+      "La page d'index à la place",
+      "Le texte de réponse de départ du routeur users"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le routeur users de départ répond à son chemin de montage avec un texte substituant. Il démontre le montage jusqu'au remplacement par de vrais gestionnaires.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "router",
+      "routing"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "Que renvoie la demande d'un chemin inconnu dans une application générée neuve ?\n\n```\n// app.js registers routes, then a 404 handler, then error handlers\n```",
+    "options": [
+      "La réponse d'erreur 404 générée",
+      "La page d'accueil",
+      "Un blocage, car les chemins inconnus sautent le middleware",
+      "Un listing de répertoire statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'échafaudage place une couche 404 attrape-tout après ses routeurs. Les chemins inconnus reçoivent donc la page d'erreur générée.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "Vous passez --help à la CLI du générateur. Que est imprimé ?\n\n```\n$ npx express-generator --help\n```",
+    "options": [
+      "L'application générée en marche",
+      "L'usage et les options telles que --view, --css et --force",
+      "Un nouveau projet silencieusement",
+      "Seulement les détails de version de Node"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'aide court-circuite la génération et liste la surface de la CLI. Les développeurs peuvent confirmer les choix de moteur et de préprocesseur avant l'échafaudage.",
+    "docUrl": "https://expressjs.com/en/starter/generator.html",
+    "topics": [
+      "express-generator",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "Une connexion fixe un cookie de session, puis /me est appelé par l'agent. Que se passe-t-il ?\n\n```\nconst agent = request.agent(app);\nawait agent.post(\"/login\").send({ user: \"ada\" });\nconst res = await agent.get(\"/me\");\n```",
+    "options": [
+      "401, car les agents abandonnent les cookies",
+      "Une nouvelle session anonyme est forcée",
+      "Le gestionnaire /me voit le cookie de session et renvoie l'utilisateur",
+      "La requête de connexion est répétée implicitement"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'agent stocke le Set-Cookie de connexion et le rejoue sur les appels suivants. /me s'exécute donc authentifié pour ada.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "cookies",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "Que vérifie cette attente au sujet d'une route inconnue ?\n\n```\nawait request(app).get(\"/missing\").expect(404);\n```",
+    "options": [
+      "Que supertest lui-même renvoie des objets de statut 404",
+      "Rien, expect ne contrôle que les corps",
+      "Qu'une route a été enregistrée pour /missing",
+      "Que l'application renvoie son traitement 404 par défaut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attendre la chaîne exécute la requête et contrôle le code de statut. Le test passe lorsque l'application répond 404 pour le chemin inconnu.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "Un serveur de test se lie avec listen(0). Comment le test apprend-il son adresse ?\n\n```\nconst server = app.listen(0);\nconst base = \"http://127.0.0.1:\" + server.address().port;\n```",
+    "options": [
+      "Il lit le port éphémère attribué par le système depuis server.address()",
+      "Il devine le port 3000",
+      "Il analyse l'URL de requête ensuite",
+      "Le port 0 signifie que le test ne peut pas se connecter"
+    ],
+    "correctIndex": 0,
+    "explanation": "La liaison éphémère signale toujours le port choisi via address(). Les tests construisent leur URL de base depuis ce nombre concret.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "La suite ne ferme jamais son serveur listen(0). Quel symptôme apparaît en fin d'exécution ?\n\n```\n// afterAll omitted: server stays listening\n```",
+    "options": [
+      "Les tests sortent instantanément quand même",
+      "Le lanceur cale ou avertit au sujet de poignées ouvertes jusqu'à une sortie forcée",
+      "Les assertions sont réexécutées",
+      "Le port est réservé silencieusement pour la suite suivante"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'écouteur ouvert ancre la boucle d'événements après l'achèvement des assertions. Les lanceurs se plaignent ou calent jusqu'à la fermeture de la poignée.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "Quel en-tête ce gestionnaire lit-il depuis cet appel supertest ?\n\n```\nawait request(app).get(\"/me\").set(\"Authorization\", \"Bearer tok\").expect(200);\n```",
+    "options": [
+      "none, set() n'affecte que les réponses",
+      "Un paramètre de requête nommé token",
+      "Bearer tok via req.get(\"authorization\")",
+      "Le jeton res.locals à la place"
+    ],
+    "correctIndex": 2,
+    "explanation": "set() ajoute les en-têtes de requête exactement comme un client le ferait. Le gestionnaire peut donc lire le jeton porteur depuis l'en-tête authorization.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "request"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "Un objet JSON est envoyé avec supertest .send. Que reçoit le gestionnaire ?\n\n```\nawait request(app).post(\"/items\").send({ name: \"pen\" }).expect(201);\n```",
+    "options": [
+      "Une chaîne de requête nommée pen",
+      "Un corps vide sauf encodage de formulaire",
+      "L'objet dans res.locals",
+      "req.body analysé comme { name: \"pen\" } avec le type de contenu JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "send() avec un objet sérialise du JSON et fixe le type de contenu. L'analyseur de corps de l'application reconstruit le même objet pour le gestionnaire.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "json",
+      "body-parsers"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "Quelle valeur de requête ce gestionnaire observe-t-il ?\n\n```\nawait request(app).get(\"/s\").query({ q: \"node\" }).expect(200);\n// handler reads req.query.q\n```",
+    "options": [
+      "\"node\" depuis la chaîne de requête construite",
+      "undefined, query() fixe des en-têtes",
+      "Un champ de corps au lieu de la requête",
+      "Le chemin de route /s?query"
+    ],
+    "correctIndex": 0,
+    "explanation": "query() ajoute une chaîne de requête encodée à la requête de test. req.query.q vaut donc node dans le gestionnaire.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "query"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "Deux expects enchaînés contrôlent le statut et le corps. Que doivent satisfaire les deux pour que le test passe ?\n\n```\nawait request(app).get(\"/data\").expect(200).expect({ ok: true });\n```",
+    "options": [
+      "Seule la dernière attente s'exécute",
+      "Le statut 200 et un corps profondément égal à { ok: true }",
+      "N'importe quelle attente réussie suffit",
+      "Le premier expect enregistre la route"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les attentes enchaînées sont des assertions cumulatives sur une seule réponse. L'échec du statut ou du corps fait échouer le test attendu.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "Un service factice est placé sur app.locals avant l'import des routes. Qu'utilise le gestionnaire ?\n\n```\napp.locals.db = { all: async () => [{ id: 1 }] };\nawait request(app).get(\"/rows\").expect(200);\n```",
+    "options": [
+      "Toujours la vraie base de production",
+      "Une erreur, car les locaux ne peuvent pas porter de services",
+      "Le db factice injecté via app.locals",
+      "Une seconde instance d'application créée par supertest"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les gestionnaires lisant leurs collaborateurs depuis les locaux reçoivent le double de test. La suite s'exécute donc sans aucune connexion réelle à une base de données.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "locals",
+      "app"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "Ce test façon rappel asserte sur le texte de réponse. Que contrôle-t-il ?\n\n```\nrequest(app).get(\"/hi\").end((err, res) => {\n  expect(res.text).toContain(\"hello\");\n});\n```",
+    "options": [
+      "Seulement qu'aucune erreur réseau ne s'est produite",
+      "Seulement la ligne de statut",
+      "Un fichier écrit par res.send",
+      "Que le texte de réponse contient hello, avec err null en cas de succès"
+    ],
+    "correctIndex": 3,
+    "explanation": "end livre err et res au rappel une fois la réponse terminée. Lire res.text vérifie le contenu hello du corps.",
+    "docUrl": "https://expressjs.com/en/4x/api.html",
+    "topics": [
+      "testing",
+      "response"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "Au démarrage, ce secret requis est absent de l'environnement. Que doit-il se passer ?\n\n```\nif (!process.env.SESSION_SECRET) throw new Error(\"SESSION_SECRET required\");\n```",
+    "options": [
+      "Le démarrage échoue vite au lieu de tourner mal configuré",
+      "L'application démarre avec un secret par défaut public",
+      "Express génère et affiche un secret",
+      "Les sessions se désactivent silencieusement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Échouer vite empêche un déploiement dégradé d'accepter du trafic. La mauvaise configuration surface au démarrage plutôt qu'en bogues d'authentification subtils plus tard.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "CI exécute npm ci mais package.json et le lockfile divergent. Que se passe-t-il ?\n\n```\n$ npm ci\n```",
+    "options": [
+      "npm ci régénère silencieusement le lockfile",
+      "L'installation échoue bruyamment avant toute étape de construction",
+      "Les anciennes versions sont déployées quand même",
+      "Les routes Express retombent sur des modules en cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "npm ci refuse les manifestes désynchronisés par conception. Cette rigueur empêche les pipelines de livrer des arbres de dépendances que personne n'a testés.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "Pendant un déploiement roulant, une vieille instance bascule sa disponibilité à false. Où va le nouveau trafic ?\n\n```\n// /ready returns 503 on the draining instance\n```",
+    "options": [
+      "Il s'entasse quand même sur l'instance en drainage",
+      "Le trafic s'arrête jusqu'à la mise à jour de toutes les instances",
+      "D'autres instances disponibles le reçoivent pendant que l'ancien travail se termine",
+      "L'instance en drainage redémarre instantanément"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le retrait de disponibilité oriente le répartiteur vers des remplaçantes saines. Les requêtes en cours sur l'ancienne instance se terminent toujours pendant le drainage.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "La base de données n'a pas encore émis open. Que envoie ce point de disponibilité ?\n\n```\nlet dbReady = false;\ndb.once(\"open\", () => { dbReady = true; });\napp.get(\"/ready\", (req, res) => res.status(dbReady ? 200 : 503).send(dbReady ? \"ready\" : \"waiting\"));\n```",
+    "options": [
+      "200 ready, car le port écoute",
+      "404, car la disponibilité a besoin d'un routeur",
+      "Une redirection vers /health",
+      "503 waiting jusqu'à ce que la dépendance signale open"
+    ],
+    "correctIndex": 3,
+    "explanation": "Écouter seul ne prouve pas le fonctionnement des dépendances. Le point retient la disponibilité jusqu'à ce que l'événement open de la base bascule le drapeau.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "testing"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "Nginx transfère le vrai client dans X-Forwarded-For. Que rapporte req.ip avec une confiance correcte ?\n\n```\napp.set(\"trust proxy\", 1);\napp.get(\"/ip\", (req, res) => res.send(req.ip));\n```",
+    "options": [
+      "L'adresse du client transmis depuis le saut de confiance",
+      "Toujours l'adresse de bouclage de nginx",
+      "Le nom d'hôte du serveur",
+      "Une valeur vide, car les proxies masquent les IP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un saut proxy de confiance rend l'adresse transmise autoritaire. req.ip montre donc le client final au lieu de nginx.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "proxy",
+      "request"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "Un secret de session est codé en dur dans app.js committé. Qu'est-ce qui cloche même dans un dépôt privé ?\n\n```\napp.use(session({ secret: \"prod-secret-123\" }));\n```",
+    "options": [
+      "Rien si le dépôt reste privé pour toujours",
+      "Le secret vit dans l'historique et peut fuir ; il appartient à la configuration d'exécution",
+      "Les secrets codés en dur sont plus rapides à l'exécution",
+      "Express tourne les secrets codés en dur automatiquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les identifiants committés survivent aux éditions dans l'historique des versions. L'injection à l'exécution permet la rotation et empêche les brèches de devenir permanentes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security",
+      "sessions"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "Le même artefact construit tourne en staging et en production avec des fichiers env différents. Qu'est-ce qui reste identique ?\n\n```\n# PORT and SESSION_SECRET differ; code and lockfile identical\n```",
+    "options": [
+      "Les secrets et les noms d'hôtes",
+      "Le contenu de la base de données",
+      "Le code applicatif et l'arbre de dépendances du build partagé",
+      "Les certificats TLS"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'externalisation de la configuration signifie qu'un artefact sert tous les environnements. Seules les valeurs injectées comme les ports et les secrets changent entre étapes.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "security"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "La vivacité continue d'échouer sur une instance coincée. Que fait la plateforme ?\n\n```\n// GET /live times out repeatedly\n```",
+    "options": [
+      "Route plus de trafic vers elle",
+      "Désactive toutes les autres instances aussi",
+      "Supprime ses routes d'Express",
+      "Redémarre l'instance espérant le rétablissement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un échec de vivacité signale un processus qui ne peut pas se rétablir en attendant. Les plateformes le redémarrent pour restaurer une instance saine.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "testing",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "SIGTERM arrive pendant un déploiement avec une requête en cours. Que doit voir le client ?\n\n```\nprocess.on(\"SIGTERM\", () => server.close(() => process.exit(0)));\n```",
+    "options": [
+      "Sa réponse se termine pendant que les nouvelles connexions s'arrêtent",
+      "Une connexion coupée toujours",
+      "Un réessay estampillé par Express lui-même",
+      "Le déploiement avortant toutes les instances"
+    ],
+    "correctIndex": 0,
+    "explanation": "La fermeture élégante draine le travail établi avant la sortie. Les déploiements roulants remplacent donc les instances sans abandonner les requêtes actives.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "La plateforme fixe PORT=5000. Quel nombre cet appel listen utilise-t-il ?\n\n```\nconst port = Number(process.env.PORT);\napp.listen(port);\n```",
+    "options": [
+      "Le port par défaut d'Express 3000",
+      "5000 converti depuis la chaîne d'environnement",
+      "Un port éphémère aléatoire",
+      "Un repli privilégié 80"
+    ],
+    "correctIndex": 1,
+    "explanation": "Number() convertit la chaîne injectée en port numérique. listen se lie donc à 5000 comme demandé par la plateforme.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "deployment",
+      "app"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "Que produit un POST /items avec le format dev ?\n\n```\napp.use(morgan(\"dev\"));\napp.post(\"/items\", (req, res) => res.status(201).send(\"made\"));\n```",
+    "options": [
+      "Aucune sortie jusqu'à la sortie du processus",
+      "Seulement un document JSON",
+      "Une ligne de terminal comme POST /items 201 avec le temps de réponse",
+      "Une erreur, car dev a besoin d'un flux de fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le format dev écrit une ligne d'accès concise colorée pour chaque réponse terminée. Un POST 201 journalise donc méthode, chemin, statut et durée.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "Un jeton personnalisé lit l'en-tête x-request-id. Que journalise GET /x pour cet en-tête ?\n\n```\nmorgan.token(\"rid\", (req) => req.get(\"x-request-id\"));\napp.use(morgan(\":rid :method :url\"));\n```",
+    "options": [
+      "Le chemin de route deux fois",
+      "undefined, car les jetons personnalisés ont besoin de res",
+      "Un UUID généré quels que soient les en-têtes",
+      "La valeur d'identifiant de requête fournie avant méthode et url"
+    ],
+    "correctIndex": 3,
+    "explanation": "La fonction de jeton enregistrée lit l'en-tête de la requête courante. Sa valeur est interpolée au début de chaque ligne de journal.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "request"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "Un flux d'écriture vers access.log est configuré. Où vont les lignes GET /x ?\n\n```\nconst stream = fs.createWriteStream(\"access.log\", { flags: \"a\" });\napp.use(morgan(\"combined\", { stream }));\n```",
+    "options": [
+      "Des lignes ajoutées dans access.log",
+      "Toujours le terminal process.stdout",
+      "Dans le corps de la réponse",
+      "Abandonnées, car combined ignore les flux"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'option stream remplace la destination stdout par défaut. Les lignes au format combined sont donc ajoutées à access.log.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "skip exclut /health. Que est journalisé pour GET /health et GET /x ?\n\n```\napp.use(morgan(\"tiny\", { skip: (req) => req.url === \"/health\" }));\n```",
+    "options": [
+      "Les deux lignes toujours",
+      "Aucune ligne pour /health, une ligne pour /x",
+      "Seule la ligne /health",
+      "Des lignes sans url pour les deux"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le prédicat supprime entièrement les requêtes correspondantes. Les sondes de santé restent silencieuses tandis que le vrai trafic journalise toujours.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "Le gestionnaire journalise juste avant de répondre avec journalisation immédiate activée. Quelle ligne vient en premier ?\n\n```\napp.use(morgan(\"tiny\", { immediate: true }));\napp.get(\"/x\", (req, res) => { console.log(\"handler\"); res.send(\"x\"); });\n```",
+    "options": [
+      "handler, puis la ligne morgan",
+      "Seul handler, immediate désactive morgan",
+      "La ligne morgan, puis handler, la réponse étant encore en attente",
+      "Aucune, tiny ne peut pas journaliser tôt"
+    ],
+    "correctIndex": 2,
+    "explanation": "La journalisation immédiate écrit à l'entrée de la requête avant l'exécution des gestionnaires en aval. La ligne morgan précède donc le journal du gestionnaire.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "Le format est :method :url :response-time ms pour un gestionnaire de 3 ms. Quelle forme est journalisée ?\n\n```\napp.use(morgan(\":method :url :response-time ms\"));\napp.get(\"/x\", (req, res) => res.send(\"x\"));\n```",
+    "options": [
+      "GET /x avec un jeton de temps vide",
+      "Un horodatage au lieu de la méthode",
+      "Aucune ligne, car les formats personnalisés ont besoin de jetons enregistrés",
+      "GET /x 3.xxx ms avec les millisecondes mesurées"
+    ],
+    "correctIndex": 3,
+    "explanation": "response-time est un jeton intégré mesuré jusqu'à la fin. La ligne suit le motif écrit avec les millisecondes écoulées insérées.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "performance"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "Un journaliseur d'erreurs reçoit une erreur de base de données lancée. Que contient la sortie de niveau error ?\n\n```\nlogger.error({ err }, \"db failed\");\n```",
+    "options": [
+      "Un enregistrement structuré avec niveau error, détails err et le message",
+      "Seulement la chaîne db failed sans err",
+      "Une ligne d'accès HTTP",
+      "Une pile écrite dans la réponse"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les journaliseurs structurés sérialisent les champs à côté du message. L'objet err voyage avec l'enregistrement de niveau error pour une recherche ultérieure.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "Une configuration de masquage occulte l'autorisation. Qu'apparaît à la place du jeton porteur ?\n\n```\nconst logger = pino({ redact: [\"req.headers.authorization\"] });\nlogger.info({ req }, \"incoming\");\n```",
+    "options": [
+      "Le jeton complet pour débogage",
+      "Un substituant masqué remplaçant la valeur d'autorisation",
+      "Une ligne de journal vide",
+      "Un 500, car le masquage lève une erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les chemins de masquage sont nettoyés avant sérialisation. Les journaux gardent le contexte de requête sans persister des identifiants volables.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "security",
+      "request"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "Morgan est enregistré après une route GET qui répond. Que est journalisé pour cette route ?\n\n```\napp.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(morgan(\"tiny\"));\n```",
+    "options": [
+      "Une ligne tiny quand même après l'envoi",
+      "Deux lignes des deux couches",
+      "Rien, car la route s'est terminée avant la couche de journalisation",
+      "Un avertissement au lieu d'une ligne"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'ordre des middlewares compte : la route qui répond n'appelle jamais next() dans le journaliseur ultérieur. Cette requête ne produit donc aucune ligne d'accès.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "skip ne journalise que les échecs. Que se passe-t-il pour un 200 /ok et un 500 /bad ?\n\n```\napp.use(morgan(\"tiny\", { skip: (req, res) => res.statusCode < 400 }));\n```",
+    "options": [
+      "Les deux journalisés, skip est ignoré",
+      "Seul le 200 est journalisé",
+      "Aucun ne s'exécute, car skip a besoin de skipSuccessfulRequests à la place",
+      "Le 200 est sauté et le 500 est journalisé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le prédicat supprime les réponses sous 400 au moment de la fin. Le trafic en erreur reste visible tandis que les succès routiniers restent silencieux.",
+    "docUrl": "https://expressjs.com/en/resources/middleware/morgan.html",
+    "topics": [
+      "logging",
+      "error-handling",
+      "response"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "Un client capable de gzip demande un corps JSON de 10 octets. Quel encodage arrive avec le seuil par défaut ?\n\n```\napp.use(compression());\napp.get(\"/tiny\", (req, res) => res.json({ ok: 1 }));\n```",
+    "options": [
+      "Un corps identité car il est sous le seuil",
+      "Un corps gzip malgré la petite taille",
+      "Un 406, car gzip a été offert",
+      "Un cadrage d'erreur chunked"
+    ],
+    "correctIndex": 0,
+    "explanation": "La compression par défaut saute les corps sous environ un kilooctet. Le minuscule JSON arrive donc non compressé.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "Un grand corps texte est demandé avec Accept-Encoding: gzip. Quel Content-Encoding répond ?\n\n```\napp.use(compression());\napp.get(\"/big\", (req, res) => res.send(\"x\".repeat(5000)));\n```",
+    "options": [
+      "Aucun en-tête d'encodage, la compression a besoin de fichiers statiques",
+      "gzip sur la grande réponse texte compressible",
+      "br seulement, gzip est dangereux",
+      "deflate toujours réécrit en identité"
+    ],
+    "correctIndex": 1,
+    "explanation": "La taille et le support client passent tous deux, si bien que la compression encode le corps. La réponse annonce gzip via Content-Encoding.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "Un PNG déjà compressé passe le middleware avec filtre exclu. Quel encodage garde-t-il ?\n\n```\napp.use(compression());\napp.get(\"/img\", (req, res) => res.sendFile(\"logo.png\"));\n```",
+    "options": [
+      "Des octets PNG doublement gzippés",
+      "Un 500 depuis des conflits de filtre",
+      "PNG identité, exclu par le filtre compressible par défaut",
+      "Du texte Base64 au lieu de binaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le filtre par défaut refuse image/png comme non compressible. Les octets PNG traversent donc inchangés.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "response"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "Le compteur de vues s'incrémente dans le moteur par rendu. Quel compte après deux rendus de production d'un même modèle ?\n\n```\nprocess.env.NODE_ENV = \"production\";\n// engine increments global compileCount whenever invoked\napp.get(\"/\", (req, res) => res.render(\"index\"));\n```",
+    "options": [
+      "2, une compilation par requête",
+      "0, la production saute les moteurs",
+      "Une erreur de compte, car les rendus ne peuvent pas se répéter",
+      "1, le modèle compilé est mis en cache après le premier rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "La mise en cache des vues de production réutilise le modèle compilé pour le même fichier. Le compteur de compilation du moteur reste donc à un.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "views",
+      "template-engines"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "Le gestionnaire A utilise readFileSync tandis que le gestionnaire B attend 1 ms en asynchrone. Que devient B pendant A ?\n\n```\napp.get(\"/sync\", (req, res) => { fs.readFileSync(\"big.txt\"); res.send(\"sync done\"); });\napp.get(\"/fast\", (req, res) => res.send(\"fast\"));\n```",
+    "options": [
+      "B attend derrière la boucle d'événements bloquée jusqu'à la fin de A",
+      "B répond instantanément dans un thread parallèle",
+      "B est routé automatiquement vers un autre worker de cluster",
+      "Les deux gestionnaires s'exécutent en synchrone au pas de course"
+    ],
+    "correctIndex": 0,
+    "explanation": "La lecture synchrone monopolise le seul thread. Même une requête triviale attend le retour de l'appel bloquant.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "async-handlers"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "Le même navigateur fait deux requêtes sur un même socket keep-alive. Quel coût d'installation se répète ?\n\n```\n// Connection: keep-alive negotiated by the HTTP server\n```",
+    "options": [
+      "Les poignées de main TCP et TLS deux fois",
+      "Aucune poignée ne se répète, le socket est réutilisé",
+      "Seul le DNS est sauté",
+      "Un nouveau cookie de session par requête"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keep-alive retient le socket établi entre requêtes. Le second fetch saute donc entièrement l'installation de connexion.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "request",
+      "static-assets"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "Une requête demande limit=10 sur 1000 lignes. Combien d'éléments sont sérialisés ?\n\n```\napp.get(\"/rows\", (req, res) => res.json(rows.slice(0, Number(req.query.limit || 10))));\n```",
+    "options": [
+      "Les 1000 lignes toutes malgré la limite",
+      "Une ligne, car les limites tronquent au premier",
+      "10 lignes bornées par la limite demandée",
+      "Une erreur, car slice a besoin de la syntaxe LIMIT SQL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le gestionnaire plafonne le tableau avant sérialisation. Exactement dix éléments quittent donc dans la réponse JSON.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "query",
+      "json"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "Une requête répétée renvoie le ETag fort de la première réponse. Que arrive ?\n\n```\napp.get(\"/doc\", (req, res) => res.send(\"stable body\"));\n```",
+    "options": [
+      "200 avec le corps complet à nouveau",
+      "412, car les balises fortes interdisent les conditionnels",
+      "Une redirection vers l'URL canonique",
+      "304 sans corps, validateur assorti"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un If-None-Match assorti prouve la copie du client à jour. Express répond 304 et saute le renvoi du corps stable.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "response",
+      "request"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "Le filtre de compression exclut /already. Quel encodage GET /already/big garde-t-il ?\n\n```\napp.use(compression({ filter: (req) => !req.path.startsWith(\"/already\") }));\napp.get(\"/already/big\", (req, res) => res.send(\"y\".repeat(5000)));\n```",
+    "options": [
+      "Identité, le filtre personnalisé a refusé ce chemin",
+      "gzip, car la taille l'emporte sur les filtres",
+      "br à la place en repli",
+      "Un 500 depuis la signature du filtre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le filtre oppose un veto à la compression pour le préfixe exclu. Même un grand corps voyage donc non compressé.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "middleware",
+      "response"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "Un bundle empreinté est mis en cache pour un an. Que est transféré à la seconde visite dans cette année ?\n\n```\napp.use(\"/assets\", express.static(\"public\", { maxAge: \"1y\" }));\n```",
+    "options": [
+      "Le bundle entier à nouveau",
+      "Rien pour cet asset, le navigateur réutilise sa copie en cache",
+      "Seul l'aller-retour de l'en-tête ETag",
+      "Une coquille HTML neuve plus le bundle"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un long max-age rend le bundle en cache frais sans contacter le serveur. Les visites répétées ne dépensent aucun transfert sur cet asset.",
+    "docUrl": "https://expressjs.com/en/advanced/best-practice-performance.html",
+    "topics": [
+      "performance",
+      "static-assets",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "Quel type params.id a-t-il dans ce gestionnaire typé ?\n\n```\nimport type { Request } from \"express\";\napp.get(\"/u/:id\", (req: Request<{ id: string }>, res) => res.send(req.params.id));\n```",
+    "options": [
+      "number inféré depuis l'exemple d'URL",
+      "string[] car les params collectent les segments",
+      "string, depuis le générique params fourni",
+      "any quels que soient les annotations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le générique explicite décrit la forme de l'objet params. L'accès à id donne donc une chaîne que le compilateur peut vérifier.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "params",
+      "request"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "Que fait le compilateur avec cette réponse typée discordante ?\n\n```\nimport type { Response } from \"express\";\nconst handler = (req: unknown, res: Response<{ ok: boolean }>) => res.json({ ok: \"yes\" });\n```",
+    "options": [
+      "L'accepte, la coercition à l'exécution corrige les types",
+      "Convertit yes en booléen true silencieusement",
+      "Avertit seulement sous les contrôles stricts de null",
+      "Signale une erreur de type, car ok doit être booléen"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le générique ResBody contraint les arguments de json() à la forme déclarée. Une valeur ok en chaîne échoue à la compilation avant toute exécution.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "Un Request augmenté déclare user. Qu'est-ce qui compile dans le gestionnaire ?\n\n```\ndeclare module \"express-serve-static-core\" {\n  interface Request { user?: { name: string } }\n}\napp.get(\"/me\", (req, res) => res.send(req.user?.name || \"anon\"));\n```",
+    "options": [
+      "req.user est typé avec un accès au nom optionnel",
+      "La propriété user est inconnue sans cast",
+      "La fusion d'interface ne peut pas cibler les modules du cœur",
+      "Le gestionnaire doit redéclarer user en ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "La fusion ajoute user à chaque vue de Request dans le programme. L'enchaînement optionnel lit alors prudemment le champ name déclaré.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "request",
+      "authentication"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "Une variable typée NextFunction est appelée avec une erreur. Quel type convient ?\n\n```\nimport type { NextFunction } from \"express\";\nconst proceed: NextFunction = (err) => { /* forward */ };\nproceed(new Error(\"x\"));\n```",
+    "options": [
+      "Erreur de compilation, NextFunction ne prend aucun argument",
+      "Valide, un argument d'erreur optionnel fait partie de NextFunction",
+      "Seules les chaînes peuvent être passées à next",
+      "NextFunction doit renvoyer une Response"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le type modélise les appels nus et porteurs d'erreur. Passer une Error est exactement l'usage de transmission d'erreur qu'il décrit.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "Ce gestionnaire est annoté comme RequestHandler. Qu'est-ce qui est contrôlé à l'assignation ?\n\n```\nconst handler: RequestHandler<{ id: string }> = (req, res) => res.send(req.params.id);\napp.get(\"/u/:id\", handler);\n```",
+    "options": [
+      "Rien jusqu'à la première requête",
+      "Que la fonction renvoie un Server",
+      "Que les params du gestionnaire acceptent la forme params déclarée",
+      "Seulement l'orthographe du nom de la fonction"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les génériques de RequestHandler coulent dans les types de paramètres. Les lecteurs obtiennent un req.params.id entièrement typé sans répéter les annotations en ligne.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "routing",
+      "params"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "Le quatrième générique de Request type la requête. Que vaut req.query.q ici ?\n\n```\nimport type { Request } from \"express\";\ntype Q = { q?: string };\napp.get(\"/s\", (req: Request<unknown, unknown, unknown, Q>, res) => res.send(req.query.q || \"\"));\n```",
+    "options": [
+      "string[] toujours",
+      "number analysé depuis le texte de requête",
+      "any contournant l'effort du générique",
+      "string ou undefined depuis le champ q optionnel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le quatrième emplacement générique décrit ReqQuery. Son membre q optionnel rend la lecture chaîne-ou-undefined, d'où le repli.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "query",
+      "request"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "Que renvoie app.get(\"env\") pour une application typée Application ?\n\n```\nimport type { Application } from \"express\";\nconst app: Application = express();\nconst env: string = app.get(\"env\");\n```",
+    "options": [
+      "La chaîne de réglage d'environnement",
+      "Un Router pour les routes env",
+      "Un nombre depuis l'analyse de NODE_ENV",
+      "undefined selon le type Application"
+    ],
+    "correctIndex": 0,
+    "explanation": "Application.get avec un seul argument chaîne est la surcharge de réglages. Son retour déclaré porte le nom d'environnement configuré comme chaîne.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "app"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "Quatre paramètres sont annotés pour un gestionnaire d'erreurs. Quelle signature correspond aux types ?\n\n```\nimport type { NextFunction, Request, Response } from \"express\";\nconst onError = (err: Error, req: Request, res: Response, next: NextFunction) => {};\n```",
+    "options": [
+      "Trois paramètres, err est détecté par nom",
+      "Quatre paramètres avec Error en premier, l'arité de gestion d'erreurs",
+      "Deux paramètres comme un gestionnaire normal",
+      "Un argument objet collectant les quatre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le typage du middleware d'erreurs reflète la règle d'arité à l'exécution. Express reconnaît la forme à quatre paramètres comme le gestionnaire d'erreurs qu'elle est.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "res.status(201).json est appelé sur un Response<{ id: number }>. Quel type de corps est imposé ?\n\n```\nimport type { Response } from \"express\";\nconst send = (res: Response<{ id: number }>) => res.status(201).json({ id: 7 });\n```",
+    "options": [
+      "N'importe quel objet, status réinitialise les génériques",
+      "Seulement des chaînes après les appels status",
+      "La forme { id: number } portée à travers la chaîne",
+      "Une erreur de compilation, car status brise le typage Response"
+    ],
+    "correctIndex": 2,
+    "explanation": "status() renvoie la même Response typée pour l'enchaînement. json() impose donc toujours la forme de corps déclarée.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "response",
+      "json"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "Un Router correctement typé est créé pour le montage. Qu'est-ce qui compile ?\n\n```\nimport express from \"express\";\nimport type { Router } from \"express\";\nconst router: Router = express.Router();\nrouter.get(\"/x\", (req, res) => res.send(\"x\"));\napp.use(\"/api\", router);\n```",
+    "options": [
+      "Rien, Router est une valeur et non un type",
+      "Une erreur de compilation, car les routeurs ont besoin d'Application",
+      "Seules les fabriques express() peuvent être montées",
+      "app.use accepte l'instance typée Router à /api"
+    ],
+    "correctIndex": 3,
+    "explanation": "Router est à la fois l'interface de retour de fabrique et le type d'annotation. Le monter comme middleware est exactement son usage visé.",
+    "docUrl": "https://expressjs.com/en/5x/api.html",
+    "topics": [
+      "typescript-express",
+      "router",
+      "mounting"
+    ]
   }
 ];
